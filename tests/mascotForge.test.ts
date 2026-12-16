@@ -24,6 +24,9 @@ import { compileBlueprintToLottie } from '../src/generators/photoEngines/pathCAg
 import { compileHumanoidBlueprintToLottie } from '../src/generators/photoEngines/pathCHumanoidCompiler';
 import { COZY_GRANDPA_BLUEPRINT, ROYAL_SAGE_BLUEPRINT } from '../src/generators/photoEngines/sampleHumanoidReplicas';
 import { compileRiggedMascot } from '../src/generators/rigged/riggedCompiler';
+import { ART_UNIVERSE_V2_CATALOG, compileFluidCharacterV2 } from '../src/generators/v2/fluidCharacterCompiler';
+import { normalizeFluidV2Spec } from '../src/generators/v2/hybridAiReplica';
+import { ALL_V2_CAST, ORIGINAL_6_CAST } from '../src/generators/v2/sampleCastV2';
 import { traceImageToBezierPaths } from '../src/generators/trace/vectorTracer';
 
 const PACKAGE_ROOT = path.resolve(path.dirname(__filename), '..');
@@ -309,4 +312,44 @@ test('11. Path C Humanoid Skeleton Compiler + all 5 $0 local restyles pass stric
 
   const grandpa = compileHumanoidBlueprintToLottie(COZY_GRANDPA_BLUEPRINT, { stylePreset: 'rubberhose_retro', lipSyncText: 'Welcome back friend!' });
   assertStrictSkottieDoc(grandpa.doc, 'Path C Humanoid Cozy Grandpa (rubberhose_retro)');
+});
+
+test('12. Fluid v2 Engine (All 5 Art Universes + 14 Characters across 6 Body Archetypes) passes strict Skottie', () => {
+  assert.equal(ALL_V2_CAST.length, 14, 'Should preserve all 14 v2 characters (6 Original + 2 Storybook + 6 PopBlock)');
+  for (const spec of ALL_V2_CAST) {
+    const { doc } = compileFluidCharacterV2(spec);
+    assertStrictSkottieDoc(doc, `Fluid v2 ${spec.id}`);
+  }
+  for (const univ of ART_UNIVERSE_V2_CATALOG) {
+    const { doc } = compileFluidCharacterV2({ ...ORIGINAL_6_CAST[0], artUniverse: univ.id });
+    assertStrictSkottieDoc(doc, `Fluid v2 Universe ${univ.id}`);
+  }
+});
+
+test('13. Hybrid AI Photo Replica v2 Normalizer + Surgical Bespoke Accents + User Locks pass strict Skottie', () => {
+  const normalized = normalizeFluidV2Spec(
+    {
+      name: 'Royal Crown Baker',
+      artUniverse: 'popblock_studio', // should be overridden by user lock below!
+      bodyArchetype: 'tall_slim',
+      acting: 'energetic',
+      skinHex: '#f1b993',
+      eyeIrisHex: '#2563eb',
+      hair: { style: 'chef_beret', baseHex: '#3b241d', accentHex: '#d93b58' },
+      outfit: { style: 'apron_pocket', topHex: '#fff4dc', accentHex: '#1d8a6b', bottomHex: '#313e68', shoeHex: '#d93b58' },
+      customAccents: [
+        { name: 'Gold Crown', slot: 'head_front', fillHex: '#ffd23f', closed: true, points: [[-12, -28], [-8, -42], [0, -34], [8, -42], [12, -28]] },
+        { name: 'Chest Star', slot: 'torso', fillHex: '#ff5e6c', closed: true, points: [[0, -8], [3, -2], [9, 0], [3, 2], [0, 8], [-3, 2], [-9, 0], [-3, -2]] },
+        { name: 'Mini Wand Line', slot: 'right_hand', fillHex: '#ffd23f', closed: false, points: [[0, 4], [0, 28]] },
+      ],
+    },
+    { artUniverse: 'vinyl_pop', bodyArchetype: 'cozy_pear', acting: 'warm_cozy' },
+  );
+  assert.equal(normalized.artUniverse, 'vinyl_pop', 'User locked artUniverse must be enforced');
+  assert.equal(normalized.bodyArchetype, 'cozy_pear', 'User locked bodyArchetype must be enforced');
+  assert.equal(normalized.acting, 'warm_cozy', 'User locked acting must be enforced');
+  assert.equal(normalized.customAccents?.length, 3, 'All 3 surgical bespoke accents must be preserved');
+
+  const { doc } = compileFluidCharacterV2(normalized);
+  assertStrictSkottieDoc(doc, 'Hybrid AI v2 with Bespoke Accents');
 });

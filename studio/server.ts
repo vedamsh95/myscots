@@ -41,11 +41,24 @@ import {
   COZY_GRANDPA_BLUEPRINT,
   ROYAL_SAGE_BLUEPRINT,
 } from '../src/generators/photoEngines/sampleHumanoidReplicas';
+import {
+  ART_UNIVERSE_V2_CATALOG,
+  compileFluidCharacterV2,
+} from '../src/generators/v2/fluidCharacterCompiler';
+import { runHybridAiPhotoReplicaV2 } from '../src/generators/v2/hybridAiReplica';
+import {
+  ALL_V2_CAST,
+  ORIGINAL_6_CAST,
+  POPBLOCK_6_CAST,
+  STORYBOOK_V2_REPLICAS,
+} from '../src/generators/v2/sampleCastV2';
+import { BODY_ARCHETYPE_V2_CATALOG } from '../src/engine/fluid/spineDeformer';
 import { compileRiggedMascot } from '../src/generators/rigged/riggedCompiler';
 import { generateMascotFromPhoto } from '../src/generators/trace/photoPipeline';
 import { traceImageToBezierPaths } from '../src/generators/trace/vectorTracer';
 
 const PORT = Number(process.env.PORT ?? 4173);
+const ASSET_VER = Date.now().toString(36);
 const STUDIO_DIR = path.dirname(__filename);
 const INDEX_HTML_PATH = path.join(STUDIO_DIR, 'index.html');
 
@@ -122,7 +135,7 @@ const server = http.createServer(async (req, res) => {
       }
       const ext = path.extname(safeName).toLowerCase();
       const mime = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.svg' ? 'image/svg+xml' : 'image/png';
-      res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'public, max-age=3600' });
+      res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-store' });
       res.end(fs.readFileSync(filePath));
       return;
     }
@@ -133,6 +146,23 @@ const server = http.createServer(async (req, res) => {
         finishes: BLOB_FINISH_CATALOG,
         species: BLOB_SPECIES_CATALOG,
         artStyles: ART_STYLE_CATALOG,
+        v2Universes: ART_UNIVERSE_V2_CATALOG,
+        v2Bodies: Object.values(BODY_ARCHETYPE_V2_CATALOG),
+        v2Cast: [
+          ...ORIGINAL_6_CAST.map((s) => ({ ...s, collection: 'original' as const })),
+          ...STORYBOOK_V2_REPLICAS.map((s) => ({ ...s, collection: 'storybook' as const })),
+          ...POPBLOCK_6_CAST.map((s) => ({ ...s, collection: 'popblock' as const })),
+        ].map((s) => ({
+          id: s.id,
+          name: s.name,
+          role: s.role,
+          collection: s.collection,
+          artUniverse: s.artUniverse,
+          bodyArchetype: s.bodyArchetype,
+          acting: s.acting,
+          thumbUrl: `/assets/v2-${s.id}.png?v=${ASSET_VER}`,
+          spec: s,
+        })),
         geminiEnabled: Boolean(process.env.GEMINI_API_KEY),
         vault: listCharacterDnas(),
       });
@@ -336,6 +366,62 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (req.method === 'GET' && url.pathname === '/api/v2-cast') {
+      const id = url.searchParams.get('id') || 'orig_kiko';
+      const base = ALL_V2_CAST.find((c) => c.id === id) ?? ALL_V2_CAST[0];
+      const actOverride = url.searchParams.get('acting') as any;
+      const univOverride = url.searchParams.get('universe') as any;
+      const validAct = ['energetic', 'cool_deadpan', 'warm_cozy', 'royal_dramatic', 'shy_sweet'];
+      const validUniv = ['vinyl_pop', 'bento_cut', 'editorial_ink', 'storybook_editorial', 'popblock_studio'];
+      const spec = {
+        ...base,
+        ...(actOverride && validAct.includes(actOverride) ? { acting: actOverride } : {}),
+        ...(univOverride && validUniv.includes(univOverride) ? { artUniverse: univOverride } : {}),
+      };
+      const compiled = compileFluidCharacterV2(spec);
+      sendJson(res, 200, { lottie: compiled.doc, spec: compiled.spec });
+      return;
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/photo-to-v2') {
+      const body = await readJsonBody(req);
+      if (!body.imageDataUrl) {
+        sendJson(res, 400, { error: 'Missing imageDataUrl' });
+        return;
+      }
+      const { buf, mimeType } = decodeDataUrl(body.imageDataUrl);
+      const result = await runHybridAiPhotoReplicaV2({
+        imageBuf: buf,
+        mimeType,
+        apiKey: typeof body.apiKey === 'string' ? body.apiKey : undefined,
+        preferredUniverse: body.preferredUniverse,
+        preferredBody: body.preferredBody,
+        preferredActing: body.preferredActing,
+        userNote: typeof body.userNote === 'string' ? body.userNote : undefined,
+        drawModel: typeof body.drawModel === 'string' ? body.drawModel : undefined,
+        qaModel: typeof body.qaModel === 'string' ? body.qaModel : undefined,
+        runVisualQa: body.runVisualQa !== false,
+      });
+      sendJson(res, 200, result);
+      return;
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/compile-v2') {
+      const body = await readJsonBody(req);
+      const base = ALL_V2_CAST[0];
+      const raw = body.spec ?? body;
+      const spec = {
+        ...base,
+        ...raw,
+        hair: { ...base.hair, ...(raw.hair ?? {}) },
+        face: { ...base.face, ...(raw.face ?? {}) },
+        outfit: { ...base.outfit, ...(raw.outfit ?? {}) },
+      };
+      const compiled = compileFluidCharacterV2(spec);
+      sendJson(res, 200, { lottie: compiled.doc, spec: compiled.spec });
+      return;
+    }
+
     if (req.method === 'GET' && url.pathname === '/api/humanoid-replica') {
       const id = url.searchParams.get('id') || 'royal_sage';
       const styleParam = url.searchParams.get('style') as HumanoidLocalStyleId | null;
@@ -387,5 +473,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`\n  myscots Studio v1.0 running at http://localhost:${PORT}\n`);
+  console.log(`\n  myscots Studio v2.0 running at http://localhost:${PORT}\n`);
 });

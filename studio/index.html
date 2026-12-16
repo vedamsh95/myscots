@@ -42,10 +42,10 @@
     .seg-btn.active { background: var(--panel); color: var(--ink); box-shadow: 0 2px 8px rgba(30,24,54,.08); }
 
     .layout {
-      display: grid; grid-template-columns: 510px 1fr; gap: 20px;
-      max-width: 1400px; margin: 20px auto; padding: 0 20px 44px; align-items: start;
+      display: grid; grid-template-columns: 560px 1fr; gap: 22px;
+      max-width: 1580px; margin: 20px auto; padding: 0 22px 44px; align-items: start;
     }
-    @media (max-width: 1080px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 1140px) { .layout { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
@@ -160,12 +160,66 @@
 
     .stage-wrap {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-height: 410px; border-radius: 18px; position: relative;
+      min-height: 460px; border-radius: 20px; position: relative; overflow: hidden;
       background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1edff 100%);
       border: 1px solid var(--line);
     }
     .stage-wrap.dark { background: radial-gradient(circle at 50% 40%, #241f3d 0%, #141125 100%); }
-    #lottieStage { width: 350px; height: 350px; }
+    .stage-wrap.bg-mint { background: radial-gradient(circle at 50% 35%, #f3fff9 0%, #daf5ea 100%); }
+    .stage-wrap.bg-grid {
+      background-color: #faf9ff;
+      background-image: linear-gradient(to right, rgba(124,92,252,.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(124,92,252,.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    #lottieStage { width: 420px; height: 420px; transition: transform .18s ease; }
+    #lottieStage.zoomed { transform: scale(1.22); }
+    .stage-toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin-top: 10px; padding: 8px 12px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px;
+    }
+    .scrubber-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 170px; }
+    .scrubber-wrap span { font-size: 11px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 58px; text-align: right; }
+    .palette-chip {
+      display: inline-flex; align-items: center; gap: 5px; border: 1.5px solid var(--line); background: #fff;
+      border-radius: 10px; padding: 6px 9px; font-size: 11.5px; font-weight: 700; color: var(--ink); cursor: pointer;
+    }
+    .palette-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .palette-dots { display: inline-flex; gap: 2px; }
+    .palette-dots i { display: inline-block; width: 9px; height: 9px; border-radius: 999px; border: 1px solid rgba(0,0,0,.12); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .step-card {
+      background: var(--soft); border: 1.5px solid var(--line); border-radius: 15px;
+      padding: 13px 14px; margin-bottom: 12px;
+    }
+    .step-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .step-label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--ink); }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 999px; background: var(--accent); color: #fff;
+      font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .style-pick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .style-pick {
+      border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 7px 6px;
+      text-align: center; cursor: pointer; transition: all .15s;
+    }
+    .style-pick:hover { border-color: #c4b5fd; transform: translateY(-1px); }
+    .style-pick.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px rgba(124,92,252,.14); }
+    .style-pick img { width: 52px; height: 52px; object-fit: contain; display: block; margin: 0 auto 4px; }
+    .style-pick .sp-badge {
+      width: 52px; height: 52px; margin: 0 auto 4px; border-radius: 11px; background: #f3efff;
+      color: var(--accent); font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    }
+    .style-pick strong { display: block; font-size: 11.5px; color: var(--ink); }
+    .style-pick span { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; }
+    .accent-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 9px 10px; margin-bottom: 7px;
+    }
+    .accent-sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+    .autosave-banner {
+      background: #ecfdf5; border: 1.5px solid #a7f3d0; color: #065f46; border-radius: 12px;
+      padding: 10px 12px; font-size: 12px; line-height: 1.4; margin-top: 10px;
+    }
     .status-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 12px; color: var(--muted); }
     .state-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .state-chip {
@@ -189,13 +243,15 @@
       background: #1b1630; color: #f3efff; border-radius: 12px; padding: 11px;
       white-space: pre-wrap; line-height: 1.45; margin-top: 8px; max-height: 190px; overflow-y: auto;
     }
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--ink); }
+    .toggle-row label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
       <span><span style="color:var(--accent);">my</span>scots</span>
-      <span class="tag">Studio v1.0</span>
+      <span class="tag">Studio v2.0 · 5 Art Universes</span>
     </div>
     <div class="row">
       <button class="btn btn-ghost btn-sm" id="btnSaveDna">Save DNA</button>
@@ -225,6 +281,24 @@
             Generate any character in <strong>Photo Lab</strong> or <strong>Customize</strong>, then click <strong>Save to My Showcases</strong> above the stage to keep &amp; replay it here anytime!
           </div>
           <div class="grid-2" id="myShowcasesGrid" style="display:none;"></div>
+        </div>
+
+        <!-- NEW: FLUID v2.0 NON-ROBOTIC CAST (5 ART UNIVERSES · CURVED IK · 6 BODY ARCHETYPES!) -->
+        <div class="section">
+          <div class="sec-head">
+            <h3 class="sec-title">Fluid v2 Cast (5 Art Universes · 6 Body Types)</h3>
+            <button class="btn btn-primary btn-sm" id="btnJumpCustomizeV2">Customize Live &rarr;</button>
+          </div>
+          <div class="sec-hint" style="margin-bottom:8px;">
+            Switch ANY character live across <strong>Vinyl Pop</strong>, <strong>Bento Cut</strong>, <strong>Editorial Ink</strong>, <strong>Storybook</strong>, and <strong>PopBlock</strong> right above the stage!
+          </div>
+          <div class="filter-row" id="v2FilterBar">
+            <button class="state-chip active" data-v2filter="all">All (14)</button>
+            <button class="state-chip" data-v2filter="original">Original Flagship (6)</button>
+            <button class="state-chip" data-v2filter="storybook">Storybook v2 (2)</button>
+            <button class="state-chip" data-v2filter="popblock">PopBlock Classic (6)</button>
+          </div>
+          <div class="grid-2" id="v2CastGrid"></div>
         </div>
 
         <div class="section">
@@ -287,178 +361,227 @@
         </div>
       </div>
 
-      <!-- TAB 2: PHOTO LAB WITH CLEAR VISUAL "INPUT -> EXPECTED RESULT" UX -->
+      <!-- TAB 2: UPGRADED PHOTO LAB (CLEAN 4-STEP UX · STYLE PICKER · AUTO-SAVE · LIVE CUSTOMIZE!) -->
       <div id="tabPanel_photo" style="display:none;">
-        <!-- STEP 1: CHOOSE WHAT YOU WANT TO MAKE (WITH LIVE VISUAL EXPECTATION!) -->
-        <div class="section">
-          <div class="sec-head">
-            <h3 class="sec-title">Step 1: What Kind of Mascot Are You Making?</h3>
-          </div>
-          <div class="grid-3" id="enginePicker">
-            <button class="pill active" data-engine="path_c_humanoid">
-              <strong>Human / Character Replica</strong>
-              <span>Full-body IK skeleton · props · outfits · 7 states</span>
-            </button>
-            <button class="pill" data-engine="path_c_blob">
-              <strong>Cute Blob / Brand Object</strong>
-              <span>42 Wuggi states + 5 Streak Films (AI or Trace)</span>
-            </button>
-            <button class="pill" data-engine="path_b">
-              <strong>Keep Exact Photo Pixels</strong>
-              <span>Split Head/Body cutout puppet · 8 states</span>
-            </button>
-          </div>
-
-          <!-- DYNAMIC VISUAL EXPECTATION CARD ("Give This Picture -> Expect This Result") -->
-          <div class="expect-card" id="expect_path_c_humanoid">
-            <div class="expect-label">What to Expect: Upload a Human/Character Photo &rarr; Get a Full-Body IK Replica</div>
-            <div class="expect-pair">
-              <div class="expect-tile">
-                <img src="/assets/ref-royal-sage.jpg" alt="Example input photo" />
-                <span>You Upload This Photo</span>
-              </div>
-              <div class="hero-arrow">&rarr;</div>
-              <div class="expect-tile">
-                <img src="/assets/out-royal-sage.png" alt="Expected animated replica" />
-                <span>You Get This 60fps IK Rig</span>
-              </div>
-            </div>
-            <div class="sec-hint" style="margin-top:7px;">
-              Uses our <strong>Few-Shot Humanoid Blueprint Engine + Pass 2 Skia Visual QA</strong> so Gemini replicates glasses, mustaches, hats, capes, held props, and shoes onto a full articulated skeleton!
-            </div>
-          </div>
-
-          <div class="expect-card" id="expect_path_c_blob" style="display:none;">
-            <div class="expect-label">What to Expect: Upload Any Object / Pet / Logo &rarr; Get 42 Wuggi States + Streak Films</div>
-            <div class="expect-grid4">
-              <img src="/assets/out-blob-tall-bean.png" alt="Tall Bean" />
-              <img src="/assets/out-blob-ghost.png" alt="Ghost" />
-              <img src="/assets/out-blob-cube.png" alt="Cube" />
-              <img src="/assets/out-blob-cloud.png" alt="Cloud" />
-            </div>
-            <div class="sec-hint" style="margin-top:7px;">
-              Choose <strong>Instant Offline Multi-Color Trace ($0.00)</strong> for logos/objects OR <strong>Gemini AI Vector Designer</strong> for expressive custom vector characters!
-            </div>
-          </div>
-
-          <div class="expect-card" id="expect_path_b" style="display:none;">
-            <div class="expect-label">What to Expect: Keeps 100% of Your Exact 3D / Painted / Nano Banana Art</div>
-            <div class="expect-pair">
-              <div class="expect-tile">
-                <img src="/assets/ref-cozy-grandpa.jpg" alt="Original art" />
-                <span>Your Exact Illustration</span>
-              </div>
-              <div class="hero-arrow">&rarr;</div>
-              <div class="expect-tile">
-                <img src="/assets/ref-cozy-grandpa.jpg" alt="Split puppet" style="filter:drop-shadow(0 6px 8px rgba(124,92,252,.25));" />
-                <span>Cutout + Split Head/Body Puppet</span>
-              </div>
-            </div>
-            <div class="sec-hint" style="margin-top:7px;">
-              Zero redraw! Removes background, splits Head &amp; Body cleanly, and animates 8 elastic puppet states (with optional live blinking eyes &amp; talking mouth).
-            </div>
-          </div>
-        </div>
-
-        <!-- STEP 2: UPLOAD PHOTO + FETCH LATEST MODELS -->
-        <div class="section">
-          <div class="sec-head">
-            <h3 class="sec-title">Step 2: Drop Your Photo &amp; Select Model</h3>
-            <span class="tag" id="aiBadge">Ready</span>
+        <!-- STEP 1: DROP PHOTO & CHOOSE ENGINE -->
+        <div class="step-card">
+          <div class="step-head">
+            <div class="step-label"><span class="step-num">1</span>Upload Photo &amp; Creation Mode</div>
+            <span class="tag tag-mint">Auto-Saves</span>
           </div>
           <label class="dropzone" id="photoDrop">
             <input type="file" id="photoInput" accept="image/*" />
-            <div class="drop-title">Drag &amp; Drop Your Character Photo Here (or Click)</div>
-            <div class="drop-sub">Best results: full-body character centered on a clean background</div>
+            <div class="drop-title">Drop Your Character or Mascot Photo Here (or Click)</div>
+            <div class="drop-sub">Works with portraits, full-body photos, sketches, or AI illustrations</div>
           </label>
-          <div id="uploadedPhotoBar" style="display:none;margin-top:9px;" class="row">
-            <div class="preview-box" style="width:76px;flex-shrink:0;padding:4px;">
-              <img id="photoThumb" alt="Uploaded photo" style="height:64px;" />
+          <div id="uploadedPhotoBar" style="display:none;margin-top:9px;padding:7px;background:#fff;border:1px solid var(--line);border-radius:11px;" class="row">
+            <div class="preview-box" style="width:68px;flex-shrink:0;padding:3px;">
+              <img id="photoThumb" alt="Uploaded photo" style="height:58px;" />
             </div>
             <div style="flex:1;font-size:12px;">
               <strong id="uploadedPhotoName">Photo loaded</strong>
-              <div class="sec-hint">Ready to generate with your selected mode!</div>
+              <div class="sec-hint">Ready — pick your preferred style below and generate!</div>
             </div>
           </div>
 
-          <div class="field" style="margin-top:10px;">
-            <label>Gemini API Key (in-memory only — click Fetch Latest Models for Gemini 3 / 2.5 / Image)</label>
-            <div class="row">
-              <input type="password" id="inpGeminiKey" placeholder="AIza..." style="flex:1;" />
-              <button class="btn btn-ghost btn-sm" id="btnFetchModels" style="white-space:nowrap;">Fetch Latest Models</button>
-            </div>
-            <div class="sec-hint" id="modelFetchStatus" style="margin-top:4px;">Paste your key and click Fetch Latest Models to pick any live model on your account.</div>
+          <div class="grid-3" id="enginePicker" style="margin-top:10px;">
+            <button class="pill active" data-engine="fluid_v2_ai">
+              <strong>Fluid v2 Character</strong>
+              <span>5 Art Styles · Curved IK · 100% Customizable</span>
+            </button>
+            <button class="pill" data-engine="path_c_blob">
+              <strong>Cute Blob / Object</strong>
+              <span>42 Wuggi states + 5 Streak Films</span>
+            </button>
+            <button class="pill" data-engine="path_b">
+              <strong>Exact Photo Cutout</strong>
+              <span>Keeps 100% photo pixels · 8 states</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: FIRST-IMPRESSION STYLE & PREFERENCES (PASSED DIRECTLY TO AI!) -->
+        <div class="step-card" id="photoStep2FluidV2">
+          <div class="step-head">
+            <div class="step-label"><span class="step-num">2</span>Pick Style &amp; Preferences (Sent to AI)</div>
+            <span class="tag" id="photoStyleSelectedTag">Auto Best</span>
+          </div>
+          <div class="sec-hint" style="margin-bottom:8px;">
+            Choose a first-impression style or let AI pick — you can switch styles, swap any part, or edit all 15 colors live after generation for <strong>$0.00</strong>.
+          </div>
+          <div class="style-pick-grid" id="photoStyleGrid">
+            <button class="style-pick active" data-pstyle="auto">
+              <div class="sp-badge">AUTO</div>
+              <strong>AI Picks Best</strong>
+              <span>Matches photo vibe</span>
+            </button>
+            <button class="style-pick" data-pstyle="random">
+              <div class="sp-badge" style="background:#fff1f2;color:#e11d48;">RANDOM</div>
+              <strong>Surprise Me</strong>
+              <span>Fun random universe</span>
+            </button>
+            <button class="style-pick" data-pstyle="vinyl_pop">
+              <img src="/assets/v2-orig_sora.png" alt="Vinyl Pop" />
+              <strong>Vinyl Pop</strong>
+              <span>2.5D Glossy Toy</span>
+            </button>
+            <button class="style-pick" data-pstyle="bento_cut">
+              <img src="/assets/v2-orig_kiko.png" alt="Bento Cut" />
+              <strong>Bento Cut</strong>
+              <span>Tactile Neo-Geo</span>
+            </button>
+            <button class="style-pick" data-pstyle="editorial_ink">
+              <img src="/assets/v2-orig_pip.png" alt="Editorial Ink" />
+              <strong>Editorial Ink</strong>
+              <span>Warm Indie Ink</span>
+            </button>
+            <button class="style-pick" data-pstyle="storybook_editorial">
+              <img src="/assets/v2-sage_v2_fluid.png" alt="Storybook" />
+              <strong>Storybook</strong>
+              <span>Tailored Classic</span>
+            </button>
+            <button class="style-pick" data-pstyle="popblock_studio">
+              <img src="/assets/v2-pop_leo.png" alt="PopBlock" />
+              <strong>PopBlock</strong>
+              <span>Bright Color-Block</span>
+            </button>
           </div>
 
-          <!-- Per-mode controls -->
-          <div id="opts_humanoid">
-            <div class="grid-2">
-              <div class="field">
-                <label>Pass 1 Draw Model</label>
-                <select id="pcDrawModel">
-                  <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-                  <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Pass 2 Skia Visual QA Model</label>
-                <select id="pcQaModel">
-                  <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-                  <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label>Optional Custom Model ID Override</label>
-              <input type="text" id="pcCustomModel" placeholder="Leave blank to use dropdowns above" />
-            </div>
-            <label style="font-size:12px;display:flex;align-items:center;gap:7px;cursor:pointer;">
-              <input type="checkbox" id="pcRunQa" checked /> Run Pass 2 Real Skia Skottie Visual Self-Critique &amp; Refinement
-            </label>
-          </div>
-
-          <div id="opts_blob_mode" style="display:none;">
-            <div class="field">
-              <label>Blob Photo Method</label>
-              <select id="blobMethod">
-                <option value="path_a">Path A: Instant Offline Multi-Color Vector Trace ($0.00 · &lt;1s)</option>
-                <option value="path_c">Path C: Gemini AI Custom Blob Vector Designer + Skia QA</option>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="field" style="margin-bottom:6px;">
+              <label>Body Silhouette</label>
+              <select id="photoBodyPref">
+                <option value="auto">Auto (Match Photo Proportions)</option>
+                <option value="mini_pill">Mini Pill (Compact Cute)</option>
+                <option value="tall_slim">Tall Athletic (Sleek)</option>
+                <option value="cozy_pear">Cozy Pear (Warm &amp; Soft)</option>
+                <option value="broad_hero">Broad Hero (Strong)</option>
+                <option value="angular_cool">Angular Cool (Edgy)</option>
+                <option value="round_plush">Round Plush (Cuddly)</option>
               </select>
             </div>
-            <div id="opts_path_a_sub" class="grid-2">
-              <div class="field"><label>Color Layers (<span id="paColorsVal">5</span>)</label><input type="range" id="paColors" min="2" max="6" value="5" /></div>
-              <div class="field"><label>BG Tolerance (<span id="paTolVal">44</span>)</label><input type="range" id="paTol" min="15" max="100" value="44" /></div>
+            <div class="field" style="margin-bottom:6px;">
+              <label>Acting Temperament</label>
+              <select id="photoActingPref">
+                <option value="auto">Auto (Match Expression)</option>
+                <option value="energetic">Energetic &amp; Bouncy</option>
+                <option value="cool_deadpan">Cool Deadpan</option>
+                <option value="warm_cozy">Warm &amp; Cozy</option>
+                <option value="royal_dramatic">Royal Dramatic</option>
+                <option value="shy_sweet">Shy &amp; Sweet</option>
+              </select>
             </div>
-            <label id="paFaceWrap" style="font-size:12px;display:flex;align-items:center;gap:7px;cursor:pointer;">
-              <input type="checkbox" id="paMountFace" checked /> Mount Wuggi-Glass 2.5D animated eyes &amp; smile onto traced shape
-            </label>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Optional Detail Hint for AI</label>
+            <input type="text" id="photoUserNote" placeholder="e.g. keep the gold crown, round glasses, or warm cozy sweater" />
+          </div>
+        </div>
+
+        <!-- MODE-SPECIFIC OPTIONS FOR BLOB / PUPPET (SHOWN ONLY WHEN SELECTED!) -->
+        <div class="step-card" id="opts_blob_mode" style="display:none;">
+          <div class="step-head">
+            <div class="step-label"><span class="step-num">2</span>Blob / Brand Object Settings</div>
+            <span class="tag">42 States</span>
+          </div>
+          <div class="field">
+            <label>Blob Photo Method</label>
+            <select id="blobMethod">
+              <option value="path_a">Path A: Instant Offline Multi-Color Vector Trace ($0.00 · &lt;1s)</option>
+              <option value="path_c">Path C: Gemini AI Custom Blob Vector Designer + Skia QA</option>
+            </select>
+          </div>
+          <div id="opts_path_a_sub" class="grid-2">
+            <div class="field"><label>Color Layers (<span id="paColorsVal">5</span>)</label><input type="range" id="paColors" min="2" max="6" value="5" /></div>
+            <div class="field"><label>BG Tolerance (<span id="paTolVal">44</span>)</label><input type="range" id="paTol" min="15" max="100" value="44" /></div>
+          </div>
+          <label id="paFaceWrap" style="font-size:12px;display:flex;align-items:center;gap:7px;cursor:pointer;">
+            <input type="checkbox" id="paMountFace" checked /> Mount Wuggi-Glass 2.5D animated eyes &amp; smile onto traced shape
+          </label>
+        </div>
+
+        <div class="step-card" id="opts_puppet" style="display:none;">
+          <div class="step-head">
+            <div class="step-label"><span class="step-num">2</span>Exact Photo Cutout Settings</div>
+            <span class="tag">8 States</span>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Vision Model</label><select id="pbVisionModel"><option value="gemini-2.5-flash">gemini-2.5-flash</option></select></div>
+            <div class="field"><label>Image-Edit Model</label><select id="pbImageModel"><option value="gemini-2.5-flash-image-preview">gemini-2.5-flash-image-preview</option></select></div>
+          </div>
+          <div class="field"><label>BG Removal Tolerance (<span id="pbTolVal">42</span>)</label><input type="range" id="pbTol" min="15" max="100" value="42" /></div>
+          <label style="font-size:12px;display:flex;align-items:center;gap:7px;cursor:pointer;margin-bottom:5px;">
+            <input type="checkbox" id="pbOverlayFace" /> Overlay live animated blinking eyes &amp; talking mouth
+          </label>
+          <label style="font-size:12px;display:flex;align-items:center;gap:7px;cursor:pointer;">
+            <input type="checkbox" id="pbCleanFace" /> Use Image-Edit AI to erase static eyes before overlaying live eyes
+          </label>
+        </div>
+
+        <!-- STEP 3: GEMINI KEY, MODELS & GENERATE -->
+        <div class="step-card" id="photoStep3Models">
+          <div class="step-head">
+            <div class="step-label"><span class="step-num">3</span>AI Engine &amp; Generate</div>
+            <span class="tag" id="aiBadge">Ready</span>
           </div>
 
-          <div id="opts_puppet" style="display:none;">
-            <div class="grid-2">
-              <div class="field"><label>Vision Model</label><select id="pbVisionModel"><option value="gemini-2.5-flash">gemini-2.5-flash</option></select></div>
-              <div class="field"><label>Image-Edit Model</label><select id="pbImageModel"><option value="gemini-2.5-flash-image-preview">gemini-2.5-flash-image-preview</option></select></div>
+          <div id="opts_ai_creds">
+            <div class="field">
+              <label>Gemini API Key (in-memory only — supports Gemini 2.5 &amp; 3.x)</label>
+              <div class="row">
+                <input type="password" id="inpGeminiKey" placeholder="AIza..." style="flex:1;" />
+                <button class="btn btn-ghost btn-sm" id="btnFetchModels" style="white-space:nowrap;">Fetch Latest Models</button>
+              </div>
+              <div class="sec-hint" id="modelFetchStatus" style="margin-top:4px;">Paste key &amp; click Fetch Latest Models to pick any live model on your account.</div>
             </div>
-            <div class="field"><label>BG Removal Tolerance (<span id="pbTolVal">42</span>)</label><input type="range" id="pbTol" min="15" max="100" value="42" /></div>
-            <label style="font-size:12px;display:flex;align-items:center;gap:7px;cursor:pointer;margin-bottom:5px;">
-              <input type="checkbox" id="pbOverlayFace" /> Overlay live animated blinking eyes &amp; talking mouth
-            </label>
-            <label style="font-size:12px;display:flex;align-items:center;gap:7px;cursor:pointer;">
-              <input type="checkbox" id="pbCleanFace" /> Use Image-Edit AI to erase static eyes before overlaying live eyes
-            </label>
+
+            <div id="opts_humanoid">
+              <div class="grid-2">
+                <div class="field">
+                  <label>Pass 1 Design Model</label>
+                  <select id="pcDrawModel">
+                    <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                    <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Pass 2 Skia Visual QA Model</label>
+                  <select id="pcQaModel">
+                    <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                    <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                  </select>
+                </div>
+              </div>
+              <details style="margin-bottom:8px;">
+                <summary class="sec-hint" style="cursor:pointer;font-weight:700;">Advanced: Custom Model Override &amp; Pass 2 QA</summary>
+                <div style="margin-top:7px;">
+                  <div class="field">
+                    <label>Optional Custom Model ID Override</label>
+                    <input type="text" id="pcCustomModel" placeholder="Leave blank to use dropdowns above" />
+                  </div>
+                  <label style="font-size:12px;display:flex;align-items:center;gap:7px;cursor:pointer;">
+                    <input type="checkbox" id="pcRunQa" checked /> Run Pass 2 Real Skia Skottie Visual Self-Critique &amp; Refinement
+                  </label>
+                </div>
+              </details>
+            </div>
           </div>
 
-          <button class="btn btn-primary" id="btnRunPhotoEngine" style="width:100%;margin-top:12px;padding:11px;">
-            Generate Animated Mascot from Photo
+          <button class="btn btn-primary" id="btnRunPhotoEngine" style="width:100%;padding:12px;font-size:13.5px;">
+            Generate Fluid v2 Mascot from Photo
           </button>
 
           <div id="engineOutputBox" style="display:none;margin-top:10px;">
-            <div class="info-box" id="engineSummaryBox"></div>
+            <div class="autosave-banner" id="engineSummaryBox"></div>
+            <div class="row" id="postGenActions" style="margin-top:8px;display:none;">
+              <button class="btn btn-primary" id="btnCustomizeGenerated" style="flex:1;">Customize This Mascot Live &rarr;</button>
+              <button class="btn btn-ghost" id="btnViewSavedShowcase">My Showcases</button>
+            </div>
             <div class="preview-pair" id="enginePreviewPair"></div>
           </div>
         </div>
 
-        <!-- STEP 3: PROMPT BUILDER WITH EDITABLE PLACEHOLDERS -->
+        <!-- OPTIONAL: TEST IMAGE PROMPT BUILDER -->
         <div class="section">
           <details>
             <summary style="font-size:12.5px;font-weight:800;cursor:pointer;">Need a Test Image? Open Custom Style Prompt Builder (With [PLACEHOLDERS])</summary>
@@ -487,22 +610,166 @@
         </div>
       </div>
 
-      <!-- TAB 3: MANUAL CUSTOMIZER (BLOBS + 5 RIGGED STYLES) -->
+      <!-- TAB 3: LIVE CUSTOMIZER (FLUID v2 STUDIO + BLOBS + v1 RIGGED) -->
       <div id="tabPanel_customize" style="display:none;">
         <div class="section">
-          <div class="row-between" style="margin-bottom:10px;">
+          <div class="row-between" style="margin-bottom:10px;flex-wrap:wrap;">
             <div class="segmented">
-              <button class="seg-btn active" id="modeBlob">Blob Templates (42 States)</button>
-              <button class="seg-btn" id="modeRigged">5 Rigged Styles</button>
+              <button class="seg-btn active" id="modeFluidV2">Fluid v2 (5 Styles)</button>
+              <button class="seg-btn" id="modeBlob">Blobs (42 States)</button>
+              <button class="seg-btn" id="modeRigged">v1 Rigged (5)</button>
             </div>
           </div>
-          <div class="field" style="margin-bottom:0;">
+          <div class="field" id="legacyNameWrap" style="margin-bottom:0;display:none;">
             <label>Mascot Name</label>
             <input type="text" id="inpName" value="Tall Bean Matcha Sprout" />
           </div>
         </div>
 
-        <div id="customBlob">
+        <!-- BRAND-NEW FLUID v2 LIVE MODULAR CHARACTER CUSTOMIZER -->
+        <div id="customFluidV2">
+          <div class="section">
+            <div class="row" style="margin-bottom:10px;">
+              <input type="text" id="v2Name" value="Kiko (Bento Barista)" style="flex:1;" />
+              <button class="btn btn-coral btn-sm" id="btnRandomV2" style="white-space:nowrap;">Randomize</button>
+            </div>
+            <div class="sec-head"><h3 class="sec-title">1. Art Universe (5 Flagship Styles)</h3></div>
+            <div class="grid-2" id="v2UniverseGrid"></div>
+          </div>
+
+          <div class="section">
+            <div class="sec-head"><h3 class="sec-title">2. Body Archetype (6 Distinct Silhouettes)</h3></div>
+            <div class="grid-3" id="v2BodyGrid"></div>
+          </div>
+
+          <div class="section">
+            <div class="sec-head"><h3 class="sec-title">3. Acting Temperament</h3></div>
+            <div class="filter-row" id="v2ActingGrid" style="margin-bottom:0;"></div>
+          </div>
+
+          <div class="section">
+            <div class="sec-head"><h3 class="sec-title">4. Modular Parts (Hair · Eyes · Outfit · Props)</h3></div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Hair &amp; Headgear (13)</label>
+                <select id="v2Hair">
+                  <option value="afro_puff">Afro Puff + Star Clip</option>
+                  <option value="swoop_bob">Designer Swoop Bob</option>
+                  <option value="space_buns">Twin Space Buns + Clips</option>
+                  <option value="chef_beret">Jaunty Artist Beret</option>
+                  <option value="fluffy_quiff">Fluffy Quiff</option>
+                  <option value="curly_cloud">Curly Cloud + Headband</option>
+                  <option value="angular_waterfall">Angular Waterfall</option>
+                  <option value="top_bun">Top Bun + Scrunchie</option>
+                  <option value="turban">Royal Turban + Jewel</option>
+                  <option value="knit_beanie">Knit Beanie + Pom</option>
+                  <option value="side_part">Classic Side Part</option>
+                  <option value="short_fade">Short Clean Fade</option>
+                  <option value="bald_gloss">Glossy Bald</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Eye Personality (6)</label>
+                <select id="v2EyeStyle">
+                  <option value="auto">Auto (Match Art Universe)</option>
+                  <option value="vinyl_gloss">Vinyl Gloss Collectible</option>
+                  <option value="bento_iris">Bento Wide Tinted Iris</option>
+                  <option value="editorial_spark">Editorial Lash Spark</option>
+                  <option value="pop_glass">PopBlock Luminous Glass</option>
+                  <option value="minimal_dot">Minimal Chic Dot</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Outfit Style (7)</label>
+                <select id="v2Outfit">
+                  <option value="apron_pocket">Barista / Baker Apron</option>
+                  <option value="varsity_stripe">Varsity Chevron Stripe</option>
+                  <option value="colorblock_tee">Colorblock Tee</option>
+                  <option value="coat_collar">Cardigan + Collar</option>
+                  <option value="puffer_vest">Cozy Puffer Vest</option>
+                  <option value="royal_kurta">Royal Kurta + Sash</option>
+                  <option value="hoodie_zip">Minimal Hoodie</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Footwear (3)</label>
+                <select id="v2Shoes">
+                  <option value="pill_sneakers">Designer Sneakers</option>
+                  <option value="crocs_clogs">Cozy Clogs</option>
+                  <option value="royal_mojari">Royal Curled Mojari</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Glasses / Shades (4)</label>
+                <select id="v2Glasses">
+                  <option value="none">None</option>
+                  <option value="retro_shades">Retro Tinted Shades</option>
+                  <option value="round">Round Frames</option>
+                  <option value="square">Square Frames</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Facial Hair (4)</label>
+                <select id="v2FacialHair">
+                  <option value="none">None</option>
+                  <option value="handlebar_grand">Grand Handlebar</option>
+                  <option value="full_beard">Plush Full Beard</option>
+                  <option value="chevron_stache">Cozy Chevron Stache</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Held Hand Prop (6)</label>
+                <select id="v2Prop">
+                  <option value="none">None</option>
+                  <option value="coffee_cup">Artisan Coffee Cup</option>
+                  <option value="vinyl_disc">Retro Vinyl Record</option>
+                  <option value="star_wand">Glowing Star Wand</option>
+                  <option value="paint_brush">Artist Paint Brush</option>
+                  <option value="royal_scepter">Royal Gold Scepter</option>
+                </select>
+              </div>
+            </div>
+            <div class="toggle-row">
+              <label><input type="checkbox" id="v2Cape" /> Flowing Back Cape</label>
+              <label><input type="checkbox" id="v2Earring" /> Gold Hoop Earring</label>
+              <label><input type="checkbox" id="v2Tilak" /> Forehead Tilak</label>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="sec-head"><h3 class="sec-title">5. Full Per-Element Color Studio (Every Mascot Part!)</h3></div>
+            <div class="filter-row" id="v2PalettePresets"></div>
+            <div class="color-grid">
+              <div class="field"><label>Skin</label><input type="color" id="v2SkinHex" value="#8C5336" /></div>
+              <div class="field"><label>Cheeks</label><input type="color" id="v2CheekHex" value="#E8736A" /></div>
+              <div class="field"><label>Eyelids</label><input type="color" id="v2EyelidHex" value="#C88E70" /></div>
+              <div class="field"><label>Eye Iris</label><input type="color" id="v2IrisHex" value="#18A878" /></div>
+              <div class="field"><label>Brows</label><input type="color" id="v2BrowHex" value="#1F3A3D" /></div>
+              <div class="field"><label>Hair</label><input type="color" id="v2HairHex" value="#1F3A3D" /></div>
+              <div class="field"><label>Hair Acc</label><input type="color" id="v2HairAccHex" value="#FFD23F" /></div>
+              <div class="field"><label>Beard/Stache</label><input type="color" id="v2FacialHairHex" value="#2B232B" /></div>
+              <div class="field"><label>Glasses</label><input type="color" id="v2GlassesHex" value="#3B3046" /></div>
+              <div class="field"><label>Top</label><input type="color" id="v2TopHex" value="#FFF1D6" /></div>
+              <div class="field"><label>Outfit Acc</label><input type="color" id="v2AccHex" value="#1D8A6B" /></div>
+              <div class="field"><label>Pants</label><input type="color" id="v2BotHex" value="#D96B43" /></div>
+              <div class="field"><label>Shoes</label><input type="color" id="v2ShoeHex" value="#1F3A3D" /></div>
+              <div class="field"><label>Shoe Trim</label><input type="color" id="v2ShoeAccHex" value="#FFD23F" /></div>
+              <div class="field"><label>Cape</label><input type="color" id="v2CapeHex" value="#3B65F5" /></div>
+            </div>
+          </div>
+
+          <!-- LIVE VISUAL SURGERY FOR AI BESPOKE ACCENTS (AUTO-SHOWN WHEN CHARACTER HAS CUSTOM ACCENTS!) -->
+          <div class="section" id="v2AccentsSection" style="display:none;">
+            <div class="sec-head">
+              <h3 class="sec-title">6. AI Bespoke Accents (Live Visual Surgery)</h3>
+              <span class="tag tag-mint" id="v2AccentsCount">0 accents</span>
+            </div>
+            <div class="sec-hint" style="margin-bottom:8px;">Nudge position, scale, recolor, or toggle any AI-drawn signature accent live at 60fps.</div>
+            <div id="v2AccentsList"></div>
+          </div>
+        </div>
+
+        <div id="customBlob" style="display:none;">
           <div class="section">
             <div class="sec-head"><h3 class="sec-title">Body Silhouette</h3></div>
             <div class="grid-2" id="archetypeGrid"></div>
@@ -579,23 +846,51 @@
           <button class="seg-btn" data-pack="evolve">Evolve Films (5)</button>
         </div>
         <div class="row" style="margin-left:auto;">
-          <button class="btn btn-ghost btn-sm" id="btnBgToggle">Dark Stage</button>
+          <div class="segmented" id="bgPicker">
+            <button class="seg-btn active" data-bg="light">Light</button>
+            <button class="seg-btn" data-bg="dark">Dark</button>
+            <button class="seg-btn" data-bg="mint">Mint</button>
+            <button class="seg-btn" data-bg="grid">Grid</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btnZoomToggle">1.2x</button>
           <button class="btn btn-mint btn-sm" id="btnSaveShowcase">Save to My Showcases</button>
           <button class="btn btn-primary btn-sm" id="btnDownloadJson">Download JSON</button>
         </div>
       </div>
 
-      <!-- LOCAL $0.00 ART-STYLE REMIX BAR (Auto-shown for Path C Humanoids & Blobs — including My Showcases!) -->
-      <div id="localStyleBar" style="display:none;margin-bottom:10px;padding:8px 10px;background:#f7f4ff;border:1px solid #dfd7ff;border-radius:12px;">
+      <!-- LOCAL $0.00 ART-STYLE REMIX BAR (Auto-shown for Fluid v2, Path C Humanoids & Blobs!) -->
+      <div id="localStyleBar" style="display:none;margin-bottom:10px;padding:9px 11px;background:#f7f4ff;border:1px solid #dfd7ff;border-radius:12px;">
         <div class="row-between" style="margin-bottom:6px;">
-          <span style="font-size:11px;font-weight:800;color:#5b21b6;text-transform:uppercase;letter-spacing:.05em;">Instant Local Art-Style Remix ($0.00 · No AI Call)</span>
-          <span class="tag tag-mint" id="localStyleTag">Storybook</span>
+          <span id="localStyleHeading" style="font-size:11px;font-weight:800;color:#5b21b6;text-transform:uppercase;letter-spacing:.05em;">Instant Local Art-Style Remix ($0.00 · No AI Call)</span>
+          <span class="tag tag-mint" id="localStyleTag">Vinyl Pop</span>
         </div>
         <div class="state-strip" id="localStyleStrip" style="margin-top:0;"></div>
+        <div id="v2ActingBarWrap" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #d8ceff;">
+          <div class="row-between" style="margin-bottom:5px;">
+            <span style="font-size:10.5px;font-weight:800;color:#6d5aa6;text-transform:uppercase;letter-spacing:.05em;">Live Acting Temperament</span>
+            <span class="sec-hint" id="v2ActingSummary">Energetic</span>
+          </div>
+          <div class="state-strip" id="v2ActingStrip" style="margin-top:0;"></div>
+        </div>
       </div>
 
       <div class="stage-wrap" id="stageWrap">
         <div id="lottieStage"></div>
+      </div>
+
+      <div class="stage-toolbar">
+        <div class="row">
+          <button class="btn btn-ghost btn-sm" id="btnPlayPause">Pause</button>
+          <div class="segmented" id="speedPicker">
+            <button class="seg-btn" data-speed="0.5">0.5x</button>
+            <button class="seg-btn active" data-speed="1">1x</button>
+            <button class="seg-btn" data-speed="1.5">1.5x</button>
+          </div>
+        </div>
+        <div class="scrubber-wrap">
+          <input type="range" id="frameScrubber" min="0" max="600" value="0" />
+          <span id="frameReadout">f 0</span>
+        </div>
       </div>
 
       <div class="status-bar">
@@ -635,14 +930,25 @@
       puppet: [
         ['Idle Breathe',0,120],['Happy Hop',121,240],['Wave Rock',241,360],['Talk Bounce',361,480],
         ['Hype Jump',481,600],['Jelly Squish',601,720],['Thinking',721,780],['Oops Recoil',781,840]
+      ],
+      fluid_v2: [
+        ['Idle Act',0,120],['Wave Cheer',121,240],['Talk Express',241,360],
+        ['Celebrate Jump',361,480],['Mood Reaction',481,600]
       ]
     };
 
     const state = {
       mode: 'blob',
       pack: 'core',
-      stageSource: 'path_c_humanoid',
-      selectedOption: 'path_c_humanoid',
+      stageSource: 'fluid_v2',
+      activeV2Id: 'orig_kiko',
+      activeV2Acting: 'energetic',
+      activeV2Filter: 'all',
+      activeV2Spec: null,
+      photoPreferredUniverse: 'auto',
+      isPlaying: true,
+      playbackSpeed: 1,
+      selectedOption: 'fluid_v2_ai',
       uploadedPhotoDataUrl: null,
       lastPreviewThumb: null,
       lastGeneratedName: null,
@@ -693,6 +999,7 @@
 
     /* ── Stage Playback ── */
     function getActiveStateList() {
+      if (state.stageSource === 'fluid_v2') return PACK_STATES.fluid_v2;
       if (state.stageSource === 'path_b') return PACK_STATES.puppet;
       if (state.stageSource === 'path_c_humanoid') return PACK_STATES.rigged;
       if (state.stageSource === 'path_a' || state.stageSource === 'path_c') return PACK_STATES[state.pack];
@@ -722,6 +1029,17 @@
         container: $('lottieStage'), renderer: 'svg', loop: true, autoplay: true,
         animationData: JSON.parse(JSON.stringify(doc)),
       });
+      state.lottieInst.setSpeed(state.playbackSpeed || 1);
+      state.isPlaying = true;
+      $('btnPlayPause').textContent = 'Pause';
+      const maxF = Math.max(1, Number(doc.op || 600));
+      $('frameScrubber').max = String(maxF);
+      state.lottieInst.addEventListener('enterFrame', () => {
+        if (!state.lottieInst) return;
+        const absF = Math.round((state.lottieInst.firstFrame || 0) + (state.lottieInst.currentFrame || 0));
+        $('frameScrubber').value = String(absF);
+        $('frameReadout').textContent = `f ${absF}`;
+      });
       playState(state.activeStateIdx);
     }
 
@@ -744,17 +1062,74 @@
       { id: 'retro_pie_ink', label: '1930s Pie-Cut Ink' },
     ];
 
+    const V2_UNIVERSE_PILLS = [
+      { id: 'vinyl_pop', label: 'Vinyl Pop' },
+      { id: 'bento_cut', label: 'Bento Cut' },
+      { id: 'editorial_ink', label: 'Editorial Ink' },
+      { id: 'storybook_editorial', label: 'Storybook' },
+      { id: 'popblock_studio', label: 'PopBlock' },
+    ];
+
+    const V2_ACTING_PILLS = [
+      { id: 'energetic', label: 'Energetic' },
+      { id: 'cool_deadpan', label: 'Cool Deadpan' },
+      { id: 'warm_cozy', label: 'Warm Cozy' },
+      { id: 'royal_dramatic', label: 'Royal Dramatic' },
+      { id: 'shy_sweet', label: 'Shy Sweet' },
+    ];
+
     function renderLocalStyleBar() {
       const bar = $('localStyleBar');
       const strip = $('localStyleStrip');
+      const actingWrap = $('v2ActingBarWrap');
+      const isV2 = state.stageSource === 'fluid_v2' && Boolean(state.activeV2Spec);
       const isHumanoid = state.stageSource === 'path_c_humanoid' && Boolean(state.activeHumanoidBlueprint);
       const isBlobBp = state.stageSource === 'path_c' && Boolean(state.activePathCBlueprint);
-      if (!isHumanoid && !isBlobBp) {
+      if (!isV2 && !isHumanoid && !isBlobBp) {
         bar.style.display = 'none';
         return;
       }
       bar.style.display = 'block';
       strip.innerHTML = '';
+      actingWrap.style.display = isV2 ? 'block' : 'none';
+
+      if (isV2) {
+        $('localStyleHeading').textContent = 'Switch Art Universe Live (5 Flagship Styles · $0.00)';
+        const curU = state.activeV2Spec.artUniverse || 'vinyl_pop';
+        const activeU = V2_UNIVERSE_PILLS.find((u) => u.id === curU) || V2_UNIVERSE_PILLS[0];
+        $('localStyleTag').textContent = activeU.label;
+        for (const u of V2_UNIVERSE_PILLS) {
+          const b = document.createElement('button');
+          b.className = 'state-chip' + (u.id === curU ? ' active' : '');
+          b.textContent = u.label;
+          b.onclick = () => {
+            state.activeV2Spec = { ...state.activeV2Spec, artUniverse: u.id };
+            syncFluidV2Inputs();
+            compileFluidV2Spec(state.activeV2Spec);
+          };
+          strip.appendChild(b);
+        }
+
+        const actStrip = $('v2ActingStrip');
+        actStrip.innerHTML = '';
+        const curAct = state.activeV2Spec.acting || 'energetic';
+        const activeA = V2_ACTING_PILLS.find((a) => a.id === curAct) || V2_ACTING_PILLS[0];
+        $('v2ActingSummary').textContent = activeA.label;
+        for (const a of V2_ACTING_PILLS) {
+          const b = document.createElement('button');
+          b.className = 'state-chip' + (a.id === curAct ? ' active' : '');
+          b.textContent = a.label;
+          b.onclick = () => {
+            state.activeV2Spec = { ...state.activeV2Spec, acting: a.id };
+            state.activeV2Acting = a.id;
+            syncFluidV2Inputs();
+            compileFluidV2Spec(state.activeV2Spec);
+          };
+          actStrip.appendChild(b);
+        }
+        return;
+      }
+      $('localStyleHeading').textContent = 'Instant Local Art-Style Remix ($0.00 · No AI Call)';
 
       if (isHumanoid) {
         const activeObj = HUMANOID_STYLE_PILLS.find((s) => s.id === state.activeLocalStyle) || HUMANOID_STYLE_PILLS[0];
@@ -852,30 +1227,72 @@
       };
     });
 
-    /* ── Photo Lab Visual Option Picker ── */
+    /* ── Photo Lab Clean Step-by-Step Picker & Style Selection ── */
+    const PHOTO_STYLE_LABELS = {
+      auto: 'Auto Best',
+      random: 'Random Surprise',
+      vinyl_pop: 'Vinyl Pop',
+      bento_cut: 'Bento Cut',
+      editorial_ink: 'Editorial Ink',
+      storybook_editorial: 'Storybook',
+      popblock_studio: 'PopBlock',
+    };
+
+    document.querySelectorAll('#photoStyleGrid .style-pick').forEach((btn) => {
+      btn.onclick = () => {
+        state.photoPreferredUniverse = btn.dataset.pstyle;
+        document.querySelectorAll('#photoStyleGrid .style-pick').forEach((b) => b.classList.toggle('active', b === btn));
+        $('photoStyleSelectedTag').textContent = PHOTO_STYLE_LABELS[state.photoPreferredUniverse] || state.photoPreferredUniverse;
+      };
+    });
+
+    function syncPhotoLabVisibility() {
+      const mode = state.selectedOption;
+      const isV2 = mode === 'fluid_v2_ai';
+      const isBlob = mode === 'path_c_blob';
+      const isPuppet = mode === 'path_b';
+      const isPathA = isBlob && $('blobMethod').value === 'path_a';
+
+      $('photoStep2FluidV2').style.display = isV2 ? 'block' : 'none';
+      $('opts_blob_mode').style.display = isBlob ? 'block' : 'none';
+      $('opts_puppet').style.display = isPuppet ? 'block' : 'none';
+      $('opts_path_a_sub').style.display = isPathA ? 'grid' : 'none';
+      $('paFaceWrap').style.display = isPathA ? 'flex' : 'none';
+      $('opts_ai_creds').style.display = isPathA ? 'none' : 'block';
+      $('opts_humanoid').style.display = isV2 || (isBlob && !isPathA) ? 'block' : 'none';
+
+      $('btnRunPhotoEngine').textContent = isV2
+        ? 'Generate Fluid v2 Mascot from Photo'
+        : isPathA
+          ? 'Trace Instant Offline Blob ($0.00)'
+          : isBlob
+            ? 'Generate AI Blob Mascot (42 States)'
+            : 'Build Exact Photo Cutout Puppet';
+    }
+
     document.querySelectorAll('#enginePicker .pill').forEach((btn) => {
       btn.onclick = () => {
         state.selectedOption = btn.dataset.engine;
         document.querySelectorAll('#enginePicker .pill').forEach((b) => b.classList.toggle('active', b === btn));
-        $('expect_path_c_humanoid').style.display = state.selectedOption === 'path_c_humanoid' ? 'block' : 'none';
-        $('expect_path_c_blob').style.display = state.selectedOption === 'path_c_blob' ? 'block' : 'none';
-        $('expect_path_b').style.display = state.selectedOption === 'path_b' ? 'block' : 'none';
-
-        $('opts_humanoid').style.display = state.selectedOption === 'path_c_humanoid' ? 'block' : 'none';
-        $('opts_blob_mode').style.display = state.selectedOption === 'path_c_blob' ? 'block' : 'none';
-        $('opts_puppet').style.display = state.selectedOption === 'path_b' ? 'block' : 'none';
+        syncPhotoLabVisibility();
       };
     });
 
-    $('blobMethod').onchange = () => {
-      const isA = $('blobMethod').value === 'path_a';
-      $('opts_path_a_sub').style.display = isA ? 'grid' : 'none';
-      $('paFaceWrap').style.display = isA ? 'flex' : 'none';
-      $('opts_humanoid').style.display = isA ? 'none' : 'block';
-    };
+    $('blobMethod').onchange = syncPhotoLabVisibility;
     $('paColors').oninput = () => { $('paColorsVal').textContent = $('paColors').value; };
     $('paTol').oninput = () => { $('paTolVal').textContent = $('paTol').value; };
     $('pbTol').oninput = () => { $('pbTolVal').textContent = $('pbTol').value; };
+
+    $('btnCustomizeGenerated').onclick = () => {
+      document.querySelector('[data-tab="customize"]').click();
+      if (state.stageSource === 'fluid_v2' && state.activeV2Spec) {
+        setCustomizeMode('fluid_v2');
+        syncFluidV2Inputs();
+      }
+    };
+    $('btnViewSavedShowcase').onclick = () => {
+      document.querySelector('[data-tab="showcase"]').click();
+    };
 
     bindDropzone($('photoDrop'), $('photoInput'), async (file) => {
       const dataUrl = await readFileAsDataUrl(file);
@@ -921,13 +1338,98 @@
       }
     };
 
+    async function autoSaveToMyShowcases(name, resultThumbUrl, includeUploadedSource = true) {
+      if (!state.lottieDoc) return null;
+      const sourceThumb = includeUploadedSource && state.uploadedPhotoDataUrl ? await shrinkDataUrl(state.uploadedPhotoDataUrl, 160) : null;
+      const resultThumb = resultThumbUrl ? await shrinkDataUrl(resultThumbUrl, 200) : captureStageSvgThumb();
+      const kindMap = {
+        fluid_v2: `Fluid v2 · ${UNIVERSE_LABEL_MAP[state.activeV2Spec?.artUniverse] || 'Custom'}`,
+        path_c_humanoid: 'Humanoid IK Replica',
+        path_c: 'AI Vector Blob (42 States)',
+        path_a: 'Multi-Color Vector Trace',
+        path_b: 'Split Photo Puppet',
+        template: state.mode === 'blob' ? 'Wuggi Blob Template' : 'Rigged Style Template',
+      };
+      const entry = {
+        id: `sc_${Date.now().toString(36)}`,
+        name: (name || 'My Custom Mascot').trim(),
+        savedAt: new Date().toISOString(),
+        stageSource: state.stageSource,
+        mode: state.mode,
+        pack: state.pack,
+        kindLabel: kindMap[state.stageSource] || 'Saved Mascot',
+        sourceThumb,
+        resultThumb,
+        v2Spec: state.stageSource === 'fluid_v2' ? state.activeV2Spec : null,
+        blueprint: state.activePathCBlueprint || null,
+        humanoidBlueprint: state.activeHumanoidBlueprint || null,
+        stylePreset: state.activeLocalStyle,
+        blobFinish: state.activeBlobFinish,
+        lottie: state.lottieDoc,
+      };
+      await putMyShowcase(entry);
+      await renderMyShowcases();
+      return entry;
+    }
+
     async function runSelectedPhotoEngine() {
       if (!state.uploadedPhotoDataUrl) { setStatus('Drop or browse a character photo first!'); return; }
       const btn = $('btnRunPhotoEngine');
       btn.disabled = true; btn.style.opacity = '0.65';
+      $('postGenActions').style.display = 'none';
       const apiKey = $('inpGeminiKey').value.trim() || undefined;
       try {
-        if (state.selectedOption === 'path_c_blob' && $('blobMethod').value === 'path_a') {
+        if (state.selectedOption === 'fluid_v2_ai') {
+          const customOverride = $('pcCustomModel').value.trim();
+          const drawModel = customOverride || $('pcDrawModel').value;
+          const qaModel = customOverride || $('pcQaModel').value;
+          const prefLabel = PHOTO_STYLE_LABELS[state.photoPreferredUniverse] || state.photoPreferredUniverse;
+          setStatus(`Hybrid AI designing Fluid v2 mascot (${prefLabel} · ${drawModel})...`);
+          const res = await fetch('/api/photo-to-v2', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              imageDataUrl: state.uploadedPhotoDataUrl,
+              apiKey,
+              preferredUniverse: state.photoPreferredUniverse,
+              preferredBody: $('photoBodyPref').value,
+              preferredActing: $('photoActingPref').value,
+              userNote: $('photoUserNote').value.trim() || undefined,
+              drawModel,
+              qaModel,
+              runVisualQa: $('pcRunQa').checked,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error);
+
+          state.stageSource = 'fluid_v2';
+          state.activeV2Spec = data.spec;
+          state.activeV2Id = data.spec.id;
+          state.activeV2Acting = data.spec.acting;
+          state.activeHumanoidBlueprint = null;
+          state.activePathCBlueprint = null;
+          state.activeStateIdx = 0;
+          state.lastPreviewThumb = data.thumbDataUrl || data.previewDataUrl;
+          state.lastGeneratedName = data.spec.name || 'AI Fluid Mascot';
+
+          $('packSwitcher').style.display = 'none';
+          syncFluidV2Inputs();
+          renderLocalStyleBar();
+          mountLottie(data.lottie);
+
+          // AUTO-SAVE IMMEDIATELY TO MY SHOWCASES!
+          await autoSaveToMyShowcases(data.spec.name, data.thumbDataUrl || data.previewDataUrl, true);
+
+          const uName = UNIVERSE_LABEL_MAP[data.resolvedUniverse] || data.resolvedUniverse;
+          $('rigBadge').textContent = `${uName} · $${data.estimatedCostUsd}`;
+          $('engineOutputBox').style.display = 'block';
+          $('postGenActions').style.display = 'flex';
+          $('btnCustomizeGenerated').style.display = 'inline-flex';
+          $('engineSummaryBox').innerHTML = `<strong>Auto-Saved "${data.spec.name}" to My Showcases!</strong><br/>Style: <strong>${uName}</strong> · Body: <strong>${data.spec.bodyArchetype}</strong> · Cost: <strong>$${data.estimatedCostUsd}</strong><br/><span style="font-size:11px;">${data.qaNotes || ''}</span>`;
+          $('enginePreviewPair').innerHTML = `<div class="preview-box"><img src="${state.uploadedPhotoDataUrl}" alt="Original"/><div class="preview-cap">Your Photo</div></div><div class="preview-box"><img src="${data.previewDataUrl}" alt="Fluid v2 Skia Render"/><div class="preview-cap">Fluid v2 (${uName})</div></div>`;
+          setStatus(`Auto-saved "${data.spec.name}" (${uName}) — switch all 5 styles above or click Customize Live!`);
+        } else if (state.selectedOption === 'path_c_blob' && $('blobMethod').value === 'path_a') {
           setStatus('Running Path A Multi-Color Vector Trace...');
           const res = await fetch('/api/path-a', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -936,17 +1438,20 @@
           const data = await res.json();
           if (!res.ok) throw new Error(data.error);
           state.stageSource = 'path_a'; state.activeStateIdx = 0;
-          state.activeHumanoidBlueprint = null; state.activePathCBlueprint = null;
+          state.activeHumanoidBlueprint = null; state.activePathCBlueprint = null; state.activeV2Spec = null;
           renderLocalStyleBar();
           $('packSwitcher').style.display = 'inline-flex';
           mountLottie(data.lottie);
-          $('rigBadge').textContent = `Path A · ${data.layerCount} layers`;
-          $('engineOutputBox').style.display = 'block';
-          $('engineSummaryBox').innerHTML = `<strong>Path A Multi-Color Vector Complete ($0.00)</strong><br/>Traced ${data.layerCount} layered cubic Bézier shapes rigged onto all 42 Wuggi states!`;
-          $('enginePreviewPair').innerHTML = `<div class="preview-box"><img src="${state.uploadedPhotoDataUrl}" alt="Original"/><div class="preview-cap">Uploaded</div></div><div class="preview-box">${data.svgPreview}<div class="preview-cap">Traced Vector</div></div>`;
           state.lastPreviewThumb = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data.svgPreview);
           state.lastGeneratedName = 'Traced Vector Mascot';
-          setStatus('Path A multi-color mascot live!');
+          await autoSaveToMyShowcases(state.lastGeneratedName, state.lastPreviewThumb, true);
+          $('rigBadge').textContent = `Path A · ${data.layerCount} layers`;
+          $('engineOutputBox').style.display = 'block';
+          $('postGenActions').style.display = 'flex';
+          $('btnCustomizeGenerated').style.display = 'none';
+          $('engineSummaryBox').innerHTML = `<strong>Auto-Saved Traced Vector Mascot ($0.00)!</strong><br/>Traced ${data.layerCount} layered cubic Bézier shapes rigged onto all 42 Wuggi states.`;
+          $('enginePreviewPair').innerHTML = `<div class="preview-box"><img src="${state.uploadedPhotoDataUrl}" alt="Original"/><div class="preview-cap">Uploaded</div></div><div class="preview-box">${data.svgPreview}<div class="preview-cap">Traced Vector</div></div>`;
+          setStatus('Auto-saved Path A multi-color mascot!');
         } else if (state.selectedOption === 'path_b') {
           setStatus('Running Path B Exact Photo Split-Layer Puppet...');
           const res = await fetch('/api/path-b', {
@@ -956,46 +1461,53 @@
           const data = await res.json();
           if (!res.ok) throw new Error(data.error);
           state.stageSource = 'path_b'; state.activeStateIdx = 0;
-          state.activeHumanoidBlueprint = null; state.activePathCBlueprint = null;
+          state.activeHumanoidBlueprint = null; state.activePathCBlueprint = null; state.activeV2Spec = null;
           renderLocalStyleBar();
           $('packSwitcher').style.display = 'none';
           mountLottie(data.lottie);
-          $('rigBadge').textContent = `Path B Puppet · $${data.estimatedCostUsd}`;
-          $('engineOutputBox').style.display = 'block';
-          $('engineSummaryBox').innerHTML = `<strong>Path B Puppet Live (${data.landmarks.source} · $${data.estimatedCostUsd})</strong><br/>100% original artwork split into articulated Head + Body layers!`;
-          $('enginePreviewPair').innerHTML = `<div class="preview-box"><img src="${state.uploadedPhotoDataUrl}" alt="Original"/><div class="preview-cap">Original</div></div><div class="preview-box"><img src="${data.cutoutPreviewDataUrl}" alt="Cutout"/><div class="preview-cap">Puppet Cutout</div></div>`;
           state.lastPreviewThumb = data.cutoutPreviewDataUrl;
           state.lastGeneratedName = data.landmarks.characterName || 'Photo Puppet';
-          setStatus(`Path B live: ${data.landmarks.characterName}`);
+          await autoSaveToMyShowcases(state.lastGeneratedName, state.lastPreviewThumb, true);
+          $('rigBadge').textContent = `Path B Puppet · $${data.estimatedCostUsd}`;
+          $('engineOutputBox').style.display = 'block';
+          $('postGenActions').style.display = 'flex';
+          $('btnCustomizeGenerated').style.display = 'none';
+          $('engineSummaryBox').innerHTML = `<strong>Auto-Saved "${state.lastGeneratedName}" ($${data.estimatedCostUsd})!</strong><br/>100% original artwork split into articulated Head + Body layers.`;
+          $('enginePreviewPair').innerHTML = `<div class="preview-box"><img src="${state.uploadedPhotoDataUrl}" alt="Original"/><div class="preview-cap">Original</div></div><div class="preview-box"><img src="${data.cutoutPreviewDataUrl}" alt="Cutout"/><div class="preview-cap">Puppet Cutout</div></div>`;
+          setStatus(`Auto-saved Path B puppet: ${state.lastGeneratedName}`);
         } else {
-          const rigType = state.selectedOption === 'path_c_humanoid' ? 'humanoid' : 'blob';
+          const rigType = 'blob';
           const customOverride = $('pcCustomModel').value.trim();
           const drawModel = customOverride || $('pcDrawModel').value;
           const qaModel = customOverride || $('pcQaModel').value;
-          setStatus(`Running Few-Shot Path C ${rigType === 'humanoid' ? 'Humanoid IK Replica' : 'Blob'} (${drawModel} -> ${qaModel})...`);
+          setStatus(`Running Gemini AI Blob Designer (${drawModel} -> ${qaModel})...`);
           const res = await fetch('/api/path-c', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ imageDataUrl: state.uploadedPhotoDataUrl, apiKey, rigType, drawModel, qaModel, pack: state.pack, runVisualQa: $('pcRunQa').checked }),
           });
           const data = await res.json();
           if (!res.ok) throw new Error(data.error);
-          state.stageSource = rigType === 'humanoid' ? 'path_c_humanoid' : 'path_c';
-          state.activeHumanoidBlueprint = rigType === 'humanoid' ? data.blueprint : null;
-          state.activePathCBlueprint = rigType === 'blob' ? data.blueprint : null;
+          state.stageSource = 'path_c';
+          state.activeHumanoidBlueprint = null;
+          state.activeV2Spec = null;
+          state.activePathCBlueprint = data.blueprint;
           state.activeLocalStyle = 'original';
           state.activeBlobFinish = data.blueprint.finish || 'storybook_gouache';
           state.activeStateIdx = 0;
-          $('packSwitcher').style.display = rigType === 'blob' ? 'inline-flex' : 'none';
+          $('packSwitcher').style.display = 'inline-flex';
           renderLocalStyleBar();
           mountLottie(data.lottie);
           const last = data.passes[data.passes.length - 1];
           state.lastPreviewThumb = last?.previewPngDataUrl || null;
-          state.lastGeneratedName = data.blueprint.name || 'AI Replica';
-          $('rigBadge').textContent = `Path C ${rigType} · $${data.estimatedCostUsd}`;
+          state.lastGeneratedName = data.blueprint.name || 'AI Blob Replica';
+          await autoSaveToMyShowcases(state.lastGeneratedName, state.lastPreviewThumb, true);
+          $('rigBadge').textContent = `AI Blob · $${data.estimatedCostUsd}`;
           $('engineOutputBox').style.display = 'block';
-          $('engineSummaryBox').innerHTML = `<strong>${data.blueprint.name} Ready!</strong><br/>Passes: ${data.passes.length} · Tokens: ${data.totalInputTokens.toLocaleString()} in / ${data.totalOutputTokens.toLocaleString()} out · Cost: <strong>$${data.estimatedCostUsd}</strong>${last?.likenessScore ? ` · Likeness: <strong>${last.likenessScore}/10</strong>` : ''}<br/><em>${last?.critique || data.blueprint.designNotes || ''}</em>`;
+          $('postGenActions').style.display = 'flex';
+          $('btnCustomizeGenerated').style.display = 'none';
+          $('engineSummaryBox').innerHTML = `<strong>Auto-Saved "${data.blueprint.name}" to My Showcases!</strong><br/>Passes: ${data.passes.length} · Cost: <strong>$${data.estimatedCostUsd}</strong>${last?.likenessScore ? ` · Likeness: <strong>${last.likenessScore}/10</strong>` : ''}`;
           $('enginePreviewPair').innerHTML = data.passes.map((p) => `<div class="preview-box"><img src="${p.previewPngDataUrl}" alt="Pass ${p.pass}"/><div class="preview-cap">Pass ${p.pass} (${p.model} · $${p.costUsd})</div></div>`).join('');
-          setStatus(`Live replica ready: ${data.blueprint.name}`);
+          setStatus(`Auto-saved AI Blob: ${data.blueprint.name}`);
         }
       } catch (err) {
         setStatus('Error: ' + err.message);
@@ -1079,9 +1591,59 @@
       }
     }
 
-    $('modeBlob').onclick = () => { state.mode = 'blob'; $('modeBlob').classList.add('active'); $('modeRigged').classList.remove('active'); $('customBlob').style.display = 'block'; $('customRigged').style.display = 'none'; $('packSwitcher').style.display = 'inline-flex'; compileNow(); };
-    $('modeRigged').onclick = () => { state.mode = 'rigged'; $('modeRigged').classList.add('active'); $('modeBlob').classList.remove('active'); $('customBlob').style.display = 'none'; $('customRigged').style.display = 'block'; $('packSwitcher').style.display = 'none'; compileNow(); };
-    $('btnBgToggle').onclick = () => $('stageWrap').classList.toggle('dark');
+    function setCustomizeMode(mode) {
+      $('modeFluidV2').classList.toggle('active', mode === 'fluid_v2');
+      $('modeBlob').classList.toggle('active', mode === 'blob');
+      $('modeRigged').classList.toggle('active', mode === 'rigged');
+      $('customFluidV2').style.display = mode === 'fluid_v2' ? 'block' : 'none';
+      $('customBlob').style.display = mode === 'blob' ? 'block' : 'none';
+      $('customRigged').style.display = mode === 'rigged' ? 'block' : 'none';
+      $('legacyNameWrap').style.display = mode === 'fluid_v2' ? 'none' : 'block';
+      $('packSwitcher').style.display = mode === 'blob' ? 'inline-flex' : 'none';
+    }
+    $('modeFluidV2').onclick = () => {
+      setCustomizeMode('fluid_v2');
+      if (state.activeV2Spec) compileFluidV2Spec(state.activeV2Spec);
+    };
+    $('modeBlob').onclick = () => { state.mode = 'blob'; setCustomizeMode('blob'); compileNow(); };
+    $('modeRigged').onclick = () => { state.mode = 'rigged'; setCustomizeMode('rigged'); compileNow(); };
+
+    // Studio Theater Controls (Backdrops, Zoom, Play/Pause, Speed, Frame Scrubber)
+    document.querySelectorAll('#bgPicker .seg-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#bgPicker .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        const sw = $('stageWrap');
+        sw.classList.remove('dark', 'bg-mint', 'bg-grid');
+        if (btn.dataset.bg === 'dark') sw.classList.add('dark');
+        if (btn.dataset.bg === 'mint') sw.classList.add('bg-mint');
+        if (btn.dataset.bg === 'grid') sw.classList.add('bg-grid');
+      };
+    });
+    $('btnZoomToggle').onclick = () => {
+      const z = $('lottieStage').classList.toggle('zoomed');
+      $('btnZoomToggle').textContent = z ? '1x' : '1.2x';
+    };
+    $('btnPlayPause').onclick = () => {
+      if (!state.lottieInst) return;
+      state.isPlaying = !state.isPlaying;
+      if (state.isPlaying) { state.lottieInst.play(); $('btnPlayPause').textContent = 'Pause'; }
+      else { state.lottieInst.pause(); $('btnPlayPause').textContent = 'Play'; }
+    };
+    document.querySelectorAll('#speedPicker .seg-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#speedPicker .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        state.playbackSpeed = Number(btn.dataset.speed || 1);
+        if (state.lottieInst) state.lottieInst.setSpeed(state.playbackSpeed);
+      };
+    });
+    $('frameScrubber').oninput = () => {
+      if (!state.lottieInst) return;
+      const targetF = Number($('frameScrubber').value || 0);
+      state.isPlaying = false;
+      $('btnPlayPause').textContent = 'Play';
+      state.lottieInst.goToAndStop(targetF, true);
+      $('frameReadout').textContent = `f ${targetF}`;
+    };
 
     document.querySelectorAll('#packSwitcher .seg-btn').forEach((btn) => {
       btn.onclick = async () => {
@@ -1296,16 +1858,18 @@
           state.pack = item.pack || 'core';
           state.activeHumanoidBlueprint = item.humanoidBlueprint || null;
           state.activePathCBlueprint = item.blueprint || null;
+          state.activeV2Spec = item.v2Spec || null;
           state.activeLocalStyle = item.stylePreset || 'original';
           state.activeBlobFinish = item.blobFinish || 'storybook_gouache';
           state.lastGeneratedName = item.name;
           state.activeStateIdx = 0;
+          if (item.v2Spec) syncFluidV2Inputs();
           const showPacks = state.stageSource === 'path_c' || state.stageSource === 'path_a' || (state.stageSource === 'template' && state.mode === 'blob');
           $('packSwitcher').style.display = showPacks ? 'inline-flex' : 'none';
           renderLocalStyleBar();
           mountLottie(item.lottie);
           $('rigBadge').textContent = `Saved · ${item.kindLabel}`;
-          setStatus(`Loaded "${item.name}" — ${(item.humanoidBlueprint || item.blueprint) ? 'switch art styles above for $0!' : 'ready on stage!'}`);
+          setStatus(`Loaded "${item.name}" — ${(item.v2Spec || item.humanoidBlueprint || item.blueprint) ? 'switch art styles above for $0!' : 'ready on stage!'}`);
         };
         card.querySelector('[data-del]').onclick = async (e) => {
           e.stopPropagation();
@@ -1330,6 +1894,7 @@
         : captureStageSvgThumb();
 
       const kindMap = {
+        fluid_v2: `Fluid v2 · ${state.activeV2Spec?.artUniverse || 'Custom'}`,
         path_c_humanoid: 'Humanoid IK Replica',
         path_c: 'AI Vector Blob (42 States)',
         path_a: 'Multi-Color Vector Trace',
@@ -1347,6 +1912,7 @@
         kindLabel: kindMap[state.stageSource] || 'Saved Mascot',
         sourceThumb,
         resultThumb,
+        v2Spec: state.stageSource === 'fluid_v2' ? state.activeV2Spec : null,
         blueprint: state.activePathCBlueprint || null,
         humanoidBlueprint: state.activeHumanoidBlueprint || null,
         stylePreset: state.activeLocalStyle,
@@ -1360,15 +1926,330 @@
       setStatus(`Saved "${entry.name}" to My Showcases!`);
     };
 
+    /* ── Fluid v2 Live Modular Compiler & Studio Customizer ── */
+    const V2_PALETTE_PRESETS = [
+      { name: 'Matcha Cafe', skin: '#8C5336', hair: '#1F3A3D', hairAcc: '#FFD23F', iris: '#18A878', top: '#FFF1D6', acc: '#1D8A6B', bot: '#D96B43', shoe: '#1F3A3D' },
+      { name: 'Neo-Tokyo', skin: '#FFD8C4', hair: '#FF6B5B', hairAcc: '#FFE066', iris: '#25C4D8', top: '#2A4BD7', acc: '#FFD644', bot: '#F3EAD8', shoe: '#FF6B5B' },
+      { name: 'Acid Vinyl', skin: '#B67248', hair: '#33296E', hairAcc: '#B4F745', iris: '#A6F750', top: '#27243A', acc: '#B4F745', bot: '#3B65F5', shoe: '#27243A' },
+      { name: 'Cozy Baker', skin: '#F0B68E', hair: '#4A2C22', hairAcc: '#D93B58', iris: '#6B3E26', top: '#FFF4DC', acc: '#C76D3B', bot: '#593D5C', shoe: '#D93B58' },
+      { name: 'Star Hero', skin: '#DDA174', hair: '#FF9E2C', hairAcc: '#38BDF8', iris: '#3B82F6', top: '#F4F6FC', acc: '#FF5E6C', bot: '#253D9E', shoe: '#FF5E6C' },
+      { name: 'Mint Royal', skin: '#E59B6B', hair: '#3A2116', hairAcc: '#F0CA67', iris: '#18A878', top: '#84DBA8', acc: '#F0CA67', bot: '#2AA362', shoe: '#2AA362' },
+    ];
+
+    const UNIVERSE_LABEL_MAP = {
+      vinyl_pop: 'Vinyl Pop',
+      bento_cut: 'Bento Cut',
+      editorial_ink: 'Editorial Ink',
+      storybook_editorial: 'Storybook v2',
+      popblock_studio: 'PopBlock',
+    };
+
+    async function compileFluidV2Spec(spec) {
+      setStatus('Compiling Fluid v2 character live...');
+      const res = await fetch('/api/compile-v2', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ spec }),
+      });
+      const data = await res.json();
+      if (!res.ok) { setStatus('Fluid v2 compile error: ' + data.error); return; }
+      state.stageSource = 'fluid_v2';
+      state.activeV2Spec = data.spec;
+      state.activeV2Id = data.spec.id;
+      state.activeV2Acting = data.spec.acting;
+      state.activeHumanoidBlueprint = null;
+      state.activePathCBlueprint = null;
+      state.lastGeneratedName = data.spec.name;
+      state.lastPreviewThumb = null;
+      $('packSwitcher').style.display = 'none';
+      renderLocalStyleBar();
+      mountLottie(data.lottie);
+      $('rigBadge').textContent = `${UNIVERSE_LABEL_MAP[data.spec.artUniverse] || data.spec.artUniverse} · ${data.spec.bodyArchetype}`;
+      setStatus(`Live Fluid v2: ${data.spec.name} (${UNIVERSE_LABEL_MAP[data.spec.artUniverse] || data.spec.artUniverse})`);
+    }
+
+    function syncFluidV2Inputs() {
+      const s = state.activeV2Spec;
+      if (!s) return;
+      $('v2Name').value = s.name || 'Custom Character';
+      $('v2Hair').value = s.hair?.style || 'afro_puff';
+      $('v2EyeStyle').value = s.face?.eyeStyle || 'auto';
+      $('v2Outfit').value = s.outfit?.style || 'apron_pocket';
+      $('v2Shoes').value = s.outfit?.shoeStyle || 'pill_sneakers';
+      $('v2Glasses').value = s.face?.glasses || 'none';
+      $('v2FacialHair').value = s.face?.facialHair || 'none';
+      $('v2Prop').value = s.rightProp || 'none';
+      $('v2Cape').checked = Boolean(s.outfit?.capeHex);
+      $('v2Earring').checked = Boolean(s.face?.earringGold);
+      $('v2Tilak').checked = s.face?.foreheadMark === 'tilak';
+      $('v2SkinHex').value = s.skinHex || '#DDA174';
+      $('v2CheekHex').value = s.cheekHex || '#EE7B74';
+      $('v2EyelidHex').value = s.eyelidHex || s.skinHex || '#C88E70';
+      $('v2IrisHex').value = s.eyeIrisHex || '#18A878';
+      $('v2BrowHex').value = s.browHex || s.hair?.baseHex || '#27243A';
+      $('v2HairHex').value = s.hair?.baseHex || '#27243A';
+      $('v2HairAccHex').value = s.hair?.accentHex || s.outfit?.accentHex || '#FFD23F';
+      $('v2FacialHairHex').value = s.face?.facialHairHex || s.hair?.baseHex || '#2B232B';
+      $('v2GlassesHex').value = s.face?.glassesHex || '#3B3046';
+      $('v2TopHex').value = s.outfit?.topHex || '#FFF1D6';
+      $('v2AccHex').value = s.outfit?.accentHex || '#1D8A6B';
+      $('v2BotHex').value = s.outfit?.bottomHex || '#D96B43';
+      $('v2ShoeHex').value = s.outfit?.shoeHex || '#1F3A3D';
+      $('v2ShoeAccHex').value = s.outfit?.shoeAccentHex || s.outfit?.accentHex || '#FFD23F';
+      $('v2CapeHex').value = s.outfit?.capeHex || s.outfit?.accentHex || '#3B65F5';
+
+      // Render Art Universe 5-Style cards
+      const uGrid = $('v2UniverseGrid');
+      uGrid.innerHTML = '';
+      for (const u of state.catalog?.v2Universes || []) {
+        const b = document.createElement('button');
+        b.className = 'pill' + (u.id === s.artUniverse ? ' active' : '');
+        b.innerHTML = `<div class="row-between"><strong>${u.name}</strong><span class="tag" style="font-size:9.5px;padding:2px 6px;">${u.badge}</span></div><span>${u.tagline}</span>`;
+        b.onclick = () => {
+          state.activeV2Spec = { ...state.activeV2Spec, artUniverse: u.id };
+          syncFluidV2Inputs();
+          compileFluidV2Spec(state.activeV2Spec);
+        };
+        uGrid.appendChild(b);
+      }
+
+      // Render 6 Body Archetype pills
+      const bGrid = $('v2BodyGrid');
+      bGrid.innerHTML = '';
+      for (const body of state.catalog?.v2Bodies || []) {
+        const b = document.createElement('button');
+        b.className = 'pill' + (body.id === s.bodyArchetype ? ' active' : '');
+        b.innerHTML = `<strong>${body.label}</strong><span>${body.id.replace('_', ' ')}</span>`;
+        b.onclick = () => {
+          state.activeV2Spec = { ...state.activeV2Spec, bodyArchetype: body.id };
+          syncFluidV2Inputs();
+          compileFluidV2Spec(state.activeV2Spec);
+        };
+        bGrid.appendChild(b);
+      }
+
+      // Render 5 Acting Temperament pills
+      const aGrid = $('v2ActingGrid');
+      aGrid.innerHTML = '';
+      for (const a of V2_ACTING_PILLS) {
+        const b = document.createElement('button');
+        b.className = 'state-chip' + (a.id === s.acting ? ' active' : '');
+        b.textContent = a.label;
+        b.onclick = () => {
+          state.activeV2Spec = { ...state.activeV2Spec, acting: a.id };
+          syncFluidV2Inputs();
+          compileFluidV2Spec(state.activeV2Spec);
+        };
+        aGrid.appendChild(b);
+      }
+
+      // Render Live Visual Surgery controls for any AI Bespoke Accents!
+      const accents = Array.isArray(s.customAccents) ? s.customAccents : [];
+      const accSec = $('v2AccentsSection');
+      const accList = $('v2AccentsList');
+      if (!accents.length) {
+        accSec.style.display = 'none';
+        accList.innerHTML = '';
+      } else {
+        accSec.style.display = 'block';
+        $('v2AccentsCount').textContent = `${accents.length} accent${accents.length === 1 ? '' : 's'}`;
+        accList.innerHTML = '';
+        accents.forEach((acc, idx) => {
+          const card = document.createElement('div');
+          card.className = 'accent-card';
+          card.innerHTML = `
+            <div class="row-between">
+              <strong style="font-size:12px;">${acc.name || `Accent ${idx + 1}`} <span class="tag" style="font-size:9.5px;padding:1px 6px;">${acc.slot}</span></strong>
+              <div class="row">
+                <input type="color" value="${acc.fillHex || '#FFD23F'}" data-acc-color="${idx}" style="width:28px;height:24px;" />
+                <button class="btn btn-ghost btn-sm" data-acc-toggle="${idx}" style="padding:3px 7px;font-size:10.5px;">${acc.hidden ? 'Show' : 'Hide'}</button>
+              </div>
+            </div>
+            <div class="accent-sliders">
+              <div class="field" style="margin:0;"><label>X (${Math.round(acc.offsetX || 0)})</label><input type="range" min="-30" max="30" value="${Math.round(acc.offsetX || 0)}" data-acc-x="${idx}" /></div>
+              <div class="field" style="margin:0;"><label>Y (${Math.round(acc.offsetY || 0)})</label><input type="range" min="-30" max="30" value="${Math.round(acc.offsetY || 0)}" data-acc-y="${idx}" /></div>
+              <div class="field" style="margin:0;"><label>Scale (${Number(acc.scale || 1).toFixed(2)}x)</label><input type="range" min="0.4" max="2.0" step="0.05" value="${Number(acc.scale || 1)}" data-acc-s="${idx}" /></div>
+            </div>`;
+          const mutate = (fn) => {
+            const next = JSON.parse(JSON.stringify(state.activeV2Spec));
+            fn(next.customAccents[idx]);
+            state.activeV2Spec = next;
+            syncFluidV2Inputs();
+            compileFluidV2Spec(next);
+          };
+          card.querySelector(`[data-acc-color="${idx}"]`).onchange = (e) => mutate((a) => { a.fillHex = e.target.value; });
+          card.querySelector(`[data-acc-toggle="${idx}"]`).onclick = () => mutate((a) => { a.hidden = !a.hidden; });
+          card.querySelector(`[data-acc-x="${idx}"]`).onchange = (e) => mutate((a) => { a.offsetX = Number(e.target.value); });
+          card.querySelector(`[data-acc-y="${idx}"]`).onchange = (e) => mutate((a) => { a.offsetY = Number(e.target.value); });
+          card.querySelector(`[data-acc-s="${idx}"]`).onchange = (e) => mutate((a) => { a.scale = Number(e.target.value); });
+          accList.appendChild(card);
+        });
+      }
+    }
+
+    function renderV2PalettePresets() {
+      const wrap = $('v2PalettePresets');
+      wrap.innerHTML = '';
+      for (const p of V2_PALETTE_PRESETS) {
+        const b = document.createElement('button');
+        b.className = 'palette-chip';
+        b.innerHTML = `<span class="palette-dots"><i style="background:${p.top};"></i><i style="background:${p.acc};"></i><i style="background:${p.bot};"></i></span>${p.name}`;
+        b.onclick = () => {
+          if (!state.activeV2Spec) return;
+          state.activeV2Spec = {
+            ...state.activeV2Spec,
+            skinHex: p.skin,
+            eyeIrisHex: p.iris,
+            hair: { ...state.activeV2Spec.hair, baseHex: p.hair, accentHex: p.hairAcc },
+            outfit: { ...state.activeV2Spec.outfit, topHex: p.top, accentHex: p.acc, bottomHex: p.bot, shoeHex: p.shoe },
+          };
+          syncFluidV2Inputs();
+          compileFluidV2Spec(state.activeV2Spec);
+        };
+        wrap.appendChild(b);
+      }
+    }
+
+    function bindFluidV2Controls() {
+      const applyFromInputs = (changedId) => {
+        if (!state.activeV2Spec) return;
+        const next = JSON.parse(JSON.stringify(state.activeV2Spec));
+        next.name = $('v2Name').value.trim() || 'Custom Character';
+        next.id = next.name.toLowerCase().replace(/[^a-z0-9]+/g, '_') || 'custom_v2';
+        next.skinHex = $('v2SkinHex').value;
+        next.cheekHex = $('v2CheekHex').value;
+        if (changedId === 'v2EyelidHex') next.eyelidHex = $('v2EyelidHex').value;
+        if (changedId === 'v2BrowHex') next.browHex = $('v2BrowHex').value;
+        next.eyeIrisHex = $('v2IrisHex').value;
+        next.hair.style = $('v2Hair').value;
+        next.hair.baseHex = $('v2HairHex').value;
+        next.hair.accentHex = $('v2HairAccHex').value;
+        next.face.eyeStyle = $('v2EyeStyle').value;
+        next.face.glasses = $('v2Glasses').value;
+        next.face.glassesHex = $('v2GlassesHex').value;
+        next.face.facialHair = $('v2FacialHair').value;
+        next.face.facialHairHex = $('v2FacialHairHex').value;
+        next.face.earringGold = $('v2Earring').checked;
+        next.face.foreheadMark = $('v2Tilak').checked ? 'tilak' : 'none';
+        next.outfit.style = $('v2Outfit').value;
+        next.outfit.topHex = $('v2TopHex').value;
+        next.outfit.accentHex = $('v2AccHex').value;
+        next.outfit.bottomHex = $('v2BotHex').value;
+        next.outfit.shoeStyle = $('v2Shoes').value;
+        next.outfit.shoeHex = $('v2ShoeHex').value;
+        next.outfit.shoeAccentHex = $('v2ShoeAccHex').value;
+        next.outfit.capeHex = $('v2Cape').checked ? $('v2CapeHex').value : undefined;
+        next.rightProp = $('v2Prop').value;
+        state.activeV2Spec = next;
+        compileFluidV2Spec(next);
+      };
+
+      ['v2Name','v2Hair','v2EyeStyle','v2Outfit','v2Shoes','v2Glasses','v2FacialHair','v2Prop','v2Cape','v2Earring','v2Tilak','v2SkinHex','v2CheekHex','v2EyelidHex','v2IrisHex','v2BrowHex','v2HairHex','v2HairAccHex','v2FacialHairHex','v2GlassesHex','v2TopHex','v2AccHex','v2BotHex','v2ShoeHex','v2ShoeAccHex','v2CapeHex']
+        .forEach((id) => { $(id).onchange = () => applyFromInputs(id); });
+
+      $('btnRandomV2').onclick = () => {
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        const pal = pick(V2_PALETTE_PRESETS);
+        const univ = pick(['vinyl_pop', 'bento_cut', 'editorial_ink', 'storybook_editorial', 'popblock_studio']);
+        const body = pick(['mini_pill', 'tall_slim', 'cozy_pear', 'broad_hero', 'angular_cool', 'round_plush']);
+        const act = pick(['energetic', 'cool_deadpan', 'warm_cozy', 'royal_dramatic', 'shy_sweet']);
+        const hair = pick(['afro_puff', 'swoop_bob', 'space_buns', 'chef_beret', 'fluffy_quiff', 'curly_cloud', 'top_bun', 'knit_beanie', 'side_part']);
+        const outfit = pick(['apron_pocket', 'varsity_stripe', 'colorblock_tee', 'coat_collar', 'puffer_vest', 'royal_kurta']);
+        const glasses = pick(['none', 'none', 'round', 'square', 'retro_shades']);
+        const prop = pick(['none', 'coffee_cup', 'vinyl_disc', 'star_wand', 'paint_brush']);
+        state.activeV2Spec = {
+          id: `rand_${Date.now().toString(36)}`,
+          name: `${pal.name} ${UNIVERSE_LABEL_MAP[univ]}`,
+          role: 'Custom Studio Character',
+          artUniverse: univ,
+          bodyArchetype: body,
+          acting: act,
+          skinHex: pal.skin,
+          eyeIrisHex: pal.iris,
+          cheekHex: '#EE7B74',
+          hair: { style: hair, baseHex: pal.hair, accentHex: pal.hairAcc },
+          face: { eyeStyle: 'auto', glasses, glassesHex: pal.hairAcc, facialHair: 'none' },
+          outfit: { style: outfit, topHex: pal.top, accentHex: pal.acc, bottomHex: pal.bot, shoeStyle: 'pill_sneakers', shoeHex: pal.shoe, shoeAccentHex: pal.acc },
+          rightProp: prop,
+        };
+        syncFluidV2Inputs();
+        compileFluidV2Spec(state.activeV2Spec);
+      };
+
+      $('btnJumpCustomizeV2').onclick = () => {
+        document.querySelector('[data-tab="customize"]').click();
+        setCustomizeMode('fluid_v2');
+        syncFluidV2Inputs();
+      };
+    }
+
+    async function loadFluidV2Char(id, actingOverride, cardEl) {
+      if (cardEl) { clearShowcaseActive(); cardEl.classList.add('active'); }
+      setStatus('Compiling Fluid v2 character (curved IK limbs + C-curve spine)...');
+      const qs = actingOverride ? `?id=${encodeURIComponent(id)}&acting=${encodeURIComponent(actingOverride)}` : `?id=${encodeURIComponent(id)}`;
+      const res = await fetch('/api/v2-cast' + qs);
+      const data = await res.json();
+      if (!res.ok) return;
+      state.stageSource = 'fluid_v2';
+      state.activeV2Id = data.spec.id;
+      state.activeV2Acting = data.spec.acting;
+      state.activeV2Spec = data.spec;
+      state.activeHumanoidBlueprint = null;
+      state.activePathCBlueprint = null;
+      state.lastGeneratedName = data.spec.name;
+      state.lastPreviewThumb = `/assets/v2-${data.spec.id}.png`;
+      state.activeStateIdx = 0;
+      $('packSwitcher').style.display = 'none';
+      syncFluidV2Inputs();
+      renderLocalStyleBar();
+      mountLottie(data.lottie);
+      $('rigBadge').textContent = `${UNIVERSE_LABEL_MAP[data.spec.artUniverse] || data.spec.artUniverse} · ${data.spec.bodyArchetype}`;
+      setStatus(`Live Fluid v2: ${data.spec.name} — switch all 5 Art Universes or customize live!`);
+    }
+
+    function renderV2CastGrid(castList) {
+      const el = $('v2CastGrid');
+      el.innerHTML = '';
+      const filtered = (castList || []).filter((item) => state.activeV2Filter === 'all' || item.collection === state.activeV2Filter);
+      for (const item of filtered) {
+        const card = document.createElement('button');
+        card.className = 'hero-card' + (item.id === state.activeV2Id ? ' active' : '');
+        const uLabel = UNIVERSE_LABEL_MAP[item.artUniverse] || item.artUniverse;
+        card.innerHTML = `
+          <img class="hero-thumb" src="${item.thumbUrl}" alt="${item.name}" />
+          <div class="hero-meta">
+            <div class="row-between">
+              <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.name}</strong>
+              <span class="tag" style="font-size:9.5px;padding:2px 6px;">${uLabel}</span>
+            </div>
+            <span>${item.role}</span>
+          </div>`;
+        card.onclick = () => loadFluidV2Char(item.id, null, card);
+        el.appendChild(card);
+      }
+    }
+
+    document.querySelectorAll('#v2FilterBar .state-chip').forEach((btn) => {
+      btn.onclick = () => {
+        state.activeV2Filter = btn.dataset.v2filter;
+        document.querySelectorAll('#v2FilterBar .state-chip').forEach((b) => b.classList.toggle('active', b === btn));
+        renderV2CastGrid(state.catalog?.v2Cast || []);
+      };
+    });
+
     (async () => {
       const res = await fetch('/api/catalog');
       state.catalog = await res.json();
+      renderV2CastGrid(state.catalog.v2Cast);
+      renderV2PalettePresets();
+      bindFluidV2Controls();
       renderVault(state.catalog.vault);
       await renderMyShowcases();
       syncInputsFromDna();
+      syncPhotoLabVisibility();
       updatePromptPreview();
-      // Start right on the Hero Showcase with Royal Mint Sage animating live!
-      await loadHumanoidReplica('royal_sage', $('cardSage'));
+      // Start on our brand-new Flagship Original Bento Barista (Kiko)!
+      await loadFluidV2Char('orig_kiko');
     })();
   </script>
 </body>
