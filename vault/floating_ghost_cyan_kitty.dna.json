@@ -1,0 +1,48 @@
+{
+  "version": "2.0",
+  "id": "floating_ghost_cyan_kitty",
+  "name": "Floating Ghost Cyan Kitty",
+  "role": "Pilot Hero · Floating Ghost",
+  "createdAt": "2026-12-16T13:03:43.830Z",
+  "primaryMode": "blob",
+  "blob": {
+    "archetype": "floating_ghost",
+    "species": "cat_blob",
+    "finish": "storybook_gouache",
+    "bodyHex": "#9BE7FF",
+    "accentHex": "#FF758F",
+    "cheekHex": "#F58E96",
+    "irisGlowHex": "#38BDF8",
+    "use25DProBase": true
+  },
+  "rigged": {
+    "artStyle": "rubberhose_retro",
+    "personality": "warm_friendly",
+    "skinHex": "#E4AB81",
+    "eyeIrisHex": "#4B2B20",
+    "cheekHex": "#EE7E78",
+    "hair": {
+      "style": "fluffy_curls",
+      "baseHex": "#46352E",
+      "accessoryHex": "#F0647A",
+      "cheekTendrils": false
+    },
+    "face": {
+      "glasses": "none",
+      "glassesHex": "#3F3155",
+      "headphones": false,
+      "headphonesHex": "#2EB88B",
+      "facialHair": "none"
+    },
+    "outfit": {
+      "style": "hoodie",
+      "innerHex": "#FAF5ED",
+      "outerHex": "#7C5CFC",
+      "accentHex": "#F0647A",
+      "pantsHex": "#3B4268",
+      "shoeStyle": "sneakers",
+      "shoeHex": "#2EB88B",
+      "shoeAccentHex": "#F0647A"
+    }
+  }
+}

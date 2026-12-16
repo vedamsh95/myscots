@@ -1,0 +1,1375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>myscots — Visual Mascot &amp; Character Rig Studio</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f3ff;
+      --panel: #ffffff;
+      --soft: #faf8ff;
+      --ink: #1e1836;
+      --muted: #655e82;
+      --line: #e5e0f7;
+      --accent: #7c5cfc;
+      --accent-soft: #efeaff;
+      --coral: #f0647a;
+      --mint: #10b981;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 13px 24px; background: var(--panel); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: #5b21b6; }
+    .tag-mint { background: #dcfce7; color: #166534; }
+    .segmented { display: inline-flex; gap: 4px; background: #f1eeff; padding: 4px; border-radius: 12px; }
+    .seg-btn {
+      border: 0; background: transparent; padding: 7px 13px; border-radius: 9px;
+      font-weight: 700; font-size: 12.5px; color: var(--muted); cursor: pointer; transition: all .15s;
+    }
+    .seg-btn.active { background: var(--panel); color: var(--ink); box-shadow: 0 2px 8px rgba(30,24,54,.08); }
+
+    .layout {
+      display: grid; grid-template-columns: 510px 1fr; gap: 20px;
+      max-width: 1400px; margin: 20px auto; padding: 0 20px 44px; align-items: start;
+    }
+    @media (max-width: 1080px) { .layout { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 18px; box-shadow: 0 8px 28px rgba(30,24,54,.05);
+    }
+    .sticky-stage { position: sticky; top: 74px; }
+
+    /* Clean 4-tab left nav */
+    .work-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 16px; background: #f3f0ff; padding: 5px; border-radius: 14px; }
+    .work-tab {
+      border: 0; background: transparent; border-radius: 10px; padding: 9px 6px;
+      font-weight: 700; font-size: 12px; color: var(--muted); cursor: pointer; transition: all .15s;
+    }
+    .work-tab.active { background: var(--panel); color: var(--accent); box-shadow: 0 2px 8px rgba(30,24,54,.08); }
+
+    .section { margin-bottom: 16px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+    .section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; gap: 8px; }
+    .sec-title { margin: 0; font-size: 13px; font-weight: 800; color: var(--ink); }
+    .sec-hint { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    /* Hero Showcase Cards */
+    .hero-card {
+      border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden;
+      background: var(--soft); cursor: pointer; transition: all .16s; text-align: left; padding: 0;
+    }
+    .hero-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(124,92,252,.12); }
+    .hero-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(124,92,252,.18); }
+    .hero-ba {
+      display: grid; grid-template-columns: 1fr 20px 1fr; align-items: center;
+      background: #f6f4ff; padding: 8px 8px 4px; gap: 4px;
+    }
+    .hero-ba img { width: 100%; height: 96px; object-fit: contain; border-radius: 8px; background: #fff; }
+    .hero-arrow { text-align: center; font-weight: 900; color: var(--accent); font-size: 14px; }
+    .hero-thumb { width: 100%; height: 104px; object-fit: contain; background: #f6f4ff; display: block; padding: 6px; }
+    .hero-meta { padding: 9px 11px 10px; background: #fff; }
+    .hero-meta strong { display: block; font-size: 12.5px; color: var(--ink); }
+    .hero-meta span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Visual Example Expectation Banner */
+    .expect-card {
+      margin-top: 10px; border: 1.5px solid #dcd3ff; background: linear-gradient(180deg, #faf8ff 0%, #f3efff 100%);
+      border-radius: 14px; padding: 12px;
+    }
+    .expect-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #5b21b6; margin-bottom: 8px; }
+    .expect-pair {
+      display: grid; grid-template-columns: 1fr 24px 1fr; align-items: center; gap: 6px;
+    }
+    .expect-tile { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px; text-align: center; }
+    .expect-tile img { width: 100%; height: 92px; object-fit: contain; display: block; }
+    .expect-tile span { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+    .expect-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .expect-grid4 img { width: 100%; height: 68px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
+
+    .pill {
+      border: 1.5px solid var(--line); background: var(--soft); border-radius: 12px;
+      padding: 9px 10px; text-align: left; cursor: pointer; transition: all .15s;
+    }
+    .pill:hover { border-color: #c4b5fd; background: #f6f2ff; }
+    .pill.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px rgba(124,92,252,.12); }
+    .pill strong { display: block; font-size: 12px; color: var(--ink); }
+    .pill span { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
+
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row-between { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+
+    input[type="text"], input[type="password"], select {
+      width: 100%; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px;
+      font-size: 12.5px; color: var(--ink); background: #fff; font-family: inherit;
+    }
+    input[type="color"] { width: 42px; height: 32px; border: 1.5px solid var(--line); border-radius: 9px; padding: 2px; background: #fff; cursor: pointer; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 0; border-radius: 11px; padding: 9px 14px; font-weight: 700; font-size: 12.5px;
+      cursor: pointer; transition: transform .1s, opacity .15s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-mint { background: var(--mint); color: #fff; }
+    .btn-ghost { background: #f2efff; color: var(--ink); }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 9px; }
+
+    .dropzone {
+      display: block; border: 2px dashed #bdb0fa; border-radius: 14px; padding: 15px;
+      text-align: center; background: #faf8ff; cursor: pointer; transition: all .15s;
+    }
+    .dropzone:hover, .dropzone.dragover { background: #efeaff; border-color: var(--accent); }
+    .dropzone input { display: none; }
+    .drop-title { font-size: 13px; font-weight: 800; color: var(--ink); }
+    .drop-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .preview-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .preview-box {
+      border: 1px solid var(--line); border-radius: 12px; padding: 8px; text-align: center;
+      background: repeating-conic-gradient(#f1eef9 0% 25%, #ffffff 0% 50%) 50% / 14px 14px;
+    }
+    .preview-box img, .preview-box svg { max-width: 100%; height: 112px; object-fit: contain; display: block; margin: 0 auto; }
+    .preview-cap { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 5px; background: rgba(255,255,255,.92); border-radius: 6px; padding: 2px 6px; display: inline-block; }
+
+    .info-box {
+      background: #f5f2ff; border: 1px solid #dfd7ff; border-radius: 12px;
+      padding: 10px 12px; font-size: 11.5px; color: #3c2f70; line-height: 1.42; margin-top: 10px;
+    }
+
+    .stage-wrap {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 410px; border-radius: 18px; position: relative;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1edff 100%);
+      border: 1px solid var(--line);
+    }
+    .stage-wrap.dark { background: radial-gradient(circle at 50% 40%, #241f3d 0%, #141125 100%); }
+    #lottieStage { width: 350px; height: 350px; }
+    .status-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+    .state-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .state-chip {
+      border: 1px solid var(--line); background: #fff; border-radius: 999px;
+      padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink);
+    }
+    .state-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .vault-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 10px; border: 1px solid var(--line); border-radius: 11px; margin-bottom: 6px;
+      cursor: pointer; background: var(--soft);
+    }
+    .vault-item:hover { border-color: var(--accent); background: #f4f0ff; }
+    .swatch-dot { width: 16px; height: 16px; border-radius: 999px; border: 1px solid rgba(0,0,0,.15); flex-shrink: 0; }
+    .sticker-preview { width: 100%; border-radius: 12px; border: 1px solid var(--line); margin-top: 10px; background: repeating-conic-gradient(#edeaf7 0% 25%, #ffffff 0% 50%) 50% / 16px 16px; }
+    .mic-meter { height: 7px; border-radius: 999px; background: #ede9fe; overflow: hidden; margin-top: 8px; }
+    .mic-fill { height: 100%; width: 0%; background: var(--mint); transition: width .05s; }
+    .prompt-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+      background: #1b1630; color: #f3efff; border-radius: 12px; padding: 11px;
+      white-space: pre-wrap; line-height: 1.45; margin-top: 8px; max-height: 190px; overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span><span style="color:var(--accent);">my</span>scots</span>
+      <span class="tag">Studio v1.0</span>
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost btn-sm" id="btnSaveDna">Save DNA</button>
+      <button class="btn btn-coral btn-sm" id="btnExportPack">Export App + Stickers</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT WORKSPACE (4 CLEAN FRIENDLY TABS) -->
+    <section class="card">
+      <div class="work-tabs">
+        <button class="work-tab active" data-tab="showcase">Showcase</button>
+        <button class="work-tab" data-tab="photo">Photo Lab</button>
+        <button class="work-tab" data-tab="customize">Customize</button>
+        <button class="work-tab" data-tab="vault">Talk &amp; Export</button>
+      </div>
+
+      <!-- TAB 1: HERO SHOWCASE GALLERY (WITH REAL BEFORE -> AFTER REPLICAS!) -->
+      <div id="tabPanel_showcase">
+        <!-- MY SAVED SHOWCASES (LOCAL BROWSER STORAGE) -->
+        <div class="section" id="myShowcasesSection">
+          <div class="sec-head">
+            <h3 class="sec-title">My Showcases <span class="tag tag-mint" id="myShowcasesCount">0 saved</span></h3>
+            <span class="sec-hint">Saved locally in browser</span>
+          </div>
+          <div id="myShowcasesEmpty" class="info-box" style="margin-top:0;">
+            Generate any character in <strong>Photo Lab</strong> or <strong>Customize</strong>, then click <strong>Save to My Showcases</strong> above the stage to keep &amp; replay it here anytime!
+          </div>
+          <div class="grid-2" id="myShowcasesGrid" style="display:none;"></div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <h3 class="sec-title">Featured Full-Body Humanoid Replicas (Photo → 60fps IK Rig)</h3>
+            <span class="tag tag-mint">7 States</span>
+          </div>
+          <div class="sec-hint" style="margin-bottom:10px;">
+            Click either character below to animate them live on stage — built with our Bone-Attached Humanoid Skeleton Engine (2-Bone IK, Grounded Foot IK, 2.5D head turns &amp; spring cape!).
+          </div>
+          <div class="grid-2">
+            <button class="hero-card active" id="cardSage">
+              <div class="hero-ba">
+                <img src="/assets/ref-royal-sage.jpg" alt="Royal Sage Photo" />
+                <div class="hero-arrow">&rarr;</div>
+                <img src="/assets/out-royal-sage.png" alt="Royal Sage Live Rig" />
+              </div>
+              <div class="hero-meta">
+                <strong>Royal Mint Sage</strong>
+                <span>Scepter IK · Tilak · Spring Cape · Mojari</span>
+              </div>
+            </button>
+            <button class="hero-card" id="cardGrandpa">
+              <div class="hero-ba">
+                <img src="/assets/ref-cozy-grandpa.jpg" alt="Cozy Grandpa Photo" />
+                <div class="hero-arrow">&rarr;</div>
+                <img src="/assets/out-cozy-grandpa.png" alt="Cozy Grandpa Live Rig" />
+              </div>
+              <div class="hero-meta">
+                <strong>Cozy Puffer-Vest Grandpa</strong>
+                <span>Glasses · Ginger Stache · Vest · Crocs</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <h3 class="sec-title">Wuggi-Grade Multi-Body Blobs (42 States + 5 Streak Films)</h3>
+            <span class="tag">42 States</span>
+          </div>
+          <div class="grid-2">
+            <button class="hero-card" data-blob-preset="pilot_tall_bean_sprout">
+              <img class="hero-thumb" src="/assets/out-blob-tall-bean.png" alt="Tall Bean" />
+              <div class="hero-meta"><strong>Tall Bean Sprout</strong><span>Sleek 1.4x pill silhouette</span></div>
+            </button>
+            <button class="hero-card" data-blob-preset="pilot_floating_ghost_kitty">
+              <img class="hero-thumb" src="/assets/out-blob-ghost.png" alt="Floating Ghost" />
+              <div class="hero-meta"><strong>Floating Ghost Kitty</strong><span>Hovers + rippling wavy hem</span></div>
+            </button>
+            <button class="hero-card" data-blob-preset="pilot_plush_cube_bear">
+              <img class="hero-thumb" src="/assets/out-blob-cube.png" alt="Plush Cube" />
+              <div class="hero-meta"><strong>Plush Cube Bear</strong><span>Rounded bento cushion</span></div>
+            </button>
+            <button class="hero-card" data-blob-preset="pilot_fluffy_cloud_bunny">
+              <img class="hero-thumb" src="/assets/out-blob-cloud.png" alt="Fluffy Cloud" />
+              <div class="hero-meta"><strong>Fluffy Cloud Bunny</strong><span>12-lobe scalloped puff</span></div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PHOTO LAB WITH CLEAR VISUAL "INPUT -> EXPECTED RESULT" UX -->
+      <div id="tabPanel_photo" style="display:none;">
+        <!-- STEP 1: CHOOSE WHAT YOU WANT TO MAKE (WITH LIVE VISUAL EXPECTATION!) -->
+        <div class="section">
+          <div class="sec-head">
+            <h3 class="sec-title">Step 1: What Kind of Mascot Are You Making?</h3>
+          </div>
+          <div class="grid-3" id="enginePicker">
+            <button class="pill active" data-engine="path_c_humanoid">
+              <strong>Human / Character Replica</strong>
+              <span>Full-body IK skeleton · props · outfits · 7 states</span>
+            </button>
+            <button class="pill" data-engine="path_c_blob">
+              <strong>Cute Blob / Brand Object</strong>
+              <span>42 Wuggi states + 5 Streak Films (AI or Trace)</span>
+            </button>
+            <button class="pill" data-engine="path_b">
+              <strong>Keep Exact Photo Pixels</strong>
+              <span>Split Head/Body cutout puppet · 8 states</span>
+            </button>
+          </div>
+
+          <!-- DYNAMIC VISUAL EXPECTATION CARD ("Give This Picture -> Expect This Result") -->
+          <div class="expect-card" id="expect_path_c_humanoid">
+            <div class="expect-label">What to Expect: Upload a Human/Character Photo &rarr; Get a Full-Body IK Replica</div>
+            <div class="expect-pair">
+              <div class="expect-tile">
+                <img src="/assets/ref-royal-sage.jpg" alt="Example input photo" />
+                <span>You Upload This Photo</span>
+              </div>
+              <div class="hero-arrow">&rarr;</div>
+              <div class="expect-tile">
+                <img src="/assets/out-royal-sage.png" alt="Expected animated replica" />
+                <span>You Get This 60fps IK Rig</span>
+              </div>
+            </div>
+            <div class="sec-hint" style="margin-top:7px;">
+              Uses our <strong>Few-Shot Humanoid Blueprint Engine + Pass 2 Skia Visual QA</strong> so Gemini replicates glasses, mustaches, hats, capes, held props, and shoes onto a full articulated skeleton!
+            </div>
+          </div>
+
+          <div class="expect-card" id="expect_path_c_blob" style="display:none;">
+            <div class="expect-label">What to Expect: Upload Any Object / Pet / Logo &rarr; Get 42 Wuggi States + Streak Films</div>
+            <div class="expect-grid4">
+              <img src="/assets/out-blob-tall-bean.png" alt="Tall Bean" />
+              <img src="/assets/out-blob-ghost.png" alt="Ghost" />
+              <img src="/assets/out-blob-cube.png" alt="Cube" />
+              <img src="/assets/out-blob-cloud.png" alt="Cloud" />
+            </div>
+            <div class="sec-hint" style="margin-top:7px;">
+              Choose <strong>Instant Offline Multi-Color Trace ($0.00)</strong> for logos/objects OR <strong>Gemini AI Vector Designer</strong> for expressive custom vector characters!
+            </div>
+          </div>
+
+          <div class="expect-card" id="expect_path_b" style="display:none;">
+            <div class="expect-label">What to Expect: Keeps 100% of Your Exact 3D / Painted / Nano Banana Art</div>
+            <div class="expect-pair">
+              <div class="expect-tile">
+                <img src="/assets/ref-cozy-grandpa.jpg" alt="Original art" />
+                <span>Your Exact Illustration</span>
+              </div>
+              <div class="hero-arrow">&rarr;</div>
+              <div class="expect-tile">
+                <img src="/assets/ref-cozy-grandpa.jpg" alt="Split puppet" style="filter:drop-shadow(0 6px 8px rgba(124,92,252,.25));" />
+                <span>Cutout + Split Head/Body Puppet</span>
+              </div>
+            </div>
+            <div class="sec-hint" style="margin-top:7px;">
+              Zero redraw! Removes background, splits Head &amp; Body cleanly, and animates 8 elastic puppet states (with optional live blinking eyes &amp; talking mouth).
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: UPLOAD PHOTO + FETCH LATEST MODELS -->
+        <div class="section">
+          <div class="sec-head">
+            <h3 class="sec-title">Step 2: Drop Your Photo &amp; Select Model</h3>
+            <span class="tag" id="aiBadge">Ready</span>
+          </div>
+          <label class="dropzone" id="photoDrop">
+            <input type="file" id="photoInput" accept="image/*" />
+            <div class="drop-title">Drag &amp; Drop Your Character Photo Here (or Click)</div>
+            <div class="drop-sub">Best results: full-body character centered on a clean background</div>
+          </label>
+          <div id="uploadedPhotoBar" style="display:none;margin-top:9px;" class="row">
+            <div class="preview-box" style="width:76px;flex-shrink:0;padding:4px;">
+              <img id="photoThumb" alt="Uploaded photo" style="height:64px;" />
+            </div>
+            <div style="flex:1;font-size:12px;">
+              <strong id="uploadedPhotoName">Photo loaded</strong>
+              <div class="sec-hint">Ready to generate with your selected mode!</div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:10px;">
+            <label>Gemini API Key (in-memory only — click Fetch Latest Models for Gemini 3 / 2.5 / Image)</label>
+            <div class="row">
+              <input type="password" id="inpGeminiKey" placeholder="AIza..." style="flex:1;" />
+              <button class="btn btn-ghost btn-sm" id="btnFetchModels" style="white-space:nowrap;">Fetch Latest Models</button>
+            </div>
+            <div class="sec-hint" id="modelFetchStatus" style="margin-top:4px;">Paste your key and click Fetch Latest Models to pick any live model on your account.</div>
+          </div>
+
+          <!-- Per-mode controls -->
+          <div id="opts_humanoid">
+            <div class="grid-2">
+              <div class="field">
+                <label>Pass 1 Draw Model</label>
+                <select id="pcDrawModel">
+                  <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                  <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Pass 2 Skia Visual QA Model</label>
+                <select id="pcQaModel">
+                  <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                  <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Optional Custom Model ID Override</label>
+              <input type="text" id="pcCustomModel" placeholder="Leave blank to use dropdowns above" />
+            </div>
+            <label style="font-size:12px;display:flex;align-items:center;gap:7px;cursor:pointer;">
+              <input type="checkbox" id="pcRunQa" checked /> Run Pass 2 Real Skia Skottie Visual Self-Critique &amp; Refinement
+            </label>
+          </div>
+
+          <div id="opts_blob_mode" style="display:none;">
+            <div class="field">
+              <label>Blob Photo Method</label>
+              <select id="blobMethod">
+                <option value="path_a">Path A: Instant Offline Multi-Color Vector Trace ($0.00 · &lt;1s)</option>
+                <option value="path_c">Path C: Gemini AI Custom Blob Vector Designer + Skia QA</option>
+              </select>
+            </div>
+            <div id="opts_path_a_sub" class="grid-2">
+              <div class="field"><label>Color Layers (<span id="paColorsVal">5</span>)</label><input type="range" id="paColors" min="2" max="6" value="5" /></div>
+              <div class="field"><label>BG Tolerance (<span id="paTolVal">44</span>)</label><input type="range" id="paTol" min="15" max="100" value="44" /></div>
+            </div>
+            <label id="paFaceWrap" style="font-size:12px;display:flex;align-items:center;gap:7px;cursor:pointer;">
+              <input type="checkbox" id="paMountFace" checked /> Mount Wuggi-Glass 2.5D animated eyes &amp; smile onto traced shape
+            </label>
+          </div>
+
+          <div id="opts_puppet" style="display:none;">
+            <div class="grid-2">
+              <div class="field"><label>Vision Model</label><select id="pbVisionModel"><option value="gemini-2.5-flash">gemini-2.5-flash</option></select></div>
+              <div class="field"><label>Image-Edit Model</label><select id="pbImageModel"><option value="gemini-2.5-flash-image-preview">gemini-2.5-flash-image-preview</option></select></div>
+            </div>
+            <div class="field"><label>BG Removal Tolerance (<span id="pbTolVal">42</span>)</label><input type="range" id="pbTol" min="15" max="100" value="42" /></div>
+            <label style="font-size:12px;display:flex;align-items:center;gap:7px;cursor:pointer;margin-bottom:5px;">
+              <input type="checkbox" id="pbOverlayFace" /> Overlay live animated blinking eyes &amp; talking mouth
+            </label>
+            <label style="font-size:12px;display:flex;align-items:center;gap:7px;cursor:pointer;">
+              <input type="checkbox" id="pbCleanFace" /> Use Image-Edit AI to erase static eyes before overlaying live eyes
+            </label>
+          </div>
+
+          <button class="btn btn-primary" id="btnRunPhotoEngine" style="width:100%;margin-top:12px;padding:11px;">
+            Generate Animated Mascot from Photo
+          </button>
+
+          <div id="engineOutputBox" style="display:none;margin-top:10px;">
+            <div class="info-box" id="engineSummaryBox"></div>
+            <div class="preview-pair" id="enginePreviewPair"></div>
+          </div>
+        </div>
+
+        <!-- STEP 3: PROMPT BUILDER WITH EDITABLE PLACEHOLDERS -->
+        <div class="section">
+          <details>
+            <summary style="font-size:12.5px;font-weight:800;cursor:pointer;">Need a Test Image? Open Custom Style Prompt Builder (With [PLACEHOLDERS])</summary>
+            <div style="margin-top:10px;">
+              <div class="row-between" style="margin-bottom:8px;">
+                <span class="sec-hint">Copy into Nano Banana / Gemini, generate, then drop above!</span>
+                <button class="btn btn-primary btn-sm" id="btnCopyPrompt">Copy Prompt</button>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Subject</label><input type="text" id="pSubject" placeholder="[SUBJECT: e.g. cheerful chef]" /></div>
+                <div class="field"><label>Custom Style Twist</label><input type="text" id="pStyleTwist" placeholder="[MY STYLE: e.g. storybook gouache]" /></div>
+                <div class="field"><label>Outfit / Prop</label><input type="text" id="pProp" placeholder="[PROP: e.g. apron + wooden spoon]" /></div>
+                <div class="field"><label>Mood / Pose</label><input type="text" id="pMood" placeholder="[MOOD: e.g. warm smile, hero pose]" /></div>
+              </div>
+              <div class="row-between">
+                <label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input type="checkbox" id="pUsePlaceholders" /> Keep raw [PLACEHOLDER] tags
+                </label>
+                <label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input type="checkbox" id="pFromPhoto" checked /> Include photo-ref instruction
+                </label>
+              </div>
+              <div class="prompt-box" id="promptPreview"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- TAB 3: MANUAL CUSTOMIZER (BLOBS + 5 RIGGED STYLES) -->
+      <div id="tabPanel_customize" style="display:none;">
+        <div class="section">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div class="segmented">
+              <button class="seg-btn active" id="modeBlob">Blob Templates (42 States)</button>
+              <button class="seg-btn" id="modeRigged">5 Rigged Styles</button>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Mascot Name</label>
+            <input type="text" id="inpName" value="Tall Bean Matcha Sprout" />
+          </div>
+        </div>
+
+        <div id="customBlob">
+          <div class="section">
+            <div class="sec-head"><h3 class="sec-title">Body Silhouette</h3></div>
+            <div class="grid-2" id="archetypeGrid"></div>
+          </div>
+          <div class="section">
+            <div class="sec-head"><h3 class="sec-title">Species Crown &amp; Face</h3></div>
+            <div class="grid-2" id="speciesGrid"></div>
+          </div>
+          <div class="section">
+            <div class="sec-head"><h3 class="sec-title">Render Finish</h3></div>
+            <div class="grid-3" id="finishGrid"></div>
+          </div>
+          <div class="section">
+            <div class="sec-head"><h3 class="sec-title">OKLCH Palette</h3></div>
+            <div class="grid-3">
+              <div class="field"><label>Body</label><input type="color" id="blobBodyHex" value="#8AE2A2" /></div>
+              <div class="field"><label>Accent</label><input type="color" id="blobAccentHex" value="#22C55E" /></div>
+              <div class="field"><label>Eye Glow</label><input type="color" id="blobIrisHex" value="#34D399" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="customRigged" style="display:none;">
+          <div class="section">
+            <div class="sec-head"><h3 class="sec-title">5 Contrasting Art Styles</h3></div>
+            <div class="grid-2" id="styleGrid"></div>
+          </div>
+          <div class="section">
+            <div class="grid-2">
+              <div class="field"><label>Hair</label><select id="rigHairStyle"><option value="fluffy_curls">Fluffy Curls</option><option value="top_bun">Top Bun</option><option value="wavy_bob">Wavy Bob</option><option value="short_crop">Short Crop</option><option value="knit_beanie">Knit Beanie</option></select></div>
+              <div class="field"><label>Outfit</label><select id="rigOutfitStyle"><option value="hoodie">Hoodie</option><option value="apron">Apron</option><option value="puffer_vest">Puffer Vest</option><option value="jacket_tee">Jacket &amp; Tee</option></select></div>
+              <div class="field"><label>Glasses</label><select id="rigGlasses"><option value="none">None</option><option value="round">Round</option><option value="square">Square</option></select></div>
+              <div class="field"><label>Personality</label><select id="rigPersonality"><option value="warm_friendly">Warm &amp; Friendly</option><option value="cool_hype">Cool &amp; Hype</option><option value="quirky_nerd">Quirky Nerd</option></select></div>
+            </div>
+            <div class="grid-3">
+              <div class="field"><label>Skin</label><input type="color" id="rigSkinHex" value="#E4AB81" /></div>
+              <div class="field"><label>Hair</label><input type="color" id="rigHairHex" value="#46352E" /></div>
+              <div class="field"><label>Outfit</label><input type="color" id="rigOuterHex" value="#7C5CFC" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: TALK, VAULT & EXPORT -->
+      <div id="tabPanel_vault" style="display:none;">
+        <div class="section">
+          <div class="sec-head"><h3 class="sec-title">Saved DNA Vault (All 7 Pilot Blobs)</h3></div>
+          <div id="vaultList" style="max-height:220px;overflow-y:auto;"></div>
+        </div>
+        <div class="section">
+          <div class="sec-head"><h3 class="sec-title">Lip-Sync &amp; Live Mic</h3></div>
+          <div class="field"><input type="text" id="inpSpeak" value="Welcome to Myscots!" /></div>
+          <div class="row">
+            <button class="btn btn-primary" id="btnBakeLipSync" style="flex:1;">Bake Talk Visemes</button>
+            <button class="btn btn-mint" id="btnMicToggle">Start Live Mic</button>
+          </div>
+          <div class="mic-meter"><div class="mic-fill" id="micFill"></div></div>
+        </div>
+        <div class="section">
+          <div class="sec-head"><h3 class="sec-title">Exported Sticker Sheet</h3></div>
+          <div id="exportInfo" class="sec-hint">Click <strong>Export App + Stickers</strong> at the top right to bundle Lottie JSONs + MascotWidget.tsx + transparent PNG stickers.</div>
+          <img id="stickerPreview" class="sticker-preview" style="display:none;" alt="Exported stickers" />
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: STICKY 60FPS LIVE STAGE -->
+    <section class="card sticky-stage">
+      <div class="row-between" style="margin-bottom:12px;flex-wrap:wrap;">
+        <div class="segmented" id="packSwitcher" style="display:none;">
+          <button class="seg-btn active" data-pack="core">Core (18)</button>
+          <button class="seg-btn" data-pack="physics">Physics (8)</button>
+          <button class="seg-btn" data-pack="streaks">Streaks (11)</button>
+          <button class="seg-btn" data-pack="evolve">Evolve Films (5)</button>
+        </div>
+        <div class="row" style="margin-left:auto;">
+          <button class="btn btn-ghost btn-sm" id="btnBgToggle">Dark Stage</button>
+          <button class="btn btn-mint btn-sm" id="btnSaveShowcase">Save to My Showcases</button>
+          <button class="btn btn-primary btn-sm" id="btnDownloadJson">Download JSON</button>
+        </div>
+      </div>
+
+      <!-- LOCAL $0.00 ART-STYLE REMIX BAR (Auto-shown for Path C Humanoids & Blobs — including My Showcases!) -->
+      <div id="localStyleBar" style="display:none;margin-bottom:10px;padding:8px 10px;background:#f7f4ff;border:1px solid #dfd7ff;border-radius:12px;">
+        <div class="row-between" style="margin-bottom:6px;">
+          <span style="font-size:11px;font-weight:800;color:#5b21b6;text-transform:uppercase;letter-spacing:.05em;">Instant Local Art-Style Remix ($0.00 · No AI Call)</span>
+          <span class="tag tag-mint" id="localStyleTag">Storybook</span>
+        </div>
+        <div class="state-strip" id="localStyleStrip" style="margin-top:0;"></div>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <div id="lottieStage"></div>
+      </div>
+
+      <div class="status-bar">
+        <span id="statusLine">Loading Showcase...</span>
+        <span class="tag" id="rigBadge">60fps Lottie</span>
+      </div>
+
+      <div class="state-strip" id="stateStrip"></div>
+    </section>
+  </main>
+
+  <script>
+    const PACK_STATES = {
+      core: [
+        ['Idle',0,120],['Happy',121,240],['Excited',241,360],['Thinking',361,480],['Oops',481,580],
+        ['Sleepy',581,700],['Love',701,820],['Wink',821,900],['Grumpy',901,1000],['Shocked',1001,1080],
+        ['Starry',1081,1180],['Dizzy',1181,1280],['Side-Eye',1281,1380],['Jump',1381,1470],
+        ['Tumble',1471,1570],['Noodle',1571,1660],['Stomp',1661,1750],['Dodge',1751,1860]
+      ],
+      physics: [
+        ['Cheek Pull',0,100],['Jelly Jiggle',101,200],['Balloon Puff',201,310],['Nod Yes',311,410],
+        ['Shake No',411,510],['Shy Squish',511,620],['Suction Jump',621,740],['Melt Reform',741,860]
+      ],
+      streaks: [
+        ['0d Iced',0,100],['3d Spark',101,200],['7d Flame',201,300],['14d Stormfire',301,400],
+        ['30d Super Saiyan',401,500],['100d Hyper Nova',501,600],['Evo Burst',601,715],
+        ['Disco Party',716,825],['Rocket Crown',826,930],['Groove',931,1035],['Jelly Drop',1036,1135]
+      ],
+      evolve: [
+        ['Film 1: 0->3d Spark',0,180],['Film 2: 3->7d Flame',180,360],['Film 3: 7->14d Stormfire',360,540],
+        ['Film 4: 14->30d Super',540,720],['Film 5: 30->100d Hyper',720,900]
+      ],
+      rigged: [
+        ['Idle',0,120],['Wave Hello',121,240],['Talk (Visemes)',241,360],
+        ['Fist Pump',361,480],['Victory Dance',481,600],['Thinking',601,720],['Oops',721,820]
+      ],
+      puppet: [
+        ['Idle Breathe',0,120],['Happy Hop',121,240],['Wave Rock',241,360],['Talk Bounce',361,480],
+        ['Hype Jump',481,600],['Jelly Squish',601,720],['Thinking',721,780],['Oops Recoil',781,840]
+      ]
+    };
+
+    const state = {
+      mode: 'blob',
+      pack: 'core',
+      stageSource: 'path_c_humanoid',
+      selectedOption: 'path_c_humanoid',
+      uploadedPhotoDataUrl: null,
+      lastPreviewThumb: null,
+      lastGeneratedName: null,
+      activePathCBlueprint: null,
+      activeHumanoidBlueprint: null,
+      activeLocalStyle: 'original',
+      activeBlobFinish: 'storybook_gouache',
+      activeStateIdx: 0,
+      lottieDoc: null,
+      lottieInst: null,
+      micActive: false,
+      micStream: null,
+      catalog: null,
+      dna: {
+        id: 'pilot_tall_bean_sprout',
+        name: 'Tall Bean Matcha Sprout',
+        role: 'Mascot Companion',
+        primaryMode: 'blob',
+        blob: { archetype: 'tall_bean', species: 'sprout_blob', finish: 'storybook_gouache', bodyHex: '#8AE2A2', accentHex: '#22C55E', cheekHex: '#F58E96', irisGlowHex: '#34D399', use25DProBase: true },
+        rigged: {
+          artStyle: 'rubberhose_retro', personality: 'warm_friendly', skinHex: '#E4AB81', eyeIrisHex: '#4B2B20', cheekHex: '#EE7E78',
+          hair: { style: 'fluffy_curls', baseHex: '#46352E', accessoryHex: '#F0647A', cheekTendrils: false },
+          face: { glasses: 'none', glassesHex: '#3F3155', headphones: false, headphonesHex: '#2EB88B', facialHair: 'none' },
+          outfit: { style: 'hoodie', innerHex: '#FAF5ED', outerHex: '#7C5CFC', accentHex: '#F0647A', pantsHex: '#3B4268', shoeStyle: 'sneakers', shoeHex: '#2EB88B', shoeAccentHex: '#F0647A' }
+        }
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const setStatus = (msg) => { $('statusLine').textContent = msg; };
+
+    function bindDropzone(zoneEl, inputEl, onFile) {
+      ['dragenter', 'dragover'].forEach((ev) => zoneEl.addEventListener(ev, (e) => { e.preventDefault(); zoneEl.classList.add('dragover'); }));
+      ['dragleave', 'drop'].forEach((ev) => zoneEl.addEventListener(ev, (e) => { e.preventDefault(); zoneEl.classList.remove('dragover'); }));
+      zoneEl.addEventListener('drop', (e) => { const f = e.dataTransfer?.files?.[0]; if (f) onFile(f); });
+      inputEl.addEventListener('change', (e) => { const f = e.target.files?.[0]; if (f) onFile(f); inputEl.value = ''; });
+    }
+    const readFileAsDataUrl = (file) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = rej; r.readAsDataURL(file); });
+
+    /* ── Left 4-Tab Nav ── */
+    document.querySelectorAll('.work-tab').forEach((btn) => {
+      btn.onclick = () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.work-tab').forEach((b) => b.classList.toggle('active', b === btn));
+        ['showcase', 'photo', 'customize', 'vault'].forEach((t) => { $('tabPanel_' + t).style.display = t === target ? 'block' : 'none'; });
+      };
+    });
+
+    /* ── Stage Playback ── */
+    function getActiveStateList() {
+      if (state.stageSource === 'path_b') return PACK_STATES.puppet;
+      if (state.stageSource === 'path_c_humanoid') return PACK_STATES.rigged;
+      if (state.stageSource === 'path_a' || state.stageSource === 'path_c') return PACK_STATES[state.pack];
+      return state.mode === 'blob' ? PACK_STATES[state.pack] : PACK_STATES.rigged;
+    }
+
+    function playState(idx) {
+      const list = getActiveStateList();
+      const picked = list[idx] || list[0];
+      state.activeStateIdx = idx;
+      if (state.lottieInst) state.lottieInst.playSegments([picked[1], picked[2]], true);
+      const strip = $('stateStrip');
+      strip.innerHTML = '';
+      list.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.className = 'state-chip' + (i === state.activeStateIdx ? ' active' : '');
+        b.textContent = s[0];
+        b.onclick = () => playState(i);
+        strip.appendChild(b);
+      });
+    }
+
+    function mountLottie(doc) {
+      state.lottieDoc = doc;
+      if (state.lottieInst) state.lottieInst.destroy();
+      state.lottieInst = lottie.loadAnimation({
+        container: $('lottieStage'), renderer: 'svg', loop: true, autoplay: true,
+        animationData: JSON.parse(JSON.stringify(doc)),
+      });
+      playState(state.activeStateIdx);
+    }
+
+    /* ── Showcase Gallery Loaders ── */
+    function clearShowcaseActive() {
+      document.querySelectorAll('.hero-card').forEach((c) => c.classList.remove('active'));
+    }
+
+    /* ── Instant Local $0.00 Art-Style Switcher for Path C Humanoid & Blob Blueprints ── */
+    const HUMANOID_STYLE_PILLS = [
+      { id: 'original', label: 'Storybook Gouache' },
+      { id: 'neo_duolingo_flat', label: 'Neo-Flat Tall' },
+      { id: 'rubberhose_retro', label: '1930s Rubberhose' },
+      { id: 'chibi_anime_cel', label: 'Anime Cel Chibi' },
+      { id: 'clay_plush_3d', label: '3D Vinyl Plush' },
+    ];
+    const BLOB_FINISH_PILLS = [
+      { id: 'storybook_gouache', label: 'Storybook Gouache' },
+      { id: 'zero_outline_flat', label: 'Zero-Outline Flat' },
+      { id: 'retro_pie_ink', label: '1930s Pie-Cut Ink' },
+    ];
+
+    function renderLocalStyleBar() {
+      const bar = $('localStyleBar');
+      const strip = $('localStyleStrip');
+      const isHumanoid = state.stageSource === 'path_c_humanoid' && Boolean(state.activeHumanoidBlueprint);
+      const isBlobBp = state.stageSource === 'path_c' && Boolean(state.activePathCBlueprint);
+      if (!isHumanoid && !isBlobBp) {
+        bar.style.display = 'none';
+        return;
+      }
+      bar.style.display = 'block';
+      strip.innerHTML = '';
+
+      if (isHumanoid) {
+        const activeObj = HUMANOID_STYLE_PILLS.find((s) => s.id === state.activeLocalStyle) || HUMANOID_STYLE_PILLS[0];
+        $('localStyleTag').textContent = activeObj.label;
+        for (const s of HUMANOID_STYLE_PILLS) {
+          const b = document.createElement('button');
+          b.className = 'state-chip' + (s.id === state.activeLocalStyle ? ' active' : '');
+          b.textContent = s.label;
+          b.onclick = async () => {
+            state.activeLocalStyle = s.id;
+            renderLocalStyleBar();
+            setStatus(`Restyling locally to ${s.label} ($0.00)...`);
+            const res = await fetch('/api/compile-humanoid-blueprint', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ blueprint: state.activeHumanoidBlueprint, stylePreset: s.id }),
+            });
+            const data = await res.json();
+            if (!res.ok) { setStatus('Restyle error: ' + data.error); return; }
+            mountLottie(data.lottie);
+            state.lastPreviewThumb = null; // capture fresh restyled SVG thumb if saved!
+            $('rigBadge').textContent = `${s.label} · $0 local`;
+            setStatus(`Restyled ${state.activeHumanoidBlueprint.name || 'Character'} -> ${s.label} ($0.00)!`);
+          };
+          strip.appendChild(b);
+        }
+      } else {
+        const activeObj = BLOB_FINISH_PILLS.find((f) => f.id === state.activeBlobFinish) || BLOB_FINISH_PILLS[0];
+        $('localStyleTag').textContent = activeObj.label;
+        for (const f of BLOB_FINISH_PILLS) {
+          const b = document.createElement('button');
+          b.className = 'state-chip' + (f.id === state.activeBlobFinish ? ' active' : '');
+          b.textContent = f.label;
+          b.onclick = async () => {
+            state.activeBlobFinish = f.id;
+            renderLocalStyleBar();
+            setStatus(`Restyling blob locally to ${f.label} ($0.00)...`);
+            const res = await fetch('/api/compile-blueprint', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ blueprint: state.activePathCBlueprint, pack: state.pack, finish: f.id }),
+            });
+            const data = await res.json();
+            if (!res.ok) { setStatus('Restyle error: ' + data.error); return; }
+            mountLottie(data.lottie);
+            state.lastPreviewThumb = null;
+            $('rigBadge').textContent = `${f.label} · $0 local`;
+            setStatus(`Restyled blob -> ${f.label} ($0.00)!`);
+          };
+          strip.appendChild(b);
+        }
+      }
+    }
+
+    async function loadHumanoidReplica(id, cardEl) {
+      clearShowcaseActive();
+      if (cardEl) cardEl.classList.add('active');
+      setStatus('Loading Phase B Humanoid IK Replica...');
+      const res = await fetch('/api/humanoid-replica?id=' + encodeURIComponent(id));
+      const data = await res.json();
+      if (!res.ok) return;
+      state.stageSource = 'path_c_humanoid';
+      state.activeHumanoidBlueprint = data.blueprint;
+      state.activePathCBlueprint = null;
+      state.activeLocalStyle = 'original';
+      state.lastGeneratedName = data.blueprint.name;
+      state.lastPreviewThumb = null;
+      state.activeStateIdx = 0;
+      $('packSwitcher').style.display = 'none';
+      $('stageWrap').classList.remove('dark');
+      renderLocalStyleBar();
+      mountLottie(data.lottie);
+      $('rigBadge').textContent = `Humanoid IK · ${data.lottie.layers.length} layers`;
+      setStatus(`Live Showcase: ${data.blueprint.name} — try switching art styles above for $0!`);
+    }
+
+    $('cardSage').onclick = () => loadHumanoidReplica('royal_sage', $('cardSage'));
+    $('cardGrandpa').onclick = () => loadHumanoidReplica('cozy_grandpa', $('cardGrandpa'));
+
+    document.querySelectorAll('[data-blob-preset]').forEach((btn) => {
+      btn.onclick = async () => {
+        clearShowcaseActive();
+        btn.classList.add('active');
+        const id = btn.dataset.blobPreset;
+        const found = (state.catalog?.vault || []).find((v) => v.id === id);
+        if (found) {
+          state.dna = found;
+          $('inpName').value = found.name;
+          syncInputsFromDna();
+          state.mode = 'blob';
+          state.stageSource = 'template';
+          $('packSwitcher').style.display = 'inline-flex';
+          await compileNow();
+        }
+      };
+    });
+
+    /* ── Photo Lab Visual Option Picker ── */
+    document.querySelectorAll('#enginePicker .pill').forEach((btn) => {
+      btn.onclick = () => {
+        state.selectedOption = btn.dataset.engine;
+        document.querySelectorAll('#enginePicker .pill').forEach((b) => b.classList.toggle('active', b === btn));
+        $('expect_path_c_humanoid').style.display = state.selectedOption === 'path_c_humanoid' ? 'block' : 'none';
+        $('expect_path_c_blob').style.display = state.selectedOption === 'path_c_blob' ? 'block' : 'none';
+        $('expect_path_b').style.display = state.selectedOption === 'path_b' ? 'block' : 'none';
+
+        $('opts_humanoid').style.display = state.selectedOption === 'path_c_humanoid' ? 'block' : 'none';
+        $('opts_blob_mode').style.display = state.selectedOption === 'path_c_blob' ? 'block' : 'none';
+        $('opts_puppet').style.display = state.selectedOption === 'path_b' ? 'block' : 'none';
+      };
+    });
+
+    $('blobMethod').onchange = () => {
+      const isA = $('blobMethod').value === 'path_a';
+      $('opts_path_a_sub').style.display = isA ? 'grid' : 'none';
+      $('paFaceWrap').style.display = isA ? 'flex' : 'none';
+      $('opts_humanoid').style.display = isA ? 'none' : 'block';
+    };
+    $('paColors').oninput = () => { $('paColorsVal').textContent = $('paColors').value; };
+    $('paTol').oninput = () => { $('paTolVal').textContent = $('paTol').value; };
+    $('pbTol').oninput = () => { $('pbTolVal').textContent = $('pbTol').value; };
+
+    bindDropzone($('photoDrop'), $('photoInput'), async (file) => {
+      const dataUrl = await readFileAsDataUrl(file);
+      state.uploadedPhotoDataUrl = dataUrl;
+      $('photoThumb').src = dataUrl;
+      $('uploadedPhotoName').textContent = file.name || 'Uploaded mascot photo';
+      $('uploadedPhotoBar').style.display = 'flex';
+      setStatus(`Loaded ${file.name} — ready to generate!`);
+    });
+
+    function fillModelSelect(selEl, models, pred) {
+      if (!models.length) return;
+      selEl.innerHTML = '';
+      for (const m of models) {
+        const opt = document.createElement('option');
+        opt.value = m.id;
+        opt.textContent = m.displayName && m.displayName !== m.id ? `${m.id} (${m.displayName})` : m.id;
+        selEl.appendChild(opt);
+      }
+      const match = models.find(pred);
+      if (match) selEl.value = match.id;
+    }
+
+    $('btnFetchModels').onclick = async () => {
+      const apiKey = $('inpGeminiKey').value.trim();
+      $('modelFetchStatus').textContent = 'Fetching live models from Google Gemini API...';
+      try {
+        const res = await fetch('/api/gemini-models', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ apiKey }) });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        const all = data.models || [];
+        const vision = all.filter((m) => !m.isImageModel);
+        const image = all.filter((m) => m.isImageModel);
+        fillModelSelect($('pcDrawModel'), vision.length ? vision : all, (m) => /pro/i.test(m.id));
+        fillModelSelect($('pcQaModel'), vision.length ? vision : all, (m) => /flash/i.test(m.id) && !/lite/i.test(m.id));
+        fillModelSelect($('pbVisionModel'), vision.length ? vision : all, (m) => /flash/i.test(m.id));
+        fillModelSelect($('pbImageModel'), image.length ? image : all, (m) => /image/i.test(m.id));
+        $('aiBadge').textContent = `${all.length} Live Models`;
+        $('aiBadge').classList.add('tag-mint');
+        $('modelFetchStatus').textContent = `Loaded ${all.length} live Gemini models! Pick any model below.`;
+      } catch (err) {
+        $('modelFetchStatus').textContent = 'Could not fetch models: ' + err.message;
+      }
+    };
+
+    async function runSelectedPhotoEngine() {
+      if (!state.uploadedPhotoDataUrl) { setStatus('Drop or browse a character photo first!'); return; }
+      const btn = $('btnRunPhotoEngine');
+      btn.disabled = true; btn.style.opacity = '0.65';
+      const apiKey = $('inpGeminiKey').value.trim() || undefined;
+      try {
+        if (state.selectedOption === 'path_c_blob' && $('blobMethod').value === 'path_a') {
+          setStatus('Running Path A Multi-Color Vector Trace...');
+          const res = await fetch('/api/path-a', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ imageDataUrl: state.uploadedPhotoDataUrl, pack: state.pack, mountWuggiFace: $('paMountFace').checked, colorCount: Number($('paColors').value), bgTolerance: Number($('paTol').value) }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error);
+          state.stageSource = 'path_a'; state.activeStateIdx = 0;
+          state.activeHumanoidBlueprint = null; state.activePathCBlueprint = null;
+          renderLocalStyleBar();
+          $('packSwitcher').style.display = 'inline-flex';
+          mountLottie(data.lottie);
+          $('rigBadge').textContent = `Path A · ${data.layerCount} layers`;
+          $('engineOutputBox').style.display = 'block';
+          $('engineSummaryBox').innerHTML = `<strong>Path A Multi-Color Vector Complete ($0.00)</strong><br/>Traced ${data.layerCount} layered cubic Bézier shapes rigged onto all 42 Wuggi states!`;
+          $('enginePreviewPair').innerHTML = `<div class="preview-box"><img src="${state.uploadedPhotoDataUrl}" alt="Original"/><div class="preview-cap">Uploaded</div></div><div class="preview-box">${data.svgPreview}<div class="preview-cap">Traced Vector</div></div>`;
+          state.lastPreviewThumb = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data.svgPreview);
+          state.lastGeneratedName = 'Traced Vector Mascot';
+          setStatus('Path A multi-color mascot live!');
+        } else if (state.selectedOption === 'path_b') {
+          setStatus('Running Path B Exact Photo Split-Layer Puppet...');
+          const res = await fetch('/api/path-b', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ imageDataUrl: state.uploadedPhotoDataUrl, apiKey, visionModel: $('pbVisionModel').value, imageEditModel: $('pbImageModel').value, bgTolerance: Number($('pbTol').value), overlayAnimatedFace: $('pbOverlayFace').checked, cleanFaceWithAi: $('pbCleanFace').checked }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error);
+          state.stageSource = 'path_b'; state.activeStateIdx = 0;
+          state.activeHumanoidBlueprint = null; state.activePathCBlueprint = null;
+          renderLocalStyleBar();
+          $('packSwitcher').style.display = 'none';
+          mountLottie(data.lottie);
+          $('rigBadge').textContent = `Path B Puppet · $${data.estimatedCostUsd}`;
+          $('engineOutputBox').style.display = 'block';
+          $('engineSummaryBox').innerHTML = `<strong>Path B Puppet Live (${data.landmarks.source} · $${data.estimatedCostUsd})</strong><br/>100% original artwork split into articulated Head + Body layers!`;
+          $('enginePreviewPair').innerHTML = `<div class="preview-box"><img src="${state.uploadedPhotoDataUrl}" alt="Original"/><div class="preview-cap">Original</div></div><div class="preview-box"><img src="${data.cutoutPreviewDataUrl}" alt="Cutout"/><div class="preview-cap">Puppet Cutout</div></div>`;
+          state.lastPreviewThumb = data.cutoutPreviewDataUrl;
+          state.lastGeneratedName = data.landmarks.characterName || 'Photo Puppet';
+          setStatus(`Path B live: ${data.landmarks.characterName}`);
+        } else {
+          const rigType = state.selectedOption === 'path_c_humanoid' ? 'humanoid' : 'blob';
+          const customOverride = $('pcCustomModel').value.trim();
+          const drawModel = customOverride || $('pcDrawModel').value;
+          const qaModel = customOverride || $('pcQaModel').value;
+          setStatus(`Running Few-Shot Path C ${rigType === 'humanoid' ? 'Humanoid IK Replica' : 'Blob'} (${drawModel} -> ${qaModel})...`);
+          const res = await fetch('/api/path-c', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ imageDataUrl: state.uploadedPhotoDataUrl, apiKey, rigType, drawModel, qaModel, pack: state.pack, runVisualQa: $('pcRunQa').checked }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error);
+          state.stageSource = rigType === 'humanoid' ? 'path_c_humanoid' : 'path_c';
+          state.activeHumanoidBlueprint = rigType === 'humanoid' ? data.blueprint : null;
+          state.activePathCBlueprint = rigType === 'blob' ? data.blueprint : null;
+          state.activeLocalStyle = 'original';
+          state.activeBlobFinish = data.blueprint.finish || 'storybook_gouache';
+          state.activeStateIdx = 0;
+          $('packSwitcher').style.display = rigType === 'blob' ? 'inline-flex' : 'none';
+          renderLocalStyleBar();
+          mountLottie(data.lottie);
+          const last = data.passes[data.passes.length - 1];
+          state.lastPreviewThumb = last?.previewPngDataUrl || null;
+          state.lastGeneratedName = data.blueprint.name || 'AI Replica';
+          $('rigBadge').textContent = `Path C ${rigType} · $${data.estimatedCostUsd}`;
+          $('engineOutputBox').style.display = 'block';
+          $('engineSummaryBox').innerHTML = `<strong>${data.blueprint.name} Ready!</strong><br/>Passes: ${data.passes.length} · Tokens: ${data.totalInputTokens.toLocaleString()} in / ${data.totalOutputTokens.toLocaleString()} out · Cost: <strong>$${data.estimatedCostUsd}</strong>${last?.likenessScore ? ` · Likeness: <strong>${last.likenessScore}/10</strong>` : ''}<br/><em>${last?.critique || data.blueprint.designNotes || ''}</em>`;
+          $('enginePreviewPair').innerHTML = data.passes.map((p) => `<div class="preview-box"><img src="${p.previewPngDataUrl}" alt="Pass ${p.pass}"/><div class="preview-cap">Pass ${p.pass} (${p.model} · $${p.costUsd})</div></div>`).join('');
+          setStatus(`Live replica ready: ${data.blueprint.name}`);
+        }
+      } catch (err) {
+        setStatus('Error: ' + err.message);
+        $('engineOutputBox').style.display = 'block';
+        $('engineSummaryBox').textContent = 'Error: ' + err.message;
+        $('enginePreviewPair').innerHTML = '';
+      } finally {
+        btn.disabled = false; btn.style.opacity = '1';
+      }
+    }
+    $('btnRunPhotoEngine').onclick = runSelectedPhotoEngine;
+
+    /* ── Prompt Builder ── */
+    function updatePromptPreview() {
+      const raw = $('pUsePlaceholders').checked;
+      const fromPhoto = $('pFromPhoto').checked;
+      const subj = raw ? '[YOUR SUBJECT / CHARACTER]' : ($('pSubject').value.trim() || '[SUBJECT: e.g. cozy barista or royal advisor]');
+      const style = raw ? '[YOUR CUSTOM STYLE TWIST]' : ($('pStyleTwist').value.trim() || 'warm storybook gouache illustration with clean hue-matched outlines and expressive cartoon eyes');
+      const prop = raw ? '[OUTFIT & HELD PROP]' : ($('pProp').value.trim() || 'signature outfit + one clear held prop');
+      const mood = raw ? '[EXPRESSION & POSE]' : ($('pMood').value.trim() || 'joyful front-facing standing hero pose');
+      const lead = fromPhoto ? 'Use the attached reference photo for identity, face, and color palette. ' : '';
+      $('promptPreview').textContent = `${lead}Design a single full-body mascot character of ${subj}.\nArt Style: ${style}.\nOutfit & Props: ${prop}.\nPose & Mood: ${mood}.\nFraming: Centered full body from head to shoes with generous margin on a pure solid flat #FFFFFF background, clean crisp edges, zero text, zero watermark — ready for instant Myscots rigging.`;
+    }
+    ['pSubject','pStyleTwist','pProp','pMood','pUsePlaceholders','pFromPhoto'].forEach((id) => {
+      $(id).addEventListener('input', updatePromptPreview);
+      $(id).addEventListener('change', updatePromptPreview);
+    });
+    $('btnCopyPrompt').onclick = async () => {
+      await navigator.clipboard.writeText($('promptPreview').textContent);
+      $('btnCopyPrompt').textContent = 'Copied!';
+      setTimeout(() => { $('btnCopyPrompt').textContent = 'Copy Prompt'; }, 1500);
+    };
+
+    /* ── Manual Customizer & Pack Switching ── */
+    function renderPills(elId, items, activeId, onPick) {
+      const el = $(elId); el.innerHTML = '';
+      for (const it of items) {
+        const b = document.createElement('button');
+        b.className = 'pill' + (it.id === activeId ? ' active' : '');
+        b.innerHTML = `<strong>${it.label}</strong><span>${it.tagline || ''}</span>`;
+        b.onclick = () => onPick(it);
+        el.appendChild(b);
+      }
+    }
+
+    async function compileNow(lipSyncText) {
+      state.stageSource = 'template';
+      state.activeHumanoidBlueprint = null;
+      state.activePathCBlueprint = null;
+      renderLocalStyleBar();
+      state.dna.name = $('inpName').value.trim() || 'Custom Mascot';
+      state.dna.id = state.dna.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      state.dna.primaryMode = state.mode;
+      const endpoint = state.mode === 'blob' ? '/api/compile-blob' : '/api/compile-rigged';
+      const body = state.mode === 'blob' ? { dna: state.dna, pack: state.pack } : { dna: state.dna, styleOverride: state.dna.rigged.artStyle, lipSyncText };
+      const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await res.json();
+      if (!res.ok) { setStatus('Error: ' + data.error); return; }
+      state.dna = data.dna;
+      mountLottie(data.lottie);
+      $('rigBadge').textContent = `${data.lottie.layers.length} layers · ${data.lottie.op}f`;
+      setStatus(`Ready: ${state.dna.name}`);
+    }
+
+    function syncInputsFromDna() {
+      $('blobBodyHex').value = state.dna.blob.bodyHex;
+      $('blobAccentHex').value = state.dna.blob.accentHex;
+      $('blobIrisHex').value = state.dna.blob.irisGlowHex;
+      $('rigHairStyle').value = state.dna.rigged.hair.style;
+      $('rigOutfitStyle').value = state.dna.rigged.outfit.style;
+      $('rigGlasses').value = state.dna.rigged.face.glasses;
+      $('rigPersonality').value = state.dna.rigged.personality;
+      $('rigSkinHex').value = state.dna.rigged.skinHex;
+      $('rigHairHex').value = state.dna.rigged.hair.baseHex;
+      $('rigOuterHex').value = state.dna.rigged.outfit.outerHex;
+      if (state.catalog) {
+        renderPills('archetypeGrid', state.catalog.archetypes, state.dna.blob.archetype, (it) => { state.dna.blob.archetype = it.id; syncInputsFromDna(); compileNow(); });
+        renderPills('speciesGrid', state.catalog.species, state.dna.blob.species, (it) => { state.dna.blob.species = it.id; state.dna.blob.bodyHex = it.defaultBodyHex; state.dna.blob.accentHex = it.defaultAccentHex; state.dna.blob.irisGlowHex = it.defaultIrisHex; syncInputsFromDna(); compileNow(); });
+        renderPills('finishGrid', state.catalog.finishes, state.dna.blob.finish, (it) => { state.dna.blob.finish = it.id; syncInputsFromDna(); compileNow(); });
+        renderPills('styleGrid', state.catalog.artStyles, state.dna.rigged.artStyle, (it) => { state.dna.rigged.artStyle = it.id; syncInputsFromDna(); compileNow(); });
+      }
+    }
+
+    $('modeBlob').onclick = () => { state.mode = 'blob'; $('modeBlob').classList.add('active'); $('modeRigged').classList.remove('active'); $('customBlob').style.display = 'block'; $('customRigged').style.display = 'none'; $('packSwitcher').style.display = 'inline-flex'; compileNow(); };
+    $('modeRigged').onclick = () => { state.mode = 'rigged'; $('modeRigged').classList.add('active'); $('modeBlob').classList.remove('active'); $('customBlob').style.display = 'none'; $('customRigged').style.display = 'block'; $('packSwitcher').style.display = 'none'; compileNow(); };
+    $('btnBgToggle').onclick = () => $('stageWrap').classList.toggle('dark');
+
+    document.querySelectorAll('#packSwitcher .seg-btn').forEach((btn) => {
+      btn.onclick = async () => {
+        state.pack = btn.dataset.pack; state.activeStateIdx = 0;
+        document.querySelectorAll('#packSwitcher .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        $('stageWrap').classList.toggle('dark', state.pack === 'evolve' || state.pack === 'streaks');
+        if (state.stageSource === 'path_a' && state.uploadedPhotoDataUrl) {
+          await runSelectedPhotoEngine();
+        } else if (state.stageSource === 'path_c' && state.activePathCBlueprint) {
+          const res = await fetch('/api/compile-blueprint', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ blueprint: state.activePathCBlueprint, pack: state.pack, finish: state.activeBlobFinish }) });
+          const data = await res.json();
+          if (res.ok) mountLottie(data.lottie);
+        } else {
+          compileNow();
+        }
+      };
+    });
+
+    ['blobBodyHex','blobAccentHex','blobIrisHex'].forEach((id) => { $(id).onchange = () => { state.dna.blob.bodyHex = $('blobBodyHex').value; state.dna.blob.accentHex = $('blobAccentHex').value; state.dna.blob.irisGlowHex = $('blobIrisHex').value; compileNow(); }; });
+    ['rigHairStyle','rigOutfitStyle','rigGlasses','rigPersonality','rigSkinHex','rigHairHex','rigOuterHex'].forEach((id) => { $(id).onchange = () => { state.dna.rigged.hair.style = $('rigHairStyle').value; state.dna.rigged.outfit.style = $('rigOutfitStyle').value; state.dna.rigged.face.glasses = $('rigGlasses').value; state.dna.rigged.personality = $('rigPersonality').value; state.dna.rigged.skinHex = $('rigSkinHex').value; state.dna.rigged.hair.baseHex = $('rigHairHex').value; state.dna.rigged.outfit.outerHex = $('rigOuterHex').value; compileNow(); }; });
+
+    /* ── Vault, Lip-Sync, Live Mic & Export ── */
+    function renderVault(vault) {
+      const el = $('vaultList'); el.innerHTML = '';
+      for (const item of vault || []) {
+        const hex = item.primaryMode === 'blob' ? item.blob.bodyHex : item.rigged.outfit.outerHex;
+        const row = document.createElement('div');
+        row.className = 'vault-item';
+        row.innerHTML = `<div class="row"><span class="swatch-dot" style="background:${hex};"></span><div><strong style="font-size:12px;">${item.name}</strong><div style="color:var(--muted);font-size:10.5px;">${item.primaryMode === 'blob' ? `${item.blob.archetype} · ${item.blob.species}` : item.rigged.artStyle}</div></div></div><span class="tag">Load</span>`;
+        row.onclick = () => { state.dna = item; $('inpName').value = item.name; syncInputsFromDna(); state.mode = item.primaryMode; $('packSwitcher').style.display = state.mode === 'blob' ? 'inline-flex' : 'none'; compileNow(); };
+        el.appendChild(row);
+      }
+    }
+
+    $('btnBakeLipSync').onclick = () => { state.mode = 'rigged'; state.activeStateIdx = 2; $('packSwitcher').style.display = 'none'; compileNow($('inpSpeak').value.trim()); };
+    $('btnMicToggle').onclick = async () => {
+      if (state.micActive) { state.micActive = false; state.micStream?.getTracks().forEach((t) => t.stop()); $('btnMicToggle').textContent = 'Start Live Mic'; $('micFill').style.width = '0%'; return; }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        state.micStream = stream; state.micActive = true; $('btnMicToggle').textContent = 'Stop Mic';
+        const ctx = new AudioContext(); const src = ctx.createMediaStreamSource(stream); const an = ctx.createAnalyser(); an.fftSize = 256; src.connect(an);
+        const buf = new Uint8Array(an.frequencyBinCount);
+        const tick = () => {
+          if (!state.micActive) { ctx.close(); return; }
+          an.getByteTimeDomainData(buf);
+          let sum = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
+          const rms = Math.min(1, Math.sqrt(sum / buf.length) * 4.5);
+          $('micFill').style.width = Math.round(rms * 100) + '%';
+          if (state.lottieInst) state.lottieInst.goToAndStop(Math.round(241 + rms * 42), true);
+          requestAnimationFrame(tick);
+        };
+        tick();
+      } catch (e) { setStatus('Mic error: ' + e.message); }
+    };
+
+    $('btnSaveDna').onclick = async () => {
+      const res = await fetch('/api/vault', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dna: state.dna }) });
+      const data = await res.json(); renderVault(data.vault); setStatus(`Saved "${data.saved.name}" to Vault!`);
+    };
+    $('btnExportPack').onclick = async () => {
+      setStatus('Exporting App Bundle + rendering transparent Sticker Sheet...');
+      const res = await fetch('/api/export-pack', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dna: state.dna, mode: state.mode, lipSyncText: $('inpSpeak').value }) });
+      const data = await res.json();
+      if (!res.ok) { setStatus('Export error: ' + data.error); return; }
+      $('exportInfo').innerHTML = `<strong>Exported:</strong> exports/${data.folderName}/<br/>Files: ${data.files.join(', ')}`;
+      $('stickerPreview').src = data.stickerDataUrl; $('stickerPreview').style.display = 'block';
+      document.querySelector('[data-tab="vault"]').click();
+      setStatus(`Exported ${data.files.length} files!`);
+    };
+    $('btnDownloadJson').onclick = () => {
+      if (!state.lottieDoc) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state.lottieDoc)], { type: 'application/json' }));
+      a.download = `${state.lottieDoc.nm || 'mascot'}.json`;
+      a.click();
+    };
+
+    /* ── My Showcases: Persistent Browser Local Storage (IndexedDB + localStorage mirror) ── */
+    const SHOWCASE_DB_NAME = 'MascotForgeShowcasesDB';
+    const SHOWCASE_STORE = 'showcases';
+    const SHOWCASE_LS_KEY = 'mascotforge_my_showcases_v1';
+
+    function openShowcaseDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) { resolve(null); return; }
+        const req = indexedDB.open(SHOWCASE_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(SHOWCASE_STORE)) {
+            db.createObjectStore(SHOWCASE_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function loadMyShowcases() {
+      try {
+        const db = await openShowcaseDb();
+        if (db) {
+          return await new Promise((resolve) => {
+            const tx = db.transaction(SHOWCASE_STORE, 'readonly');
+            const req = tx.objectStore(SHOWCASE_STORE).getAll();
+            req.onsuccess = () => resolve((req.result || []).sort((a, b) => (b.savedAt || '').localeCompare(a.savedAt || '')));
+            req.onerror = () => resolve([]);
+          });
+        }
+      } catch {}
+      try {
+        return JSON.parse(localStorage.getItem(SHOWCASE_LS_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    async function putMyShowcase(item) {
+      const db = await openShowcaseDb();
+      if (db) {
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(SHOWCASE_STORE, 'readwrite');
+          tx.objectStore(SHOWCASE_STORE).put(item);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+      // Also mirror lightweight index in localStorage for instant inspection
+      try {
+        const all = await loadMyShowcases();
+        const meta = all.map(({ id, name, kindLabel, savedAt }) => ({ id, name, kindLabel, savedAt }));
+        localStorage.setItem(SHOWCASE_LS_KEY, JSON.stringify(meta));
+      } catch {}
+    }
+
+    async function deleteMyShowcase(id) {
+      const db = await openShowcaseDb();
+      if (db) {
+        await new Promise((resolve) => {
+          const tx = db.transaction(SHOWCASE_STORE, 'readwrite');
+          tx.objectStore(SHOWCASE_STORE).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      }
+      try {
+        const all = await loadMyShowcases();
+        localStorage.setItem(SHOWCASE_LS_KEY, JSON.stringify(all.map(({ id: i, name, kindLabel, savedAt }) => ({ id: i, name, kindLabel, savedAt }))));
+      } catch {}
+    }
+
+    function shrinkDataUrl(dataUrl, maxDim = 180) {
+      return new Promise((resolve) => {
+        if (!dataUrl || dataUrl.startsWith('data:image/svg')) { resolve(dataUrl || null); return; }
+        const img = new Image();
+        img.onload = () => {
+          const sc = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.width * sc));
+          c.height = Math.max(1, Math.round(img.height * sc));
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/png'));
+        };
+        img.onerror = () => resolve(null);
+        img.src = dataUrl;
+      });
+    }
+
+    function captureStageSvgThumb() {
+      const svg = $('lottieStage').querySelector('svg');
+      if (!svg) return null;
+      const clone = svg.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      if (!clone.getAttribute('viewBox')) clone.setAttribute('viewBox', '0 0 240 240');
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+    }
+
+    async function renderMyShowcases() {
+      const list = await loadMyShowcases();
+      $('myShowcasesCount').textContent = `${list.length} saved`;
+      if (!list.length) {
+        $('myShowcasesEmpty').style.display = 'block';
+        $('myShowcasesGrid').style.display = 'none';
+        return;
+      }
+      $('myShowcasesEmpty').style.display = 'none';
+      const grid = $('myShowcasesGrid');
+      grid.style.display = 'grid';
+      grid.innerHTML = '';
+
+      for (const item of list) {
+        const card = document.createElement('div');
+        card.className = 'hero-card';
+        const hasPair = Boolean(item.sourceThumb && item.resultThumb);
+        const mediaHtml = hasPair
+          ? `<div class="hero-ba"><img src="${item.sourceThumb}" alt="Input"/><div class="hero-arrow">&rarr;</div><img src="${item.resultThumb}" alt="Result"/></div>`
+          : `<img class="hero-thumb" src="${item.resultThumb || ''}" alt="${item.name}" />`;
+        card.innerHTML = `
+          ${mediaHtml}
+          <div class="hero-meta">
+            <div class="row-between">
+              <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.name}</strong>
+              <button class="btn btn-ghost btn-sm" data-del="${item.id}" style="padding:2px 7px;font-size:10.5px;">Delete</button>
+            </div>
+            <span>${item.kindLabel} · ${new Date(item.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+          </div>`;
+        card.onclick = (e) => {
+          if (e.target.closest('[data-del]')) return;
+          clearShowcaseActive();
+          card.classList.add('active');
+          state.stageSource = item.stageSource || 'path_c_humanoid';
+          state.mode = item.mode || 'blob';
+          state.pack = item.pack || 'core';
+          state.activeHumanoidBlueprint = item.humanoidBlueprint || null;
+          state.activePathCBlueprint = item.blueprint || null;
+          state.activeLocalStyle = item.stylePreset || 'original';
+          state.activeBlobFinish = item.blobFinish || 'storybook_gouache';
+          state.lastGeneratedName = item.name;
+          state.activeStateIdx = 0;
+          const showPacks = state.stageSource === 'path_c' || state.stageSource === 'path_a' || (state.stageSource === 'template' && state.mode === 'blob');
+          $('packSwitcher').style.display = showPacks ? 'inline-flex' : 'none';
+          renderLocalStyleBar();
+          mountLottie(item.lottie);
+          $('rigBadge').textContent = `Saved · ${item.kindLabel}`;
+          setStatus(`Loaded "${item.name}" — ${(item.humanoidBlueprint || item.blueprint) ? 'switch art styles above for $0!' : 'ready on stage!'}`);
+        };
+        card.querySelector('[data-del]').onclick = async (e) => {
+          e.stopPropagation();
+          await deleteMyShowcase(item.id);
+          await renderMyShowcases();
+          setStatus(`Removed "${item.name}" from My Showcases.`);
+        };
+        grid.appendChild(card);
+      }
+    }
+
+    $('btnSaveShowcase').onclick = async () => {
+      if (!state.lottieDoc) { setStatus('Generate or load a mascot first!'); return; }
+      const defaultName = state.lastGeneratedName || state.dna.name || state.lottieDoc.nm || 'My Custom Mascot';
+      const chosen = window.prompt('Name for your Showcase card:', defaultName);
+      if (!chosen || !chosen.trim()) return;
+
+      setStatus('Saving to My Showcases (local storage)...');
+      const sourceThumb = state.stageSource.startsWith('path_') ? await shrinkDataUrl(state.uploadedPhotoDataUrl, 160) : null;
+      const resultThumb = (state.stageSource.startsWith('path_') && state.lastPreviewThumb)
+        ? await shrinkDataUrl(state.lastPreviewThumb, 200)
+        : captureStageSvgThumb();
+
+      const kindMap = {
+        path_c_humanoid: 'Humanoid IK Replica',
+        path_c: 'AI Vector Blob (42 States)',
+        path_a: 'Multi-Color Vector Trace',
+        path_b: 'Split Photo Puppet',
+        template: state.mode === 'blob' ? 'Wuggi Blob Template' : 'Rigged Style Template',
+      };
+
+      const entry = {
+        id: `sc_${Date.now().toString(36)}`,
+        name: chosen.trim(),
+        savedAt: new Date().toISOString(),
+        stageSource: state.stageSource,
+        mode: state.mode,
+        pack: state.pack,
+        kindLabel: kindMap[state.stageSource] || 'Saved Mascot',
+        sourceThumb,
+        resultThumb,
+        blueprint: state.activePathCBlueprint || null,
+        humanoidBlueprint: state.activeHumanoidBlueprint || null,
+        stylePreset: state.activeLocalStyle,
+        blobFinish: state.activeBlobFinish,
+        lottie: state.lottieDoc,
+      };
+
+      await putMyShowcase(entry);
+      await renderMyShowcases();
+      document.querySelector('[data-tab="showcase"]').click();
+      setStatus(`Saved "${entry.name}" to My Showcases!`);
+    };
+
+    (async () => {
+      const res = await fetch('/api/catalog');
+      state.catalog = await res.json();
+      renderVault(state.catalog.vault);
+      await renderMyShowcases();
+      syncInputsFromDna();
+      updatePromptPreview();
+      // Start right on the Hero Showcase with Royal Mint Sage animating live!
+      await loadHumanoidReplica('royal_sage', $('cardSage'));
+    })();
+  </script>
+</body>
+</html>

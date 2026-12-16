@@ -1,0 +1,19 @@
+{
+  "name": "myscots",
+  "version": "1.0.0",
+  "description": "Myscots — Turn any photo into your own 60fps animated mascot (Multi-Body Blobs + Bone-Attached Humanoid IK Replicas + Local $0 Multi-Style Restyler + Transparent Sticker & App Exporter)",
+  "private": true,
+  "scripts": {
+    "studio": "npx tsx studio/server.ts",
+    "test": "npx tsx --test tests/mascotForge.test.ts",
+    "typecheck": "npx tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "canvaskit-wasm": "^0.40.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0"
+  }
+}

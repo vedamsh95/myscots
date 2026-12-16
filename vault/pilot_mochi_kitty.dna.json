@@ -1,0 +1,48 @@
+{
+  "version": "2.0",
+  "id": "pilot_mochi_kitty",
+  "name": "Peach Mochi Kitty",
+  "role": "Original Pilot · Mochi Dome",
+  "createdAt": "2026-12-16T13:03:43.831Z",
+  "primaryMode": "blob",
+  "blob": {
+    "archetype": "mochi_dome",
+    "species": "cat_blob",
+    "finish": "storybook_gouache",
+    "bodyHex": "#FFB5A7",
+    "accentHex": "#FF758F",
+    "cheekHex": "#F58E96",
+    "irisGlowHex": "#FF85A1",
+    "use25DProBase": true
+  },
+  "rigged": {
+    "artStyle": "rubberhose_retro",
+    "personality": "warm_friendly",
+    "skinHex": "#E4AB81",
+    "eyeIrisHex": "#4B2B20",
+    "cheekHex": "#EE7E78",
+    "hair": {
+      "style": "fluffy_curls",
+      "baseHex": "#46352E",
+      "accessoryHex": "#F0647A",
+      "cheekTendrils": false
+    },
+    "face": {
+      "glasses": "none",
+      "glassesHex": "#3F3155",
+      "headphones": false,
+      "headphonesHex": "#2EB88B",
+      "facialHair": "none"
+    },
+    "outfit": {
+      "style": "hoodie",
+      "innerHex": "#FAF5ED",
+      "outerHex": "#7C5CFC",
+      "accentHex": "#F0647A",
+      "pantsHex": "#3B4268",
+      "shoeStyle": "sneakers",
+      "shoeHex": "#2EB88B",
+      "shoeAccentHex": "#F0647A"
+    }
+  }
+}
