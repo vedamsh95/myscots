@@ -129,3 +129,45 @@ When a user uploads **any photo, sketch, or brand logo** into `Photo Lab → Bra
   - *Mandatory Visual QA Gate:* Real Skia Skottie contact sheets for all 4 creatures + wide `560×240` Walk `A → B` strip!
 - **Phase M3 — Creature Lab Theater, 6-Channel Action Mixer & Wide `A → B` Banner Stage (`studio/index.html`)**
 - **Phase M4 — AI Photo-to-Creature Anatomy Recognizer (`POST /api/photo-to-creature`) + Auto-Save + Live Customization + Business Kit Exporter**
+- **Phase M5 — Parametric Motion DNA Engine + AI Story-Beat Motion Director & Visual Beat Tweaker UI**
+
+---
+
+## 6. Solving the Commercial "Cookie-Cutter" Roadblock: 3-Layer Uniqueness Architecture
+
+> **Core Product Rule:** If two apps ship the exact same 40 canned keyframes on the exact same 6 rigs, customers recognize them as stock templates and will not pay premium prices. Presets are only the **10-second onboarding hook** — true commercial differentiation comes from **3 architectural uniqueness layers**:
+
+### Layer 1 — Parametric Anatomy DNA (Not Fixed Templates)
+Every creature is generated from **continuous anatomical parameters + swappable modules**, never a single rigid silhouette:
+- **Continuous Proportions:** `torsoAspect` (compact pug ↔ tall pill ↔ long dachshund), `headToBodyRatio`, `legLength`, `bellyRoundness`, `snoutProjection`, `eyeScale`, `eyeSpacing`.
+- **Parametric Appendages:** e.g., for a dog, `earType` (`pointed_upright` | `floppy_pendulum` | `half_fold`), `tailType` (`curled_shiba` | `sweeping_retriever` | `stubby_wiggle_corgi`), `tailLength`, `tailFluffiness`.
+- **Custom Brand Silhouette Mounting:** For non-animal objects (croissant, tooth, kettlebell, flame, custom logo), extract/build the brand's **exact vector silhouette** and mount our ocular + parametric appendage physics directly onto it.
+
+### Layer 2 — Parametric Motion DNA (Same Intent ≠ Identical Movement)
+Every animation is a **procedural physics recipe** driven by **5 Brand Motion DNA Dials + a Per-Brand Seed**, never static hardcoded `(x, y)` keyframes:
+1. **Weight & Gravity (`light_floaty` ↔ `heavy_chunky`):** Controls jump anticipation depth, air-time curve, landing squash magnitude, and walk waddle roll.
+2. **Elasticity & Damping (`crisp_corporate` ↔ `rubbery_cartoon`):** Tunes spring stiffness ($k$) and damping ($c$) so a fintech mascot feels sharp and refined while a game mascot feels delightfully bouncy.
+3. **Tempo & Cadence (`calm_zen` ↔ `hyper_energetic`):** Modulates breath cycle, blink frequency, tail/wing oscillation speed, and pose hold spacing.
+4. **Posture & Attitude (`shy_tucked` ↔ `confident_swagger`):** Controls chest puff, shoulder/wing flare, head tilt, and asymmetric lean.
+5. **Gesture Variant & Brand Seed:** Selects distinct gesture trajectories (e.g., circle wave vs. double-paw wave vs. subtle royal nod) with subtle timing offsets so **no two customers ever receive byte-identical motion curves.**
+
+### Layer 3 — AI "Motion Director" + Visual Story-Beat Tweaker (Truly Custom Choreography)
+- **Natural-Language Prompt → Semantic Rig Beats:** While LLMs are weak at drawing raw `(x, y)` body polygons from scratch, they excel at directing **high-level semantic rig choreography** (e.g., *"dog sniffs ground left-to-right, perks ears in surprise, jumps happily, and wags tail"* → 4–6 structured semantic beats: `x`, `y`, `crouch`, `gazeX/Y`, `eyeMood`, `earPerk`, `tailWag`, `jumpY`).
+- **Physics Kernel Fills All 60fps Frames:** Our biomechanical physics solvers (spring-damper tails/ears/trunks, Figure-8 wings, ground-locked feet, volume-preserving squash/stretch) interpolate every frame between beats at 10/10 Disney smoothness.
+- **Simple Visual Story-Beat Tweaker UI:** Users click any beat on a simple 3–5 beat bar to drag screen position (`A → B`), drag a 2D **Look Pad** (eye/head aim), adjust jump height/speed/bounciness, or swap expressions — creating **100% unique choreography in 30 seconds** with zero After Effects complexity.
+
+---
+
+## 7. Mandatory Engineering & Research Covenant (Non-Negotiable Quality Standard!)
+
+> **STRONG DIRECTIVE FOR EVERY FUTURE PHASE & AGENT WORKING ON `myscots`:**
+>
+> **NEVER guess, shortcut, or ship "good enough" math for any anatomical or motion parameter.**
+>
+> Before implementing **every single parametric system** (wing aerodynamics, spring-damper tail/ear/trunk chains, eye-socket/lid kinematics, walk-cycle foot-plant arcs, squash-and-stretch volume math, Motion DNA curves, or AI Motion Director beat grammars), we MUST follow this 4-step studio discipline:
+>
+> 1. **Deep First-Principles Research First:** Research real animation literature, SIGGRAPH / Disney / Pixar / Rive technical papers, biomechanics studies, and studio breakdowns for that exact parameter (e.g., exact quadruped vs. biped contact phases, exact Figure-8 wing lift/drag timing ratios, exact mass-spring-damper stability bounds, exact ocular saccade velocity curves).
+> 2. **Original Critical Synthesis (Think Ourselves & Enhance):** Do NOT blindly copy any single reference (never clone Duolingo or any third-party brand). Analyze *why* the principle works mathematically and artistically, identify where existing industry rigs fall short, and **invent enhancements** that push `myscots` beyond static templates.
+> 3. **Parametric Analysis Before Coding:** Explicitly define every parameter's physical meaning, safe visual bounds (so extreme slider combinations NEVER cause bow-tie twists, detached limbs, clipping, or robotic stiffness), and how parameters couple together (e.g., increasing `weight` automatically deepens anticipation crouch, slows rise time, and increases landing squash + ear flop!).
+> 4. **Mandatory Real Skia Skottie Visual QA Gate:** Render multi-frame PNG contact sheets (including extreme parameter values and wide `A → B` strips) in real CanvasKit Skottie, visually inspect every single frame with brutal art-director honesty, and iterate until the craft genuinely hits **9–10/10** before moving to the next phase.
+
