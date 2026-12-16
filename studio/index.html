@@ -293,9 +293,9 @@
             Switch ANY character live across <strong>Vinyl Pop</strong>, <strong>Bento Cut</strong>, <strong>Editorial Ink</strong>, <strong>Storybook</strong>, and <strong>PopBlock</strong> right above the stage!
           </div>
           <div class="filter-row" id="v2FilterBar">
-            <button class="state-chip active" data-v2filter="all">All (14)</button>
+            <button class="state-chip active" data-v2filter="all">All (15)</button>
             <button class="state-chip" data-v2filter="original">Original Flagship (6)</button>
-            <button class="state-chip" data-v2filter="storybook">Storybook v2 (2)</button>
+            <button class="state-chip" data-v2filter="storybook">Storybook v2 (3)</button>
             <button class="state-chip" data-v2filter="popblock">PopBlock Classic (6)</button>
           </div>
           <div class="grid-2" id="v2CastGrid"></div>
@@ -648,11 +648,26 @@
           </div>
 
           <div class="section">
-            <div class="sec-head"><h3 class="sec-title">4. Modular Parts (Hair · Eyes · Outfit · Props)</h3></div>
+            <div class="sec-head"><h3 class="sec-title">4. Face Shape, Hair, Male &amp; Female Wardrobe, Shoes &amp; Accessories</h3></div>
             <div class="grid-2">
               <div class="field">
-                <label>Hair &amp; Headgear (13)</label>
+                <label>Face / Head Shape (7)</label>
+                <select id="v2HeadShape">
+                  <option value="auto">Auto (Match Body/Style)</option>
+                  <option value="pear_cheek">Soft Chibi Pear Cheeks</option>
+                  <option value="round">Soft Round</option>
+                  <option value="pill">Sleek Capsule</option>
+                  <option value="square_jaw">Broad Hero Jaw</option>
+                  <option value="heart">Tapered Heart</option>
+                  <option value="teardrop">Smooth Teardrop</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Hair &amp; Headgear (16)</label>
                 <select id="v2Hair">
+                  <option value="low_side_bun_flowers">Low Side Bun + Jasmine Flowers</option>
+                  <option value="long_wavy">Long Flowing Waves</option>
+                  <option value="braid_ribbon">Side Braid + Ribbon</option>
                   <option value="afro_puff">Afro Puff + Star Clip</option>
                   <option value="swoop_bob">Designer Swoop Bob</option>
                   <option value="space_buns">Twin Space Buns + Clips</option>
@@ -680,8 +695,21 @@
                 </select>
               </div>
               <div class="field">
-                <label>Outfit Style (7)</label>
+                <label>Eyelashes (3)</label>
+                <select id="v2Eyelashes">
+                  <option value="auto">Auto (Match Outfit/Style)</option>
+                  <option value="winged_soft">Soft Winged Lashes</option>
+                  <option value="none">Clean (No Wing)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Outfit — Male &amp; Female (12)</label>
                 <select id="v2Outfit">
+                  <option value="silk_saree">Silk Saree + Gold Pallu</option>
+                  <option value="pleated_dress">Pleated A-Line Dress</option>
+                  <option value="lehenga_set">Festive Lehenga + Dupatta</option>
+                  <option value="blazer_tie">Tailored Blazer &amp; Tie</option>
+                  <option value="denim_overalls">Denim Bib Overalls</option>
                   <option value="apron_pocket">Barista / Baker Apron</option>
                   <option value="varsity_stripe">Varsity Chevron Stripe</option>
                   <option value="colorblock_tee">Colorblock Tee</option>
@@ -692,11 +720,42 @@
                 </select>
               </div>
               <div class="field">
-                <label>Footwear (3)</label>
+                <label>Sleeve Length (4)</label>
+                <select id="v2Sleeves">
+                  <option value="auto">Auto (Match Outfit)</option>
+                  <option value="short_bare">Short Sleeve + Bare Forearms</option>
+                  <option value="long">Full Long Sleeves</option>
+                  <option value="sleeveless">Sleeveless (Bare Arms)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Footwear — Front 3/4 (6)</label>
                 <select id="v2Shoes">
                   <option value="pill_sneakers">Designer Sneakers</option>
+                  <option value="ballet_flats">Feminine Ballet Flats</option>
+                  <option value="royal_mojari">Traditional Mojari / Jutti</option>
+                  <option value="loafers_dress">Tailored Dress Loafers</option>
+                  <option value="chunky_boots">Chunky Lace Boots</option>
                   <option value="crocs_clogs">Cozy Clogs</option>
-                  <option value="royal_mojari">Royal Curled Mojari</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Earrings (5)</label>
+                <select id="v2Earrings">
+                  <option value="none">None</option>
+                  <option value="jhumka_pair">Golden Jhumka Pair</option>
+                  <option value="pearl_studs">Pearl Studs Pair</option>
+                  <option value="hoop_pair">Gold Hoops Pair</option>
+                  <option value="gold_hoop_single">Single Gold Hoop</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Forehead Mark (4)</label>
+                <select id="v2Forehead">
+                  <option value="none">None</option>
+                  <option value="bindi_red">Crimson Red Bindi</option>
+                  <option value="bindi_gold">Gold Bindi</option>
+                  <option value="tilak">Traditional Tilak</option>
                 </select>
               </div>
               <div class="field">
@@ -730,9 +789,8 @@
               </div>
             </div>
             <div class="toggle-row">
+              <label><input type="checkbox" id="v2Bangles" /> Stacked Wrist Bangles</label>
               <label><input type="checkbox" id="v2Cape" /> Flowing Back Cape</label>
-              <label><input type="checkbox" id="v2Earring" /> Gold Hoop Earring</label>
-              <label><input type="checkbox" id="v2Tilak" /> Forehead Tilak</label>
             </div>
           </div>
 
@@ -1972,16 +2030,20 @@
       const s = state.activeV2Spec;
       if (!s) return;
       $('v2Name').value = s.name || 'Custom Character';
+      $('v2HeadShape').value = s.face?.headShape || 'auto';
       $('v2Hair').value = s.hair?.style || 'afro_puff';
       $('v2EyeStyle').value = s.face?.eyeStyle || 'auto';
+      $('v2Eyelashes').value = s.face?.eyelashes || 'auto';
       $('v2Outfit').value = s.outfit?.style || 'apron_pocket';
+      $('v2Sleeves').value = s.outfit?.sleeveStyle || 'auto';
       $('v2Shoes').value = s.outfit?.shoeStyle || 'pill_sneakers';
+      $('v2Earrings').value = s.face?.earrings || (s.face?.earringGold ? 'gold_hoop_single' : 'none');
+      $('v2Forehead').value = s.face?.foreheadMark || 'none';
       $('v2Glasses').value = s.face?.glasses || 'none';
       $('v2FacialHair').value = s.face?.facialHair || 'none';
       $('v2Prop').value = s.rightProp || 'none';
+      $('v2Bangles').checked = Boolean(s.outfit?.bangles);
       $('v2Cape').checked = Boolean(s.outfit?.capeHex);
-      $('v2Earring').checked = Boolean(s.face?.earringGold);
-      $('v2Tilak').checked = s.face?.foreheadMark === 'tilak';
       $('v2SkinHex').value = s.skinHex || '#DDA174';
       $('v2CheekHex').value = s.cheekHex || '#EE7B74';
       $('v2EyelidHex').value = s.eyelidHex || s.skinHex || '#C88E70';
@@ -2124,14 +2186,19 @@
         next.hair.style = $('v2Hair').value;
         next.hair.baseHex = $('v2HairHex').value;
         next.hair.accentHex = $('v2HairAccHex').value;
+        next.face.headShape = $('v2HeadShape').value;
         next.face.eyeStyle = $('v2EyeStyle').value;
+        next.face.eyelashes = $('v2Eyelashes').value;
         next.face.glasses = $('v2Glasses').value;
         next.face.glassesHex = $('v2GlassesHex').value;
         next.face.facialHair = $('v2FacialHair').value;
         next.face.facialHairHex = $('v2FacialHairHex').value;
-        next.face.earringGold = $('v2Earring').checked;
-        next.face.foreheadMark = $('v2Tilak').checked ? 'tilak' : 'none';
+        next.face.earrings = $('v2Earrings').value;
+        next.face.earringGold = $('v2Earrings').value !== 'none';
+        next.face.foreheadMark = $('v2Forehead').value;
         next.outfit.style = $('v2Outfit').value;
+        next.outfit.sleeveStyle = $('v2Sleeves').value;
+        next.outfit.bangles = $('v2Bangles').checked;
         next.outfit.topHex = $('v2TopHex').value;
         next.outfit.accentHex = $('v2AccHex').value;
         next.outfit.bottomHex = $('v2BotHex').value;
@@ -2144,7 +2211,7 @@
         compileFluidV2Spec(next);
       };
 
-      ['v2Name','v2Hair','v2EyeStyle','v2Outfit','v2Shoes','v2Glasses','v2FacialHair','v2Prop','v2Cape','v2Earring','v2Tilak','v2SkinHex','v2CheekHex','v2EyelidHex','v2IrisHex','v2BrowHex','v2HairHex','v2HairAccHex','v2FacialHairHex','v2GlassesHex','v2TopHex','v2AccHex','v2BotHex','v2ShoeHex','v2ShoeAccHex','v2CapeHex']
+      ['v2Name','v2HeadShape','v2Hair','v2EyeStyle','v2Eyelashes','v2Outfit','v2Sleeves','v2Shoes','v2Earrings','v2Forehead','v2Glasses','v2FacialHair','v2Prop','v2Bangles','v2Cape','v2SkinHex','v2CheekHex','v2EyelidHex','v2IrisHex','v2BrowHex','v2HairHex','v2HairAccHex','v2FacialHairHex','v2GlassesHex','v2TopHex','v2AccHex','v2BotHex','v2ShoeHex','v2ShoeAccHex','v2CapeHex']
         .forEach((id) => { $(id).onchange = () => applyFromInputs(id); });
 
       $('btnRandomV2').onclick = () => {

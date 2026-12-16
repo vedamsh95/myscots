@@ -17,14 +17,19 @@ import {
   type ArtUniverseV2Id,
   type BespokeAccentSlotV2,
   type BespokeAccentV2,
+  type EarringsV2Id,
+  type EyelashesV2Id,
   type EyeStyleV2Id,
   type FacialHairV2Id,
+  type ForeheadMarkV2Id,
   type GlassesV2Id,
   type HairV2Id,
+  type HeadShapeV2Id,
   type MyscotV2Spec,
   type OutfitV2Id,
   type PropV2Id,
   type ShoeV2Id,
+  type SleeveStyleV2Id,
 } from './fluidCharacterCompiler';
 
 export type PreferredUniverseOption = 'auto' | 'random' | ArtUniverseV2Id;
@@ -91,7 +96,11 @@ const VALID_HAIRS: readonly HairV2Id[] = [
   'swoop_bob',
   'afro_puff',
   'chef_beret',
+  'low_side_bun_flowers',
+  'long_wavy',
+  'braid_ribbon',
 ];
+const VALID_HEAD_SHAPES: readonly HeadShapeV2Id[] = ['auto', 'round', 'pear_cheek', 'pill', 'square_jaw', 'heart', 'teardrop'];
 const VALID_EYES: readonly EyeStyleV2Id[] = [
   'auto',
   'vinyl_gloss',
@@ -100,8 +109,11 @@ const VALID_EYES: readonly EyeStyleV2Id[] = [
   'pop_glass',
   'minimal_dot',
 ];
+const VALID_LASHES: readonly EyelashesV2Id[] = ['auto', 'none', 'winged_soft'];
 const VALID_GLASSES: readonly GlassesV2Id[] = ['none', 'round', 'square', 'retro_shades'];
 const VALID_FACIAL_HAIR: readonly FacialHairV2Id[] = ['none', 'handlebar_grand', 'full_beard', 'chevron_stache'];
+const VALID_FOREHEAD: readonly ForeheadMarkV2Id[] = ['none', 'tilak', 'bindi_red', 'bindi_gold'];
+const VALID_EARRINGS: readonly EarringsV2Id[] = ['none', 'gold_hoop_single', 'jhumka_pair', 'pearl_studs', 'hoop_pair'];
 const VALID_OUTFITS: readonly OutfitV2Id[] = [
   'colorblock_tee',
   'coat_collar',
@@ -110,8 +122,21 @@ const VALID_OUTFITS: readonly OutfitV2Id[] = [
   'hoodie_zip',
   'apron_pocket',
   'varsity_stripe',
+  'silk_saree',
+  'pleated_dress',
+  'lehenga_set',
+  'blazer_tie',
+  'denim_overalls',
 ];
-const VALID_SHOES: readonly ShoeV2Id[] = ['pill_sneakers', 'crocs_clogs', 'royal_mojari'];
+const VALID_SLEEVES: readonly SleeveStyleV2Id[] = ['auto', 'long', 'short_bare', 'sleeveless'];
+const VALID_SHOES: readonly ShoeV2Id[] = [
+  'pill_sneakers',
+  'ballet_flats',
+  'royal_mojari',
+  'chunky_boots',
+  'loafers_dress',
+  'crocs_clogs',
+];
 const VALID_PROPS: readonly PropV2Id[] = ['none', 'royal_scepter', 'coffee_cup', 'star_wand', 'vinyl_disc', 'paint_brush'];
 const VALID_ACCENT_SLOTS: readonly BespokeAccentSlotV2[] = ['head_front', 'head_back', 'torso', 'right_hand'];
 
@@ -210,16 +235,21 @@ export function normalizeFluidV2Spec(
       accentHex: hairObj.accentHex ? validHex(hairObj.accentHex, accentHex) : accentHex,
     },
     face: {
+      headShape: pickEnum(faceObj.headShape, VALID_HEAD_SHAPES, 'auto'),
       eyeStyle: pickEnum(faceObj.eyeStyle, VALID_EYES, 'auto'),
+      eyelashes: pickEnum(faceObj.eyelashes, VALID_LASHES, 'auto'),
       glasses: pickEnum(faceObj.glasses, VALID_GLASSES, 'none'),
       glassesHex: faceObj.glassesHex ? validHex(faceObj.glassesHex, '#362B45') : '#362B45',
       facialHair: pickEnum(faceObj.facialHair, VALID_FACIAL_HAIR, 'none'),
       facialHairHex: faceObj.facialHairHex ? validHex(faceObj.facialHairHex, hairBase) : hairBase,
-      foreheadMark: faceObj.foreheadMark === 'tilak' ? 'tilak' : 'none',
+      foreheadMark: pickEnum(faceObj.foreheadMark, VALID_FOREHEAD, 'none'),
       earringGold: Boolean(faceObj.earringGold),
+      earrings: pickEnum(faceObj.earrings, VALID_EARRINGS, faceObj.earringGold ? 'gold_hoop_single' : 'none'),
     },
     outfit: {
       style: pickEnum(outfitObj.style, VALID_OUTFITS, 'colorblock_tee'),
+      sleeveStyle: pickEnum(outfitObj.sleeveStyle, VALID_SLEEVES, 'auto'),
+      bangles: Boolean(outfitObj.bangles),
       topHex,
       accentHex,
       bottomHex: validHex(outfitObj.bottomHex, '#313E68'),
@@ -327,7 +357,12 @@ function buildPass1Prompt(opts: {
   const selectionBrief = [
     opts.lockedUniverse
       ? `- Art Universe is LOCKED by the user to "${opts.lockedUniverse}". Design colors, eye style ("auto" recommended so it matches "${opts.lockedUniverse}"), and any surgical customAccents to look 10/10 inside "${opts.lockedUniverse}".`
-      : `- Art Universe is AUTO: choose whichever of the 5 universes best flatters the uploaded photo ("vinyl_pop" for cute/3D/toy characters, "editorial_ink" for warm storybook/illustrated art, "bento_cut" for modern graphic/fashion characters, "storybook_editorial" for ornate detailed outfits, "popblock_studio" for bold minimal icons).`,
+      : `- Art Universe is AUTO: choose whichever of the 5 universes best flatters the uploaded photo:
+    • "editorial_ink" — BEST for warm hand-illustrated, storybook, chibi, traditional attire (saree/lehenga/dress), or expressive dark-outlined characters!
+    • "storybook_editorial" — BEST for detailed painterly characters with colored outlines (e.g. royal outfits, cozy sweaters, mustaches).
+    • "vinyl_pop" — BEST for cute 3D/clay/toy figurines with glossy eyes.
+    • "bento_cut" — ONLY for sharp flat geometric/editorial/streetwear characters (NEVER use bento_cut on soft warm chibi or traditional illustrated portraits!).
+    • "popblock_studio" — BEST for ultra-clean flat color-block icon mascots.`,
     opts.lockedBody
       ? `- Body Archetype is LOCKED by the user to "${opts.lockedBody}".`
       : `- Body Archetype is AUTO: carefully match the subject's real proportions ("mini_pill" small/compact, "tall_slim" tall/lanky, "cozy_pear" pear/cardigan/soft belly, "broad_hero" broad shoulders/heroic, "angular_cool" sleek edgy coat, "round_plush" round cuddly build).`,
@@ -351,13 +386,18 @@ AVAILABLE MODULAR ENUMS (pick exact strings!):
 - artUniverse: ${JSON.stringify(VALID_UNIVERSES)}
 - bodyArchetype: ${JSON.stringify(VALID_BODIES)}
 - acting: ${JSON.stringify(VALID_ACTINGS)}
-- hair.style: ${JSON.stringify(VALID_HAIRS)}
-- face.eyeStyle: ["auto","vinyl_gloss","bento_iris","editorial_spark","pop_glass","minimal_dot"] (strongly prefer "auto" so eyes harmonize with the chosen artUniverse!)
+- hair.style: ${JSON.stringify(VALID_HAIRS)} (use "low_side_bun_flowers" for center-parted low side bun + jasmine flowers/gajra; "long_wavy" for long hair; "braid_ribbon" for braided hair!)
+- face.headShape: ${JSON.stringify(VALID_HEAD_SHAPES)} (use "round" or "pear_cheek" for cute soft chibi faces!)
+- face.eyeStyle: ["auto","vinyl_gloss","bento_iris","editorial_spark","pop_glass","minimal_dot"] (prefer "auto" so eyes harmonize with artUniverse!)
+- face.eyelashes: ${JSON.stringify(VALID_LASHES)} (use "winged_soft" if subject has visible feminine eyelashes!)
 - face.glasses: ${JSON.stringify(VALID_GLASSES)}
 - face.facialHair: ${JSON.stringify(VALID_FACIAL_HAIR)}
-- face.foreheadMark: ["none","tilak"]
-- outfit.style: ${JSON.stringify(VALID_OUTFITS)}
-- outfit.shoeStyle: ${JSON.stringify(VALID_SHOES)}
+- face.foreheadMark: ${JSON.stringify(VALID_FOREHEAD)} (use "bindi_red" / "bindi_gold" for a forehead bindi!)
+- face.earrings: ${JSON.stringify(VALID_EARRINGS)} (use "jhumka_pair" for traditional bell jhumkas, "pearl_studs" or "hoop_pair" for earrings!)
+- outfit.style: ${JSON.stringify(VALID_OUTFITS)} (CRITICAL: use "silk_saree" for sarees, "pleated_dress" for dresses/skirts, "lehenga_set" for lehengas, "blazer_tie" for suits/blazers, "denim_overalls" for overalls — NEVER force a saree or dress into "royal_kurta" or a cape!)
+- outfit.sleeveStyle: ${JSON.stringify(VALID_SLEEVES)} (use "short_bare" when forearms are bare skin; "long" for long sleeves!)
+- outfit.bangles: boolean (true when wearing wrist bangles/bracelets!)
+- outfit.shoeStyle: ${JSON.stringify(VALID_SHOES)} (use "ballet_flats" for female flats, "royal_mojari" for traditional juttis/mojari, "chunky_boots" or "loafers_dress" for male boots/dress shoes!)
 - rightProp: ${JSON.stringify(VALID_PROPS)}
 
 SURGICAL BESPOKE ACCENTS ("customAccents" — OPTIONAL, 0 to 4 items max!):

@@ -314,8 +314,8 @@ test('11. Path C Humanoid Skeleton Compiler + all 5 $0 local restyles pass stric
   assertStrictSkottieDoc(grandpa.doc, 'Path C Humanoid Cozy Grandpa (rubberhose_retro)');
 });
 
-test('12. Fluid v2 Engine (All 5 Art Universes + 14 Characters across 6 Body Archetypes) passes strict Skottie', () => {
-  assert.equal(ALL_V2_CAST.length, 14, 'Should preserve all 14 v2 characters (6 Original + 2 Storybook + 6 PopBlock)');
+test('12. Fluid v2 Engine (All 5 Art Universes + 15 Characters across Male/Female Wardrobe) passes strict Skottie', () => {
+  assert.equal(ALL_V2_CAST.length, 15, 'Should preserve all 15 v2 characters (6 Original + 3 Storybook incl. Meera + 6 PopBlock)');
   for (const spec of ALL_V2_CAST) {
     const { doc } = compileFluidCharacterV2(spec);
     assertStrictSkottieDoc(doc, `Fluid v2 ${spec.id}`);

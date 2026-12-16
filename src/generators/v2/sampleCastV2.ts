@@ -284,6 +284,38 @@ export const STORYBOOK_V2_REPLICAS: readonly MyscotV2Spec[] = [
       shoeAccentHex: '#84DCB4',
     },
   },
+  {
+    id: 'meera_v2_saree',
+    name: 'Meera (Silk Saree)',
+    role: 'Festive Silk Saree • Editorial Ink',
+    artUniverse: 'editorial_ink',
+    bodyArchetype: 'cozy_pear',
+    acting: 'warm_cozy',
+    skinHex: '#EAA77E',
+    eyeIrisHex: '#6A3A1E',
+    cheekHex: '#E87368',
+    hair: { style: 'low_side_bun_flowers', baseHex: '#462B22', accentHex: '#FFF6E0' },
+    face: {
+      headShape: 'pear_cheek',
+      eyeStyle: 'editorial_spark',
+      eyelashes: 'winged_soft',
+      glasses: 'none',
+      facialHair: 'none',
+      foreheadMark: 'bindi_red',
+      earrings: 'jhumka_pair',
+    },
+    outfit: {
+      style: 'silk_saree',
+      sleeveStyle: 'short_bare',
+      bangles: true,
+      topHex: '#D93B72',
+      accentHex: '#F2C75C',
+      bottomHex: '#2A8F8E',
+      shoeStyle: 'royal_mojari',
+      shoeHex: '#D86A35',
+      shoeAccentHex: '#F2C75C',
+    },
+  },
 ];
 
 export const ALL_V2_CAST: readonly MyscotV2Spec[] = [

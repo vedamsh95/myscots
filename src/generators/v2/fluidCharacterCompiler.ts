@@ -76,11 +76,20 @@ export type HairV2Id =
   | 'space_buns'
   | 'swoop_bob'
   | 'afro_puff'
-  | 'chef_beret';
+  | 'chef_beret'
+  | 'low_side_bun_flowers'
+  | 'long_wavy'
+  | 'braid_ribbon';
 
+export type HeadShapeV2Id = 'auto' | 'round' | 'pear_cheek' | 'pill' | 'square_jaw' | 'heart' | 'teardrop';
 export type EyeStyleV2Id = 'auto' | 'vinyl_gloss' | 'bento_iris' | 'editorial_spark' | 'pop_glass' | 'minimal_dot';
 export type FacialHairV2Id = 'none' | 'handlebar_grand' | 'full_beard' | 'chevron_stache';
 export type GlassesV2Id = 'none' | 'round' | 'square' | 'retro_shades';
+export type ForeheadMarkV2Id = 'none' | 'tilak' | 'bindi_red' | 'bindi_gold';
+export type EarringsV2Id = 'none' | 'gold_hoop_single' | 'jhumka_pair' | 'pearl_studs' | 'hoop_pair';
+export type EyelashesV2Id = 'auto' | 'none' | 'winged_soft';
+export type SleeveStyleV2Id = 'auto' | 'long' | 'short_bare' | 'sleeveless';
+
 export type OutfitV2Id =
   | 'colorblock_tee'
   | 'coat_collar'
@@ -88,8 +97,21 @@ export type OutfitV2Id =
   | 'royal_kurta'
   | 'hoodie_zip'
   | 'apron_pocket'
-  | 'varsity_stripe';
-export type ShoeV2Id = 'pill_sneakers' | 'crocs_clogs' | 'royal_mojari';
+  | 'varsity_stripe'
+  | 'silk_saree'
+  | 'pleated_dress'
+  | 'lehenga_set'
+  | 'blazer_tie'
+  | 'denim_overalls';
+
+export type ShoeV2Id =
+  | 'pill_sneakers'
+  | 'ballet_flats'
+  | 'royal_mojari'
+  | 'chunky_boots'
+  | 'loafers_dress'
+  | 'crocs_clogs';
+
 export type PropV2Id = 'none' | 'royal_scepter' | 'coffee_cup' | 'star_wand' | 'vinyl_disc' | 'paint_brush';
 
 export type BespokeAccentSlotV2 = 'head_front' | 'head_back' | 'torso' | 'right_hand';
@@ -127,18 +149,23 @@ export interface MyscotV2Spec {
     accentHex?: string;     // headband, scrunchie, turban jewel, beanie cuff!
   };
   face: {
+    headShape?: HeadShapeV2Id;
     eyeStyle?: EyeStyleV2Id;
+    eyelashes?: EyelashesV2Id;
     glasses: GlassesV2Id;
     glassesHex?: string;
     facialHair: FacialHairV2Id;
     facialHairHex?: string;
-    foreheadMark?: 'none' | 'tilak';
+    foreheadMark?: ForeheadMarkV2Id;
     earringGold?: boolean;
+    earrings?: EarringsV2Id;
   };
   outfit: {
     style: OutfitV2Id;
+    sleeveStyle?: SleeveStyleV2Id;
+    bangles?: boolean;
     topHex: string;
-    accentHex: string;      // vest / scarf / collar / lapel trim
+    accentHex: string;      // vest / scarf / collar / lapel / gold border trim
     bottomHex: string;
     shoeStyle: ShoeV2Id;
     shoeHex: string;
@@ -394,6 +421,85 @@ function buildHairLayers(
       styledShape('BeretMain', beret, accRamp.base, accRamp.edge, sw),
       styledShape('BeretCurls', curls, hairRamp.base, hairRamp.edge, sw * 0.85),
     );
+  } else if (s === 'low_side_bun_flowers') {
+    // Graceful center-parted soft waves + framing left cheek tendril + lush low side bun + white jasmine gajra!
+    const partCap: BezierShape = {
+      c: true,
+      v: [
+        [-rx * 1.12, cy + ry * 0.12],
+        [-rx * 1.04, cy - ry * 0.88],
+        [0, cy - ry * 1.18],
+        [rx * 1.04, cy - ry * 0.88],
+        [rx * 1.12, cy + ry * 0.14],
+        [rx * 0.84, cy - ry * 0.36],
+        [0, cy - ry * 0.72],
+        [-rx * 0.84, cy - ry * 0.36],
+      ],
+      i: [[-3, 10], [-6, 12], [-14, 0], [-10, -8], [3, -12], [6, 6], [8, 2], [6, -6]],
+      o: [[-3, -12], [10, -8], [14, 0], [6, 12], [3, 10], [-8, -6], [-8, 2], [-8, 6]],
+    };
+    const tendril: BezierShape = cleanShape({
+      c: false,
+      v: [[-rx * 1.02, cy - ry * 0.15], [-rx * 1.16, cy + ry * 0.25], [-rx * 0.92, cy + ry * 0.56]],
+      i: [[0, 0], [0, -6], [-4, 0]],
+      o: [[-3, 6], [0, 6], [0, 0]],
+    });
+    const cream = deriveOklchRamp('#FFF8E7');
+    const jasmineCoords: Array<[number, number, number]> = [
+      [rx * 1.02, cy - ry * 0.12, 4.4],
+      [rx * 1.24, cy + ry * 0.10, 4.8],
+      [rx * 1.32, cy + ry * 0.36, 4.6],
+      [rx * 1.20, cy + ry * 0.62, 4.2],
+      [rx * 0.96, cy + ry * 0.80, 3.8],
+    ];
+    front.push(
+      ...(isVinyl ? [filled('LowBunSpec', buildOval(-rx * 0.35, cy - ry * 0.92, rx * 0.28, ry * 0.10, -0.22), [1, 1, 1, 1], 70)] : []),
+      grp('HairTendrilL', [shPath(stProp(tendril)), st(hairRamp.edge, Math.max(2.2, sw))]),
+      filled('HairWaveHiL', buildOval(-rx * 0.44, cy - ry * 0.82, rx * 0.30, ry * 0.10, -0.35), hairRamp.lit, 46),
+      filled('HairWaveHiR', buildOval(rx * 0.44, cy - ry * 0.82, rx * 0.30, ry * 0.10, 0.35), hairRamp.lit, 46),
+      styledShape('PartedCrown', partCap, hairRamp.base, hairRamp.edge, sw),
+    );
+    back.push(
+      ...jasmineCoords.map(([fx, fy, fr], idx) =>
+        styledShape(`GajraBloom${idx}`, buildOval(fx, fy, fr, fr * 0.92), cream.base, [0.76, 0.72, 0.58, 1], Math.max(1.2, sw * 0.55)),
+      ),
+      styledShape('LowSideBun', buildOval(rx * 0.82, cy + ry * 0.56, rx * 0.54, ry * 0.48), hairRamp.base, hairRamp.edge, sw),
+      styledShape('LowHairBack', buildOval(0, cy + ry * 0.12, rx * 1.08, ry * 0.96), hairRamp.shade, hairRamp.edge, sw),
+    );
+  } else if (s === 'long_wavy') {
+    const crown: BezierShape = {
+      c: true,
+      v: [[-rx * 1.12, cy + ry * 0.18], [-rx * 1.02, cy - ry * 0.96], [0, cy - ry * 1.22], [rx * 1.02, cy - ry * 0.96], [rx * 1.12, cy + ry * 0.18], [rx * 0.82, cy - ry * 0.38], [-rx * 0.22, cy - ry * 0.58], [-rx * 0.84, cy - ry * 0.32]],
+      i: [[-3, 10], [-6, 12], [-14, 0], [-10, -8], [3, -12], [6, 6], [10, 2], [6, -6]],
+      o: [[-3, -12], [10, -8], [14, 0], [6, 12], [3, 10], [-8, -6], [-10, 2], [-8, 6]],
+    };
+    const backWaves: BezierShape = {
+      c: true,
+      v: [[-rx * 1.22, cy - ry * 0.2], [rx * 1.22, cy - ry * 0.2], [rx * 1.42, cy + ry * 1.45], [rx * 0.55, cy + ry * 1.72], [-rx * 0.55, cy + ry * 1.72], [-rx * 1.42, cy + ry * 1.45]],
+      i: [[-4, 14], [-14, -8], [8, -18], [12, 4], [12, -4], [-8, 18]],
+      o: [[-8, -12], [8, 18], [-6, 16], [-12, 4], [-12, -4], [6, -18]],
+    };
+    front.push(
+      ...(isVinyl ? [filled('WavySpec', buildOval(-rx * 0.25, cy - ry * 0.95, rx * 0.35, ry * 0.11, -0.2), [1, 1, 1, 1], 72)] : []),
+      styledShape('LongCrown', crown, hairRamp.base, hairRamp.edge, sw),
+    );
+    back.push(styledShape('LongWavesBack', backWaves, hairRamp.shade, hairRamp.edge, sw));
+  } else if (s === 'braid_ribbon') {
+    const crown: BezierShape = {
+      c: true,
+      v: [[-rx * 1.08, cy + ry * 0.08], [-rx * 0.98, cy - ry * 0.96], [0, cy - ry * 1.18], [rx * 0.98, cy - ry * 0.96], [rx * 1.08, cy + ry * 0.08], [rx * 0.78, cy - ry * 0.42], [0, cy - ry * 0.64], [-rx * 0.78, cy - ry * 0.42]],
+      i: [[-2, 10], [-6, 10], [-14, 0], [-10, -6], [2, -10], [6, 4], [10, 0], [6, -4]],
+      o: [[-2, -10], [10, -6], [14, 0], [6, 10], [2, 10], [-6, -4], [-10, 0], [-6, 4]],
+    };
+    front.push(styledShape('BraidCrown', crown, hairRamp.base, hairRamp.edge, sw));
+    back.push(
+      styledShape('BraidBowL', buildOval(rx * 0.76, cy + ry * 1.46, 5.2, 3.0, -0.35), accRamp.base, accRamp.edge, sw * 0.7),
+      styledShape('BraidBowR', buildOval(rx * 1.10, cy + ry * 1.46, 5.2, 3.0, 0.35), accRamp.base, accRamp.edge, sw * 0.7),
+      styledShape('BraidLink3', buildOval(rx * 0.94, cy + ry * 1.24, 6.2, 7.0), hairRamp.base, hairRamp.edge, sw),
+      styledShape('BraidLink2', buildOval(rx * 0.96, cy + ry * 0.86, 7.2, 7.6), hairRamp.base, hairRamp.edge, sw),
+      styledShape('BraidLink1', buildOval(rx * 0.92, cy + ry * 0.46, 8.0, 8.2), hairRamp.base, hairRamp.edge, sw),
+      styledShape('BraidBack', buildOval(0, cy + ry * 0.06, rx * 1.08, ry * 0.94), hairRamp.shade, hairRamp.edge, sw),
+    );
   } else if (s === 'turban') {
     const domeL = buildOval(-rx * 0.24, cy - ry * 0.82, rx * 0.98, ry * 0.68, -0.26);
     const domeR = buildOval(rx * 0.24, cy - ry * 0.82, rx * 0.98, ry * 0.68, 0.26);
@@ -556,10 +662,34 @@ export function compileFluidCharacterV2(spec: MyscotV2Spec) {
   const EYE_RY = resolvedEyeStyle === 'vinyl_gloss' ? 7.9 : resolvedEyeStyle === 'bento_iris' ? 6.2 : resolvedEyeStyle === 'minimal_dot' ? 5.2 : isPopBlock ? 7.8 : 7.2;
   const MOUTH_Y = r2(HEAD_CY + headRy * (isVinyl ? 0.54 : 0.48));
 
-  const effectiveHeadShape: 'pill' | 'egg' | 'square_jaw' | 'round' | 'heart' =
-    isVinyl ? 'round' : isBento && arch.headStyleShape === 'pill' ? 'square_jaw' : arch.headStyleShape;
+  const effectiveHeadShape: 'pill' | 'egg' | 'square_jaw' | 'round' | 'heart' | 'pear_cheek' | 'diamond_jaw' | 'teardrop' =
+    spec.face.headShape && spec.face.headShape !== 'auto'
+      ? spec.face.headShape
+      : isVinyl
+        ? 'round'
+        : isBento && arch.headStyleShape === 'pill'
+          ? 'square_jaw'
+          : arch.headStyleShape;
   const headShape = buildHeadSilhouette(effectiveHeadShape, headRx, headRy, HEAD_CY);
   const hairMods = buildHairLayers(spec, headRx, headRy, HEAD_CY, sw);
+
+  const isDressOrSaree =
+    spec.outfit.style === 'silk_saree' ||
+    spec.outfit.style === 'pleated_dress' ||
+    spec.outfit.style === 'lehenga_set';
+  const resolvedSleeves: Exclude<SleeveStyleV2Id, 'auto'> =
+    spec.outfit.sleeveStyle && spec.outfit.sleeveStyle !== 'auto'
+      ? spec.outfit.sleeveStyle
+      : spec.outfit.style === 'silk_saree' || spec.outfit.style === 'lehenga_set'
+        ? 'short_bare'
+        : 'long';
+  const armRamp = resolvedSleeves === 'long' ? top : skin;
+  const resolvedEarrings: EarringsV2Id =
+    spec.face.earrings ?? (spec.face.earringGold ? 'gold_hoop_single' : 'none');
+  const showWingedLashes =
+    spec.face.eyelashes === 'winged_soft' ||
+    (spec.face.eyelashes !== 'none' &&
+      (spec.outfit.style === 'silk_saree' || spec.outfit.style === 'pleated_dress' || spec.outfit.style === 'lehenga_set' || spec.hair.style === 'low_side_bun_flowers'));
 
   // Build vertex-morphed mouth & eyelid shutters across all sampled frames!
   const mouthCavityTrack = animShapeLinear(evaluated.map((e) => ({ t: e.t, s: buildMorphedMouth(0, MOUTH_Y, e.act.mouthOpen, e.act.mouthWidth, e.act.mouthSmile).cavity })));
@@ -617,47 +747,74 @@ export function compileFluidCharacterV2(spec: MyscotV2Spec) {
     return [grp(nm, [shPath(ribbonKs), st(edgeOf(ramp), sw), { ty: 'fl', c: stProp(col), o: stProp(100), r: 1, bm: 0, nm: 'Fill' }])];
   };
 
-  // Sculpted Shoe Shapes (attached cleanly to curved ankle endPos!)
+  // Natural Front-3/4 Sculpted Shoes (6 Male & Female styles — centered cleanly under ankle, ZERO sideways duck-feet!)
   const buildShoeShapes = (dir: -1 | 1) => {
+    const cx = 1.6 * dir;
     if (spec.outfit.shoeStyle === 'royal_mojari') {
-      const s: BezierShape = {
+      // Graceful front-3/4 embroidered mojari with delicate curled tip!
+      const vamp: BezierShape = {
         c: true,
-        v: [[-7 * dir, -1], [6 * dir, 0], [14 * dir, 2], [19 * dir, -3.5], [16 * dir, 7], [0, 9.5], [-8 * dir, 7]],
-        i: [[0, 0], [-3 * dir, 0], [-2 * dir, 0], [1 * dir, 3], [2 * dir, -2], [6 * dir, 0], [-1 * dir, 2]],
-        o: [[3 * dir, 0], [3 * dir, 0], [2 * dir, -1], [1 * dir, 3], [-3 * dir, 2], [-5 * dir, 0], [0, -3]],
+        v: [[-6.2 * dir, -0.5], [4.2 * dir, -0.5], [10.8 * dir, 2.2], [12.4 * dir, -2.0], [10.4 * dir, 6.2], [cx, 8.2], [-6.6 * dir, 6.2]],
+        i: [[0, 0], [-2.5 * dir, 0], [-1.8 * dir, 0], [0.8 * dir, 2.2], [1.6 * dir, -1.6], [4.2 * dir, 0], [-1.0 * dir, 1.8]],
+        o: [[2.5 * dir, 0], [2.4 * dir, 0], [1.4 * dir, -0.8], [0.8 * dir, 2.2], [-2.4 * dir, 1.6], [-4.2 * dir, 0], [0, -2.4]],
       };
       return [
-        styledShape('MojariTrim', buildOval(3 * dir, 7.5, 11.5, 2.0), shoeAcc.base, edgeOf(shoeAcc), sw * 0.7),
-        styledShape('Mojari', s, shoe.base, edgeOf(shoe), sw),
+        styledShape('MojariEmbroid', buildOval(2.4 * dir, 3.0, 4.2, 1.6, 0.12 * dir), shoeAcc.base, edgeOf(shoeAcc), sw * 0.5),
+        filled('MojariSole', buildOval(cx, 7.6, 8.2, 1.6), [0.35, 0.22, 0.14, 1]),
+        styledShape('Mojari', vamp, shoe.base, edgeOf(shoe), sw),
+      ];
+    }
+    if (spec.outfit.shoeStyle === 'ballet_flats') {
+      // Cute feminine front-3/4 ballet flats with instep curve + tiny bow!
+      return [
+        styledShape('FlatBow', buildOval(3.2 * dir, 2.0, 2.8, 1.6), shoeAcc.base, edgeOf(shoeAcc), sw * 0.55),
+        filled('FlatInstep', buildOval(0.5 * dir, 0.4, 4.4, 2.2), skin.base),
+        filled('FlatSole', buildOval(cx, 7.2, 8.2, 1.5), shoe.edge),
+        styledShape('FlatBody', buildOval(cx, 3.8, 8.4, 4.4), shoe.base, edgeOf(shoe), sw),
+      ];
+    }
+    if (spec.outfit.shoeStyle === 'chunky_boots') {
+      // Sturdy male/unisex front-3/4 boots with thick lug sole & ankle cuff!
+      return [
+        styledShape('BootLace', buildOval(1.8 * dir, 1.6, 3.8, 1.4), shoeAcc.base, edgeOf(shoeAcc), sw * 0.5),
+        styledShape('BootSole', buildOval(cx, 7.6, 9.0, 2.4), [0.20, 0.18, 0.24, 1], edgeOf(shoe), sw * 0.65),
+        styledShape('BootUpper', buildOval(cx, 2.6, 8.6, 5.8), shoe.base, edgeOf(shoe), sw),
+      ];
+    }
+    if (spec.outfit.shoeStyle === 'loafers_dress') {
+      // Polished front-3/4 dress loafers with crisp gold buckle!
+      return [
+        styledShape('LoaferBuckle', buildOval(2.2 * dir, 2.2, 3.4, 1.6), [0.95, 0.78, 0.30, 1], [0.55, 0.38, 0.12, 1], sw * 0.55),
+        filled('LoaferSole', buildOval(cx, 7.4, 8.6, 1.8), [0.24, 0.18, 0.18, 1]),
+        styledShape('LoaferBody', buildOval(cx, 3.8, 8.8, 4.6), shoe.base, edgeOf(shoe), sw),
       ];
     }
     if (spec.outfit.shoeStyle === 'crocs_clogs') {
       return [
-        styledShape('Strap', buildOval(-4 * dir, 1.5, 4.8, 2.8), shoeAcc.base, edgeOf(shoeAcc), sw * 0.75),
-        styledShape('Sole', buildOval(3 * dir, 8.2, 11.5, 2.2), [0.98, 0.95, 0.90, 1], edgeOf(shoe), sw * 0.7),
-        styledShape('Clog', buildOval(3 * dir, 4.2, 11.5, 5.2), shoe.base, edgeOf(shoe), sw),
+        styledShape('Strap', buildOval(-3.0 * dir, 1.2, 4.0, 2.4), shoeAcc.base, edgeOf(shoeAcc), sw * 0.7),
+        styledShape('Sole', buildOval(cx, 7.6, 9.0, 2.0), [0.98, 0.95, 0.90, 1], edgeOf(shoe), sw * 0.65),
+        styledShape('Clog', buildOval(cx, 3.8, 9.0, 4.8), shoe.base, edgeOf(shoe), sw),
       ];
     }
     if (isBento) {
-      // Chunky 2-tone designer platform kicks!
       return [
-        filled('KicksToe', buildOval(9.5 * dir, 3.8, 4.6, 3.6), shoeAcc.base),
-        filled('KicksMidsole', buildOval(3.5 * dir, 6.8, 11.4, 2.6), WHITE),
-        filled('KicksBody', buildOval(3.2 * dir, 3.2, 11.2, 5.2), shoe.base),
+        filled('KicksToe', buildOval(5.6 * dir, 3.8, 4.2, 3.2), shoeAcc.base),
+        filled('KicksMidsole', buildOval(cx, 6.8, 8.8, 2.4), WHITE),
+        filled('KicksBody', buildOval(cx, 3.4, 8.8, 4.8), shoe.base),
       ];
     }
     if (isVinyl) {
-      // Glossy plump vinyl boots with top specular shine!
       return [
-        filled('VinylShoeSpec', buildOval(1.5 * dir, 0.8, 4.2, 1.5, -0.15 * dir), WHITE, 76),
-        filled('VinylShoeSole', buildOval(3.2 * dir, 6.8, 10.8, 2.5), shoeAcc.lit),
-        filled('VinylShoeUpper', buildOval(2.8 * dir, 3.0, 10.6, 5.2), shoe.base),
-        filled('VinylShoeShade', buildOval(3.4 * dir, 4.0, 11.2, 5.6), shoe.shade),
+        filled('VinylShoeSpec', buildOval(0.8 * dir, 1.2, 3.4, 1.4, -0.15 * dir), WHITE, 76),
+        filled('VinylShoeSole', buildOval(cx, 6.8, 8.6, 2.2), shoeAcc.lit),
+        filled('VinylShoeUpper', buildOval(cx - 0.3 * dir, 3.2, 8.4, 4.8), shoe.base),
+        filled('VinylShoeShade', buildOval(cx + 0.3 * dir, 4.0, 8.9, 5.2), shoe.shade),
       ];
     }
     return [
-      filled('SneakerSole', buildOval(3.2 * dir, 6.2, 10.2, 2.2), WHITE, isPopBlock ? 88 : 100),
-      styledShape('Sneaker', buildOval(3.2 * dir, 3.5, 10.6, 5.0), shoe.base, edgeOf(shoe), sw),
+      filled('SneakerCap', buildOval(5.0 * dir, 3.8, 3.4, 2.8), WHITE, 78),
+      filled('SneakerSole', buildOval(cx, 6.6, 8.6, 2.0), WHITE, isPopBlock ? 90 : 100),
+      styledShape('Sneaker', buildOval(cx, 3.6, 8.8, 4.6), shoe.base, edgeOf(shoe), sw),
     ];
   };
 
@@ -861,6 +1018,187 @@ export function compileFluidCharacterV2(spec: MyscotV2Spec) {
         grp('VarsityStripe', [shPath(stripeTrack), ...(sw > 0 ? [st(edgeOf(accent), sw * 0.75)] : []), { ty: 'fl', c: stProp(accent.base), o: stProp(100), r: 1, bm: 0, nm: 'F' }]),
       ];
     }
+    if (spec.outfit.style === 'silk_saree') {
+      // Diagonal silk pallu drape across chest with twin gold borders + blouse neckline!
+      const palluDrapeTrack = animShapeLinear(
+        evaluated.map((e) => {
+          const sL = e.spine.shoulderL;
+          const hR = e.spine.hipR;
+          const [cx, cy] = e.spine.chestCenter;
+          return {
+            t: e.t,
+            s: cleanShape({
+              c: true,
+              v: [[sL[0] - 11, sL[1] - 7], [sL[0] + 3, sL[1] - 4], [cx + 8, cy + 16], [hR[0] - 1, hR[1] + 5], [hR[0] - 3, hR[1] - 11], [cx - 6, cy - 2]],
+              i: [[-3, 0], [-3, -2], [3, -6], [4, 2], [2, 6], [-4, 4]],
+              o: [[3, 0], [3, 6], [-4, 6], [-3, -2], [-2, -6], [4, -4]],
+            }),
+          };
+        }),
+      );
+      const borderTopTrack = animShapeLinear(
+        evaluated.map((e) => {
+          const sL = e.spine.shoulderL;
+          const hR = e.spine.hipR;
+          return {
+            t: e.t,
+            s: cleanShape({
+              c: false,
+              v: [[sL[0] - 9, sL[1] - 6], [(sL[0] + hR[0]) * 0.5 - 4, (sL[1] + hR[1]) * 0.5 - 4], [hR[0] - 2, hR[1] - 9]],
+              i: [[0, 0], [4, -4], [4, -4]],
+              o: [[-4, 4], [-4, 4], [0, 0]],
+            }),
+          };
+        }),
+      );
+      const borderBotTrack = animShapeLinear(
+        evaluated.map((e) => {
+          const sL = e.spine.shoulderL;
+          const hR = e.spine.hipR;
+          return {
+            t: e.t,
+            s: cleanShape({
+              c: false,
+              v: [[sL[0] + 2, sL[1] - 1], [(sL[0] + hR[0]) * 0.5 + 6, (sL[1] + hR[1]) * 0.5 + 5], [hR[0], hR[1] + 4]],
+              i: [[0, 0], [4, -4], [4, -4]],
+              o: [[-4, 4], [-4, 4], [0, 0]],
+            }),
+          };
+        }),
+      );
+      return [
+        grp('SareeGoldTop', [shPath(borderTopTrack), st(accent.base, 3.6)]),
+        grp('SareeGoldBot', [shPath(borderBotTrack), st(accent.base, 3.6)]),
+        grp('SareePalluFront', [shPath(palluDrapeTrack), ...(sw > 0 ? [st(edgeOf(bottom), sw * 0.75)] : []), { ty: 'fl', c: stProp(bottom.base), o: stProp(100), r: 1, bm: 0, nm: 'F' }]),
+      ];
+    }
+    if (spec.outfit.style === 'pleated_dress') {
+      const beltTrack = animShapeLinear(
+        evaluated.map((e) => {
+          const [px, py] = e.spine.pelvisCenter;
+          const w = arch.waistHalfW * 1.02;
+          return {
+            t: e.t,
+            s: cleanShape({
+              c: true,
+              v: [[px - w, py - 11], [px, py - 9], [px + w, py - 11], [px + w, py - 4], [px, py - 2], [px - w, py - 4]],
+              i: [[0, 0], [-8, 0], [0, 0], [0, -2], [8, 0], [0, 2]],
+              o: [[0, 0], [8, 0], [0, 2], [0, 0], [-8, 0], [0, -2]],
+            }),
+          };
+        }),
+      );
+      const collarTrack = animShapeLinear(
+        evaluated.map((e) => {
+          const [nx, ny] = e.spine.neckTop;
+          return {
+            t: e.t,
+            s: cleanShape({
+              c: true,
+              v: [[nx - 11, ny + 1], [nx, ny + 9], [nx + 11, ny + 1], [nx + 6, ny + 12], [nx, ny + 9], [nx - 6, ny + 12]],
+              i: Array(6).fill([0, 0]) as Vec2[],
+              o: Array(6).fill([0, 0]) as Vec2[],
+            }),
+          };
+        }),
+      );
+      return [
+        grp('DressCollar', [shPath(collarTrack), ...(sw > 0 ? [st(edgeOf(accent), sw * 0.7)] : []), { ty: 'fl', c: stProp(accent.lit), o: stProp(100), r: 1, bm: 0, nm: 'F' }]),
+        grp('DressBelt', [shPath(beltTrack), ...(sw > 0 ? [st(edgeOf(accent), sw * 0.75)] : []), { ty: 'fl', c: stProp(accent.base), o: stProp(100), r: 1, bm: 0, nm: 'F' }]),
+      ];
+    }
+    if (spec.outfit.style === 'lehenga_set') {
+      const dupattaTrack = animShapeLinear(
+        evaluated.map((e) => {
+          const sR = e.spine.shoulderR;
+          const hL = e.spine.hipL;
+          return {
+            t: e.t,
+            s: cleanShape({
+              c: false,
+              v: [[sR[0] + 4, sR[1] - 4], [(sR[0] + hL[0]) * 0.5, (sR[1] + hL[1]) * 0.5 + 2], [hL[0] - 2, hL[1] + 2]],
+              i: [[0, 0], [-4, -3], [-4, -3]],
+              o: [[4, 3], [4, 3], [0, 0]],
+            }),
+          };
+        }),
+      );
+      return [grp('LehengaDupatta', [shPath(dupattaTrack), st(accent.base, 5.2)])];
+    }
+    if (spec.outfit.style === 'blazer_tie') {
+      const shirtVTrack = animShapeLinear(
+        evaluated.map((e) => {
+          const [nx, ny] = e.spine.neckTop;
+          const [cx, cy] = e.spine.chestCenter;
+          return {
+            t: e.t,
+            s: cleanShape({
+              c: true,
+              v: [[nx - 9, ny + 1], [nx + 9, ny + 1], [cx, cy + 16]],
+              i: Array(3).fill([0, 0]) as Vec2[],
+              o: Array(3).fill([0, 0]) as Vec2[],
+            }),
+          };
+        }),
+      );
+      const tieTrack = animShapeLinear(
+        evaluated.map((e) => {
+          const [nx, ny] = e.spine.neckTop;
+          const [cx, cy] = e.spine.chestCenter;
+          return {
+            t: e.t,
+            s: cleanShape({
+              c: true,
+              v: [[nx - 2.6, ny + 4], [nx + 2.6, ny + 4], [cx + 3.4, cy + 12], [cx, cy + 18], [cx - 3.4, cy + 12]],
+              i: Array(5).fill([0, 0]) as Vec2[],
+              o: Array(5).fill([0, 0]) as Vec2[],
+            }),
+          };
+        }),
+      );
+      return [
+        grp('BlazerTie', [shPath(tieTrack), ...(sw > 0 ? [st(edgeOf(accent), sw * 0.7)] : []), { ty: 'fl', c: stProp(accent.base), o: stProp(100), r: 1, bm: 0, nm: 'F' }]),
+        grp('BlazerShirtV', [shPath(shirtVTrack), ...(sw > 0 ? [st(edgeOf(top), sw * 0.75)] : []), { ty: 'fl', c: stProp(WHITE), o: stProp(100), r: 1, bm: 0, nm: 'F' }]),
+      ];
+    }
+    if (spec.outfit.style === 'denim_overalls') {
+      const bibTrack = animShapeLinear(
+        evaluated.map((e) => {
+          const [cx, cy] = e.spine.chestCenter;
+          const [px, py] = e.spine.pelvisCenter;
+          const wTop = arch.shoulderHalfW * 0.62;
+          const wBot = arch.hipHalfW * 0.90;
+          return {
+            t: e.t,
+            s: cleanShape({
+              c: true,
+              v: [[cx - wTop, cy - 6], [cx + wTop, cy - 6], [px + wBot, py + 4], [px - wBot, py + 4]],
+              i: Array(4).fill([0, 0]) as Vec2[],
+              o: Array(4).fill([0, 0]) as Vec2[],
+            }),
+          };
+        }),
+      );
+      const strapL = animShapeLinear(
+        evaluated.map((e) => {
+          const s = e.spine.shoulderR;
+          const [cx, cy] = e.spine.chestCenter;
+          return { t: e.t, s: cleanShape({ c: false, v: [[s[0] + 5, s[1] - 6], [cx - arch.shoulderHalfW * 0.45, cy - 4]], i: [[0, 0], [0, 0]], o: [[0, 0], [0, 0]] }) };
+        }),
+      );
+      const strapR = animShapeLinear(
+        evaluated.map((e) => {
+          const s = e.spine.shoulderL;
+          const [cx, cy] = e.spine.chestCenter;
+          return { t: e.t, s: cleanShape({ c: false, v: [[s[0] - 5, s[1] - 6], [cx + arch.shoulderHalfW * 0.45, cy - 4]], i: [[0, 0], [0, 0]], o: [[0, 0], [0, 0]] }) };
+        }),
+      );
+      return [
+        grp('OverallStrapL', [shPath(strapL), st(bottom.base, 4.6)]),
+        grp('OverallStrapR', [shPath(strapR), st(bottom.base, 4.6)]),
+        grp('OverallBib', [shPath(bibTrack), ...(sw > 0 ? [st(edgeOf(bottom), sw * 0.85)] : []), { ty: 'fl', c: stProp(bottom.base), o: stProp(100), r: 1, bm: 0, nm: 'F' }]),
+      ];
+    }
     if (spec.outfit.style === 'coat_collar') {
       const collarTrack = animShapeLinear(
         evaluated.map((e) => {
@@ -986,14 +1324,26 @@ export function compileFluidCharacterV2(spec: MyscotV2Spec) {
         ];
       }
       if (resolvedEyeStyle === 'editorial_spark') {
-        const lashArc: BezierShape = {
-          c: false,
-          v: [[cx - EYE_RX - 1.4, EYE_Y - 1.0], [cx, EYE_Y - EYE_RY - 0.8], [cx + EYE_RX + 1.4, EYE_Y - 1.0]],
-          i: [[0, 0], [-EYE_RX * 0.65, 0], [0, -1.8]],
-          o: [[0, -1.8], [EYE_RX * 0.65, 0], [0, 0]],
-        };
+        const outerSide = tag === 'L' ? -1 : 1;
+        const lashArc: BezierShape = showWingedLashes
+          ? {
+              c: false,
+              v: [
+                [cx - EYE_RX * 0.9 * outerSide, EYE_Y - 1.2],
+                [cx, EYE_Y - EYE_RY - 0.8],
+                [cx + (EYE_RX + 3.2) * outerSide, EYE_Y - 2.6],
+              ],
+              i: [[0, 0], [-EYE_RX * 0.55 * outerSide, 0], [-2.2 * outerSide, 0.8]],
+              o: [[1.6 * outerSide, -1.8], [EYE_RX * 0.55 * outerSide, 0], [0, 0]],
+            }
+          : {
+              c: false,
+              v: [[cx - EYE_RX - 1.4, EYE_Y - 1.0], [cx, EYE_Y - EYE_RY - 0.8], [cx + EYE_RX + 1.4, EYE_Y - 1.0]],
+              i: [[0, 0], [-EYE_RX * 0.65, 0], [0, -1.8]],
+              o: [[0, -1.8], [EYE_RX * 0.65, 0], [0, 0]],
+            };
         return [
-          ...(isInk ? [grp(`UpperLash${tag}`, [shPath(stProp(cleanShape(lashArc))), st(INK_PLUM, 3.1)])] : []),
+          ...(isInk || showWingedLashes ? [grp(`UpperLash${tag}`, [shPath(stProp(cleanShape(lashArc))), st(INK_PLUM, showWingedLashes ? 2.8 : 3.1)])] : []),
           filled(`Glint${tag}`, buildOval(cx - 1.8, EYE_Y - 2.3, 1.9, 1.9), WHITE),
           filled(`Pupil${tag}`, buildOval(cx, EYE_Y + 0.4, 2.8, 3.2), PUPIL),
           filled(`Iris${tag}`, buildOval(cx, EYE_Y + 0.5, 4.6, 5.0), iris.base),
@@ -1132,16 +1482,147 @@ export function compileFluidCharacterV2(spec: MyscotV2Spec) {
     ];
   };
 
-  // Optional Wrist Cuff Accent on Bento Cut / Vinyl Pop / Editorial Ink!
+  // Optional Wrist Cuff OR Colorful Stacked Bangles!
   const buildHandShapes = (tag: string) => [
-    ...(isBento || isVinyl
-      ? [filled(`Cuff${tag}`, buildOval(0, -3.0, arch.armRadius * 0.98, 2.8), accent.base)]
-      : isInk
-        ? [styledShape(`Cuff${tag}`, buildOval(0, -3.0, arch.armRadius * 0.98, 3.0), top.lit, edgeOf(top), sw * 0.72)]
-        : []),
+    ...(spec.outfit.bangles
+      ? [
+          styledShape(`Bangle3${tag}`, buildOval(0, -5.8, arch.armRadius * 1.02, 1.8), accent.base, edgeOf(accent), sw * 0.45),
+          styledShape(`Bangle2${tag}`, buildOval(0, -3.6, arch.armRadius * 1.02, 1.8), bottom.base, edgeOf(bottom), sw * 0.45),
+          styledShape(`Bangle1${tag}`, buildOval(0, -1.4, arch.armRadius * 1.02, 1.8), top.base, edgeOf(top), sw * 0.45),
+        ]
+      : resolvedSleeves === 'long' && (isBento || isVinyl)
+        ? [filled(`Cuff${tag}`, buildOval(0, -3.0, arch.armRadius * 0.98, 2.8), accent.base)]
+        : resolvedSleeves === 'long' && isInk
+          ? [styledShape(`Cuff${tag}`, buildOval(0, -3.0, arch.armRadius * 0.98, 3.0), top.lit, edgeOf(top), sw * 0.72)]
+          : []),
     ...(isVinyl ? [filled(`HandGloss${tag}`, buildOval(-1.6, 1.8, 2.2, 1.4), WHITE, 64)] : []),
     styledShape(`Mitten${tag}`, buildOval(0, 3.2, arch.armRadius * 0.96, arch.armRadius * 1.14), skin.base, edgeOf(skin), sw * 0.85),
   ];
+
+  // Earring Helper (supports Jhumka Pair, Pearl Studs, Hoop Pair, Single Gold Hoop!)
+  const buildEarringShapes = (side: -1 | 1, tag: string) => {
+    const goldFill: RGBA = [0.95, 0.78, 0.30, 1];
+    const goldEdge: RGBA = [0.55, 0.36, 0.10, 1];
+    if (resolvedEarrings === 'jhumka_pair') {
+      const bell = cleanShape({
+        c: true,
+        v: [[0.6 * side, 5.2], [4.6 * side, 11.4], [0.6 * side, 12.6], [-3.4 * side, 11.4]],
+        i: [[-1.5, 0], [0, -2.5], [2.4, 0], [0, 2.5]],
+        o: [[1.5, 0], [0, 1.5], [-2.4, 0], [0, -2.5]],
+      });
+      return [
+        filled(`JhumkaBeadL${tag}`, buildOval(-1.8 * side, 13.2, 1.2, 1.2), goldFill),
+        filled(`JhumkaBeadM${tag}`, buildOval(0.6 * side, 13.8, 1.2, 1.2), goldFill),
+        filled(`JhumkaBeadR${tag}`, buildOval(3.0 * side, 13.2, 1.2, 1.2), goldFill),
+        styledShape(`JhumkaBell${tag}`, bell, goldFill, goldEdge, Math.max(1.2, sw * 0.55)),
+        styledShape(`JhumkaStud${tag}`, buildOval(0.6 * side, 4.4, 2.0, 2.0), goldFill, goldEdge, Math.max(1.0, sw * 0.5)),
+      ];
+    }
+    if (resolvedEarrings === 'pearl_studs') {
+      return [styledShape(`Pearl${tag}`, buildOval(0.8 * side, 5.0, 2.6, 2.6), [0.98, 0.96, 0.92, 1], [0.62, 0.58, 0.54, 1], 1.1)];
+    }
+    if (resolvedEarrings === 'hoop_pair' || (resolvedEarrings === 'gold_hoop_single' && side === 1)) {
+      return [styledShape(`GoldHoop${tag}`, buildOval(1.5 * side, 7.5, 3.2, 3.8), goldFill, goldEdge, 1.5)];
+    }
+    return [];
+  };
+
+  // Short-Sleeve Shoulder Cap Track (clean capped blouse sleeve when sleeveStyle === 'short_bare'!)
+  const makeShortSleeveLayer = (ind: number, nm: string, side: -1 | 1) =>
+    makeLayer({
+      ind,
+      nm,
+      op: FLUID_TOTAL_FRAMES,
+      p: animVec(
+        evaluated.map((e) => {
+          const arm = side === -1 ? e.armR : e.armL;
+          return { t: e.t, s: [arm.root[0], arm.root[1], 0], ease: 'linear' };
+        }),
+      ),
+      r: animScalar(
+        evaluated.map((e) => {
+          const arm = side === -1 ? e.armR : e.armL;
+          const ang = (Math.atan2(-(arm.mid[0] - arm.root[0]), arm.mid[1] - arm.root[1]) * 180) / Math.PI;
+          return { t: e.t, s: r2(ang), ease: 'linear' };
+        }),
+      ),
+      shapes: [
+        styledShape(`${nm}Trim`, buildOval(0, 12.2, arch.armRadius * 1.16, 2.2), accent.base, edgeOf(accent), sw * 0.55),
+        styledShape(`${nm}Cap`, buildOval(0, 5.5, arch.armRadius * 1.24, 9.2), top.base, edgeOf(top), sw * 0.85),
+      ],
+    });
+
+  // Flowing Animated Skirt / Saree / Lehenga Lower Drape (moves smoothly with hips & ankles!)
+  const buildSkirtDrapeShapes = () => {
+    const skirtColor = spec.outfit.style === 'pleated_dress' ? top : bottom;
+    const flare = spec.outfit.style === 'lehenga_set' ? 19 : 14;
+    const skirtTrack = animShapeLinear(
+      evaluated.map((e) => {
+        const hR = e.spine.hipR;
+        const hL = e.spine.hipL;
+        const fR = e.legR.end;
+        const fL = e.legL.end;
+        const hemY = Math.min(fR[1], fL[1]) + 1.5;
+        const sway = e.act.hipSwayX * 0.38;
+        return {
+          t: e.t,
+          s: cleanShape({
+            c: true,
+            v: [
+              [hR[0] - 2, hR[1] - 5],
+              [hL[0] + 2, hL[1] - 5],
+              [Math.max(hL[0] + flare, fL[0] + 13) + sway, hemY],
+              [(fR[0] + fL[0]) * 0.5 + sway, hemY + 4],
+              [Math.min(hR[0] - flare, fR[0] - 13) + sway, hemY],
+            ],
+            i: [[0, 0], [-6, 0], [0, -10], [12, 0], [0, 10]],
+            o: [[6, 0], [0, 10], [-10, 4], [-12, 0], [0, -10]],
+          }),
+        };
+      }),
+    );
+    const hemBandTrack = animShapeLinear(
+      evaluated.map((e) => {
+        const hR = e.spine.hipR;
+        const hL = e.spine.hipL;
+        const fR = e.legR.end;
+        const fL = e.legL.end;
+        const hemY = Math.min(fR[1], fL[1]) + 1.5;
+        const sway = e.act.hipSwayX * 0.38;
+        const xR = Math.min(hR[0] - flare + 0.5, fR[0] - 12.5) + sway;
+        const xL = Math.max(hL[0] + flare - 0.5, fL[0] + 12.5) + sway;
+        return {
+          t: e.t,
+          s: cleanShape({
+            c: true,
+            v: [[xR, hemY - 6.5], [(xR + xL) * 0.5, hemY - 3.5], [xL, hemY - 6.5], [xL, hemY], [(xR + xL) * 0.5, hemY + 3.5], [xR, hemY]],
+            i: [[0, 0], [-10, 0], [0, 0], [0, -2], [10, 0], [0, 2]],
+            o: [[0, 0], [10, 0], [0, 2], [0, 0], [-10, 0], [0, -2]],
+          }),
+        };
+      }),
+    );
+    const pleatTrack = animShapeLinear(
+      evaluated.map((e) => {
+        const [px, py] = e.spine.pelvisCenter;
+        const hemY = Math.min(e.legR.end[1], e.legL.end[1]) - 3;
+        return {
+          t: e.t,
+          s: cleanShape({
+            c: false,
+            v: [[px - 2, py - 2], [px - 3, (py + hemY) * 0.5], [px - 4, hemY]],
+            i: [[0, 0], [0, -4], [0, -4]],
+            o: [[0, 4], [0, 4], [0, 0]],
+          }),
+        };
+      }),
+    );
+    return [
+      grp('SkirtPleat', [shPath(pleatTrack), st(skirtColor.shade, 2.2)]),
+      grp('SkirtHemGold', [shPath(hemBandTrack), ...(sw > 0 ? [st(edgeOf(accent), sw * 0.65)] : []), { ty: 'fl', c: stProp(accent.base), o: stProp(100), r: 1, bm: 0, nm: 'F' }]),
+      grp('SkirtMain', [shPath(skirtTrack), ...(sw > 0 ? [st(edgeOf(skirtColor), sw)] : []), { ty: 'fl', c: stProp(skirtColor.base), o: stProp(100), r: 1, bm: 0, nm: 'F' }]),
+    ];
+  };
 
   // Style-Matched Bento Cut Torso Right Shadow Plane!
   const buildTorsoBentoFacet = () =>
@@ -1259,7 +1740,8 @@ export function compileFluidCharacterV2(spec: MyscotV2Spec) {
         ]
       : []),
 
-    // Front Curved Arm (Viewer-Left / Right Arm) + Seamless Mitten Hand
+    // Front Curved Arm (Viewer-Left / Right Arm) + Optional Short Sleeve Cap + Hand/Bangles
+    ...(resolvedSleeves === 'short_bare' ? [makeShortSleeveLayer(9, 'ShortSleeve_R', -1)] : []),
     makeLayer({
       ind: 10, nm: 'Hand_R', op: FLUID_TOTAL_FRAMES,
       p: animVec(evaluated.map((e) => ({ t: e.t, s: [e.armR.end[0], e.armR.end[1], 0], ease: 'linear' }))),
@@ -1268,7 +1750,7 @@ export function compileFluidCharacterV2(spec: MyscotV2Spec) {
     }),
     makeLayer({
       ind: 11, nm: 'CurvedArm_R', op: FLUID_TOTAL_FRAMES,
-      shapes: makeCurvedLimbShapes('ArmR', (e) => e.armR, top, arch.armRadius * 1.95),
+      shapes: makeCurvedLimbShapes('ArmR', (e) => e.armR, armRamp, arch.armRadius * 1.95),
     }),
 
     // ── 2.5D HEAD & ACTING FACE RIG ──
@@ -1285,6 +1767,12 @@ export function compileFluidCharacterV2(spec: MyscotV2Spec) {
               ]),
               filled('TilakDot', buildOval(0, HEAD_CY - headRy * 0.48, 1.8, 3.2), [0.95, 0.80, 0.36, 1]),
             ]
+          : []),
+        ...(spec.face.foreheadMark === 'bindi_red'
+          ? [styledShape('BindiRed', buildOval(0, EYE_Y - EYE_RY - 4.2, 2.7, 2.7), [0.74, 0.12, 0.22, 1], [0.42, 0.05, 0.12, 1], sw * 0.4)]
+          : []),
+        ...(spec.face.foreheadMark === 'bindi_gold'
+          ? [styledShape('BindiGold', buildOval(0, EYE_Y - EYE_RY - 4.2, 2.7, 2.7), [0.96, 0.78, 0.28, 1], [0.58, 0.40, 0.12, 1], sw * 0.4)]
           : []),
       ],
     }),
@@ -1379,19 +1867,22 @@ export function compileFluidCharacterV2(spec: MyscotV2Spec) {
       shapes: buildHeadBaseShapes(),
     }),
 
-    // 2.5D Ears (+ Optional Gold Hoop Earring!)
+    // 2.5D Ears (+ Dual Jhumkas / Pearl Studs / Gold Hoops!)
     makeLayer({
       ind: 31, nm: 'Head_EarL', parent: ID_HEAD, op: FLUID_TOTAL_FRAMES,
-      p: animVec(evaluated.map((e) => ({ t: e.t, s: [-headRx + 1 + e.joy.earLDx, HEAD_CY + 3, 0], ease: 'linear' }))),
+      p: animVec(evaluated.map((e) => ({ t: e.t, s: [-(effectiveHeadShape === 'pear_cheek' ? headRx * 1.07 : headRx - 1) + e.joy.earLDx, HEAD_CY + 3, 0], ease: 'linear' }))),
       s: animVec(evaluated.map((e) => ({ t: e.t, s: [e.joy.earLSx, 100, 100], ease: 'linear' }))),
-      shapes: [styledShape('EarL', buildOval(0, 0, 5.2, 6.4), skin.base, edgeOf(skin), sw * 0.82)],
+      shapes: [
+        ...buildEarringShapes(-1, 'L'),
+        styledShape('EarL', buildOval(0, 0, 5.2, 6.4), skin.base, edgeOf(skin), sw * 0.82),
+      ],
     }),
     makeLayer({
       ind: 32, nm: 'Head_EarR', parent: ID_HEAD, op: FLUID_TOTAL_FRAMES,
-      p: animVec(evaluated.map((e) => ({ t: e.t, s: [headRx - 1 + e.joy.earRDx, HEAD_CY + 3, 0], ease: 'linear' }))),
+      p: animVec(evaluated.map((e) => ({ t: e.t, s: [(effectiveHeadShape === 'pear_cheek' ? headRx * 1.07 : headRx - 1) + e.joy.earRDx, HEAD_CY + 3, 0], ease: 'linear' }))),
       s: animVec(evaluated.map((e) => ({ t: e.t, s: [e.joy.earRSx, 100, 100], ease: 'linear' }))),
       shapes: [
-        ...(spec.face.earringGold ? [styledShape('GoldHoop', buildOval(1.5, 7.5, 3.2, 3.8), [0.95, 0.78, 0.30, 1], [0.55, 0.36, 0.10, 1], 1.5)] : []),
+        ...buildEarringShapes(1, 'R'),
         styledShape('EarR', buildOval(0, 0, 5.2, 6.4), skin.base, edgeOf(skin), sw * 0.82),
       ],
     }),
@@ -1432,6 +1923,7 @@ export function compileFluidCharacterV2(spec: MyscotV2Spec) {
       : []),
 
     // Back Curved Arm (Viewer-Right / Left Arm — slightly shaded behind torso for instant depth!)
+    ...(resolvedSleeves === 'short_bare' ? [makeShortSleeveLayer(44, 'ShortSleeve_L', 1)] : []),
     makeLayer({
       ind: 45, nm: 'Hand_L', op: FLUID_TOTAL_FRAMES,
       p: animVec(evaluated.map((e) => ({ t: e.t, s: [e.armL.end[0], e.armL.end[1], 0], ease: 'linear' }))),
@@ -1440,10 +1932,20 @@ export function compileFluidCharacterV2(spec: MyscotV2Spec) {
     }),
     makeLayer({
       ind: 46, nm: 'CurvedArm_L', op: FLUID_TOTAL_FRAMES,
-      shapes: makeCurvedLimbShapes('ArmL', (e) => e.armL, top, arch.armRadius * 1.95, true),
+      shapes: makeCurvedLimbShapes('ArmL', (e) => e.armL, armRamp, arch.armRadius * 1.95, true),
     }),
 
-    // Curved IK Legs + Welded Shoes!
+    // Flowing Saree / Dress / Lehenga Skirt Drape (sits cleanly over legs, leaving cute front-3/4 shoes peeking out!)
+    ...(isDressOrSaree
+      ? [
+          makeLayer({
+            ind: 49, nm: 'Skirt_Drape', op: FLUID_TOTAL_FRAMES,
+            shapes: buildSkirtDrapeShapes(),
+          }),
+        ]
+      : []),
+
+    // Curved IK Legs + Welded Front-3/4 Shoes!
     makeLayer({
       ind: 50, nm: 'Shoe_R', op: FLUID_TOTAL_FRAMES,
       p: animVec(evaluated.map((e) => ({ t: e.t, s: [e.legR.end[0], e.legR.end[1], 0], ease: 'linear' }))),
@@ -1452,7 +1954,7 @@ export function compileFluidCharacterV2(spec: MyscotV2Spec) {
     }),
     makeLayer({
       ind: 51, nm: 'CurvedLeg_R', op: FLUID_TOTAL_FRAMES,
-      shapes: makeCurvedLimbShapes('LegR', (e) => e.legR, bottom, arch.legRadius * 1.92),
+      shapes: makeCurvedLimbShapes('LegR', (e) => e.legR, isDressOrSaree ? skin : bottom, arch.legRadius * 1.92),
     }),
     makeLayer({
       ind: 52, nm: 'Shoe_L', op: FLUID_TOTAL_FRAMES,
@@ -1462,8 +1964,41 @@ export function compileFluidCharacterV2(spec: MyscotV2Spec) {
     }),
     makeLayer({
       ind: 53, nm: 'CurvedLeg_L', op: FLUID_TOTAL_FRAMES,
-      shapes: makeCurvedLimbShapes('LegL', (e) => e.legL, bottom, arch.legRadius * 1.92, true),
+      shapes: makeCurvedLimbShapes('LegL', (e) => e.legL, isDressOrSaree ? skin : bottom, arch.legRadius * 1.92, true),
     }),
+
+    // Trailing Silk Saree Pallu Tail with Gold Border (only for `silk_saree`!)
+    ...(spec.outfit.style === 'silk_saree'
+      ? [
+          makeLayer({
+            ind: 57, nm: 'Saree_PalluTailBack', op: FLUID_TOTAL_FRAMES,
+            shapes: [
+              grp('PalluTail', [
+                shPath(
+                  animShapeLinear(
+                    evaluated.map((e) => {
+                      const s = e.spine.shoulderL;
+                      const [px, py] = e.spine.pelvisCenter;
+                      const sway = Math.sin((e.t / 120) * Math.PI * 2) * 5;
+                      return {
+                        t: e.t,
+                        s: cleanShape({
+                          c: true,
+                          v: [[s[0] - 4, s[1] - 2], [s[0] + 10, s[1] + 6], [px + 34 + sway, py + 26], [px + 18 + sway, py + 32], [px + 6, py + 12]],
+                          i: [[0, 0], [-4, -4], [-4, -10], [6, 2], [4, 4]],
+                          o: [[6, 4], [8, 8], [-2, 6], [-8, -2], [-2, -6]],
+                        }),
+                      };
+                    }),
+                  ),
+                ),
+                ...(sw > 0 ? [st(edgeOf(top), sw * 0.85)] : []),
+                { ty: 'fl', c: stProp(top.base), o: stProp(100), r: 1, bm: 0, nm: 'F' },
+              ]),
+            ],
+          }),
+        ]
+      : []),
 
     // Optional Flowing Back Cape (deforms smoothly behind torso!)
     ...(cape
