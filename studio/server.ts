@@ -53,6 +53,17 @@ import {
   STORYBOOK_V2_REPLICAS,
 } from '../src/generators/v2/sampleCastV2';
 import { BODY_ARCHETYPE_V2_CATALOG } from '../src/engine/fluid/spineDeformer';
+import {
+  compileCreatureMascotV3,
+  type CreatureMascotV3Spec,
+} from '../src/generators/creature/creatureCompiler';
+import { FLAGSHIP_CREATURES_V3 } from '../src/generators/creature/sampleCreaturesV3';
+import { CREATURE_EYE_MOOD_CATALOG } from '../src/engine/creature/ocularEngine';
+import { WING_ACTION_CATALOG } from '../src/engine/creature/avianWingSolver';
+import {
+  BODY_PHYSICS_CATALOG,
+  LOCOMOTION_PATH_CATALOG,
+} from '../src/engine/creature/locomotionEngine';
 import { compileRiggedMascot } from '../src/generators/rigged/riggedCompiler';
 import { generateMascotFromPhoto } from '../src/generators/trace/photoPipeline';
 import { traceImageToBezierPaths } from '../src/generators/trace/vectorTracer';
@@ -109,8 +120,9 @@ if (process.argv.includes('--check')) {
     'core',
   );
   const sampleRig = compileRiggedMascot({ id: 'check_rig' }, { styleOverride: 'rubberhose_retro', lipSyncText: 'Hello world!' });
+  const sampleCreature = compileCreatureMascotV3(FLAGSHIP_CREATURES_V3[0]);
   console.log(
-    `[Myscots Studio Check OK] blobLayers=${sampleBlob.doc.layers.length} rigLayers=${sampleRig.doc.layers.length} indexExists=${fs.existsSync(INDEX_HTML_PATH)}`,
+    `[Myscots Studio Check OK] blobLayers=${sampleBlob.doc.layers.length} rigLayers=${sampleRig.doc.layers.length} creatureLayers=${sampleCreature.doc.layers.length} indexExists=${fs.existsSync(INDEX_HTML_PATH)}`,
   );
   process.exit(0);
 }
@@ -163,6 +175,19 @@ const server = http.createServer(async (req, res) => {
           thumbUrl: `/assets/v2-${s.id}.png?v=${ASSET_VER}`,
           spec: s,
         })),
+        v3Creatures: FLAGSHIP_CREATURES_V3.map((c) => ({
+          id: c.id,
+          name: c.name,
+          role: c.role,
+          species: c.species,
+          artUniverse: c.artUniverse,
+          thumbUrl: `/assets/v3-${c.id}.png?v=${ASSET_VER}`,
+          spec: c,
+        })),
+        v3EyeMoods: CREATURE_EYE_MOOD_CATALOG,
+        v3WingActions: WING_ACTION_CATALOG,
+        v3BodyPhysics: BODY_PHYSICS_CATALOG,
+        v3LocomotionPaths: LOCOMOTION_PATH_CATALOG,
         geminiEnabled: Boolean(process.env.GEMINI_API_KEY),
         vault: listCharacterDnas(),
       });
@@ -383,6 +408,31 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (req.method === 'GET' && url.pathname === '/api/creature-v3') {
+      const id = url.searchParams.get('id') || 'creature_ollie_owl';
+      const base = FLAGSHIP_CREATURES_V3.find((c) => c.id === id) ?? FLAGSHIP_CREATURES_V3[0];
+      const compiled = compileCreatureMascotV3(base);
+      sendJson(res, 200, { lottie: compiled.doc, spec: compiled.spec, stageW: compiled.stageW, stageH: compiled.stageH });
+      return;
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/compile-creature-v3') {
+      const body = await readJsonBody(req);
+      const raw = body.spec ?? body;
+      const base = FLAGSHIP_CREATURES_V3.find((c) => c.id === raw?.id || c.species === raw?.species) ?? FLAGSHIP_CREATURES_V3[0];
+      const spec: CreatureMascotV3Spec = {
+        ...base,
+        ...raw,
+        motionDna: {
+          ...base.motionDna,
+          ...(raw?.motionDna ?? {}),
+        },
+      };
+      const compiled = compileCreatureMascotV3(spec);
+      sendJson(res, 200, { lottie: compiled.doc, spec: compiled.spec, stageW: compiled.stageW, stageH: compiled.stageH });
+      return;
+    }
+
     if (req.method === 'POST' && url.pathname === '/api/photo-to-v2') {
       const body = await readJsonBody(req);
       if (!body.imageDataUrl) {
@@ -419,6 +469,31 @@ const server = http.createServer(async (req, res) => {
       };
       const compiled = compileFluidCharacterV2(spec);
       sendJson(res, 200, { lottie: compiled.doc, spec: compiled.spec });
+      return;
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/creature-v3') {
+      const id = url.searchParams.get('id') || 'creature_ollie_owl';
+      const base = FLAGSHIP_CREATURES_V3.find((c) => c.id === id) ?? FLAGSHIP_CREATURES_V3[0];
+      const compiled = compileCreatureMascotV3(base);
+      sendJson(res, 200, { lottie: compiled.doc, spec: compiled.spec, stageW: compiled.stageW, stageH: compiled.stageH });
+      return;
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/compile-creature-v3') {
+      const body = await readJsonBody(req);
+      const raw = body.spec ?? body;
+      const base = FLAGSHIP_CREATURES_V3.find((c) => c.id === raw?.id || c.species === raw?.species) ?? FLAGSHIP_CREATURES_V3[0];
+      const spec: CreatureMascotV3Spec = {
+        ...base,
+        ...raw,
+        motionDna: {
+          ...base.motionDna,
+          ...(raw?.motionDna ?? {}),
+        },
+      };
+      const compiled = compileCreatureMascotV3(spec);
+      sendJson(res, 200, { lottie: compiled.doc, spec: compiled.spec, stageW: compiled.stageW, stageH: compiled.stageH });
       return;
     }
 
@@ -473,5 +548,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`\n  myscots Studio v2.0 running at http://localhost:${PORT}\n`);
+  console.log(`\n  myscots Studio v3.0 running at http://localhost:${PORT}\n`);
 });

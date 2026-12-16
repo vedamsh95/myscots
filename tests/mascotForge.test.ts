@@ -27,6 +27,9 @@ import { compileRiggedMascot } from '../src/generators/rigged/riggedCompiler';
 import { ART_UNIVERSE_V2_CATALOG, compileFluidCharacterV2 } from '../src/generators/v2/fluidCharacterCompiler';
 import { normalizeFluidV2Spec } from '../src/generators/v2/hybridAiReplica';
 import { ALL_V2_CAST, ORIGINAL_6_CAST } from '../src/generators/v2/sampleCastV2';
+import { compileCreatureMascotV3 } from '../src/generators/creature/creatureCompiler';
+import { FLAGSHIP_CREATURES_V3 } from '../src/generators/creature/sampleCreaturesV3';
+import { LOCOMOTION_PATH_CATALOG } from '../src/engine/creature/locomotionEngine';
 import { traceImageToBezierPaths } from '../src/generators/trace/vectorTracer';
 
 const PACKAGE_ROOT = path.resolve(path.dirname(__filename), '..');
@@ -352,4 +355,34 @@ test('13. Hybrid AI Photo Replica v2 Normalizer + Surgical Bespoke Accents + Use
 
   const { doc } = compileFluidCharacterV2(normalized);
   assertStrictSkottieDoc(doc, 'Hybrid AI v2 with Bespoke Accents');
+});
+
+test('14. Brand Mascot Creature Rig v3.0 (4 Species × 5 Art Universes × 6 Locomotion Paths incl. Wide 560x240 Walk A->B) passes strict Skottie', () => {
+  assert.equal(FLAGSHIP_CREATURES_V3.length, 4, 'Must include all 4 flagship biomechanical species');
+  // 1) All 4 flagship species
+  for (const creature of FLAGSHIP_CREATURES_V3) {
+    const compiled = compileCreatureMascotV3(creature);
+    assertStrictSkottieDoc(compiled.doc, `Creature v3 ${creature.id}`);
+    assert.equal(compiled.doc.w, 240);
+    assert.equal(compiled.doc.h, 240);
+  }
+  // 2) All 5 Art Universes on Owl & Elephant
+  for (const univ of ART_UNIVERSE_V2_CATALOG) {
+    const owlRes = compileCreatureMascotV3({ ...FLAGSHIP_CREATURES_V3[0], artUniverse: univ.id });
+    assertStrictSkottieDoc(owlRes.doc, `Creature v3 Owl (${univ.id})`);
+    const eleRes = compileCreatureMascotV3({ ...FLAGSHIP_CREATURES_V3[2], artUniverse: univ.id });
+    assertStrictSkottieDoc(eleRes.doc, `Creature v3 Elephant (${univ.id})`);
+  }
+  // 3) All 6 Locomotion Paths (including wide 560x240 Walk A->B, Swoop Fly & Land, Hop A->B!)
+  for (const pathMeta of LOCOMOTION_PATH_CATALOG) {
+    const res = compileCreatureMascotV3({
+      ...FLAGSHIP_CREATURES_V3[0],
+      locomotion: pathMeta.id,
+      eyeMood: pathMeta.id === 'fly_swoop_land' ? 'look_up' : 'wide_joy',
+      wingAction: pathMeta.id === 'fly_swoop_land' ? 'figure8_fly' : 'wave_hi',
+    });
+    assertStrictSkottieDoc(res.doc, `Creature v3 Path ${pathMeta.id}`);
+    assert.equal(res.doc.w, pathMeta.stageW, `Stage width mismatch for ${pathMeta.id}`);
+    assert.equal(res.doc.h, pathMeta.stageH, `Stage height mismatch for ${pathMeta.id}`);
+  }
 });

@@ -53,11 +53,11 @@
     }
     .sticky-stage { position: sticky; top: 74px; }
 
-    /* Clean 4-tab left nav */
-    .work-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 16px; background: #f3f0ff; padding: 5px; border-radius: 14px; }
+    /* Clean 5-tab left nav */
+    .work-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 16px; background: #f3f0ff; padding: 5px; border-radius: 14px; }
     .work-tab {
-      border: 0; background: transparent; border-radius: 10px; padding: 9px 6px;
-      font-weight: 700; font-size: 12px; color: var(--muted); cursor: pointer; transition: all .15s;
+      border: 0; background: transparent; border-radius: 10px; padding: 9px 4px;
+      font-weight: 700; font-size: 11.5px; color: var(--muted); cursor: pointer; transition: all .15s;
     }
     .work-tab.active { background: var(--panel); color: var(--accent); box-shadow: 0 2px 8px rgba(30,24,54,.08); }
 
@@ -171,8 +171,13 @@
       background-image: linear-gradient(to right, rgba(124,92,252,.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(124,92,252,.07) 1px, transparent 1px);
       background-size: 24px 24px;
     }
-    #lottieStage { width: 420px; height: 420px; transition: transform .18s ease; }
+    #lottieStage { width: 420px; height: 420px; transition: transform .18s ease, width .18s ease, height .18s ease; }
+    #lottieStage.wide-stage { width: 100%; max-width: 680px; height: 292px; }
+    .stage-wrap.wide-mode { min-height: 360px; padding: 14px; }
     #lottieStage.zoomed { transform: scale(1.22); }
+    .dna-slider-row { display: grid; grid-template-columns: 92px 1fr 42px; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .dna-slider-row span.val { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .color-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .stage-toolbar {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
       margin-top: 10px; padding: 8px 12px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px;
@@ -251,7 +256,7 @@
   <header>
     <div class="brand">
       <span><span style="color:var(--accent);">my</span>scots</span>
-      <span class="tag">Studio v2.0 · 5 Art Universes</span>
+      <span class="tag">Studio v3.0 · Creatures &amp; 5 Art Universes</span>
     </div>
     <div class="row">
       <button class="btn btn-ghost btn-sm" id="btnSaveDna">Save DNA</button>
@@ -263,14 +268,131 @@
     <!-- LEFT WORKSPACE (4 CLEAN FRIENDLY TABS) -->
     <section class="card">
       <div class="work-tabs">
-        <button class="work-tab active" data-tab="showcase">Showcase</button>
+        <button class="work-tab active" data-tab="creatures">Creatures v3</button>
+        <button class="work-tab" data-tab="showcase">Showcase</button>
         <button class="work-tab" data-tab="photo">Photo Lab</button>
         <button class="work-tab" data-tab="customize">Customize</button>
         <button class="work-tab" data-tab="vault">Talk &amp; Export</button>
       </div>
 
+      <!-- TAB 0: BRAND MASCOTS v3.0 (CREATURE LAB · 6-CHANNEL ACTION MIXER · WALK A->B · MOTION DNA!) -->
+      <div id="tabPanel_creatures">
+        <div class="section">
+          <div class="sec-head">
+            <h3 class="sec-title">Flagship Biomechanical Mascots (4 Species)</h3>
+            <span class="tag tag-mint">60fps Physics</span>
+          </div>
+          <div class="sec-hint" style="margin-bottom:9px;">
+            Real Figure-8 avian wings, 2.5D Look-Up ocular rig, 4-bone spring tail, 5-bone trumpet trunk &amp; ground-locked <strong>Walk A&rarr;B</strong>!
+          </div>
+          <div class="grid-2" id="v3CreatureGrid"></div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <h3 class="sec-title">Viral Expression Stickers (1-Click Full-Body Acting)</h3>
+            <span class="tag tag-mint">12 Acts</span>
+          </div>
+          <div class="filter-row" id="crViralActs" style="margin-bottom:0;">
+            <button class="state-chip" data-crscene="uwu_squish">UwU Cheek-Squish</button>
+            <button class="state-chip" data-crscene="jaw_drop">Extreme Jaw-Drop</button>
+            <button class="state-chip" data-crscene="laser_hype">Laser Lens-Flare</button>
+            <button class="state-chip" data-crscene="starry_cheer">5-Pt Gold Stars</button>
+            <button class="state-chip" data-crscene="heart_pupils">Heart Pupils</button>
+            <button class="state-chip" data-crscene="waterfall_cry">Waterfall Tears</button>
+            <button class="state-chip" data-crscene="chef_kiss">Chef&apos;s Kiss</button>
+            <button class="state-chip" data-crscene="shy_tuck">Tiny Shy Tuck</button>
+            <button class="state-chip" data-crscene="diva_swoon">Diva Swoon</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <h3 class="sec-title">Walk A&rarr;B &amp; Screen Traversal Scenes</h3>
+            <span class="tag" id="crStageBadge">240&times;240</span>
+          </div>
+          <div class="filter-row" id="crQuickScenes" style="margin-bottom:0;">
+            <button class="state-chip" data-crscene="walk_stop_wave">Walk A&rarr;B &amp; Wave</button>
+            <button class="state-chip" data-crscene="fly_swoop_land">Swoop Fly &amp; Land</button>
+            <button class="state-chip" data-crscene="walk_a_to_b">Walk Left&rarr;Right</button>
+            <button class="state-chip" data-crscene="hop_a_to_b">Hop A&rarr;B</button>
+            <button class="state-chip" data-crscene="edge_peek">Edge Peek</button>
+            <button class="state-chip" data-crscene="look_up_fly">Look Up + Fly</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <h3 class="sec-title">6-Channel Composable Action Mixer</h3>
+            <span class="sec-hint">50,000+ unique combos</span>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>1. Eye Mood (21)</label><select id="crEyeMood"></select></div>
+            <div class="field">
+              <label>2. Mouth / Beak (6)</label>
+              <select id="crMouthMood">
+                <option value="auto">Auto (Reacts to Mood)</option>
+                <option value="happy_open">Happy Open Smile</option>
+                <option value="cheer_wide">Cheer Wide Joy</option>
+                <option value="warm_smile">Warm Cozy Smile</option>
+                <option value="gasp_o">Surprised Gasp O</option>
+                <option value="smirk_cool">Cool Side Smirk</option>
+              </select>
+            </div>
+            <div class="field"><label>3. Wing / Appendage (16)</label><select id="crWingAction"></select></div>
+            <div class="field"><label>4. Body Physics (8)</label><select id="crBodyPhysics"></select></div>
+            <div class="field"><label>5. Screen Path (6)</label><select id="crLocomotion"></select></div>
+            <div class="field">
+              <label>6. Eyewear</label>
+              <select id="crGlasses">
+                <option value="none">None</option>
+                <option value="round_wire">Round Wire Glasses</option>
+                <option value="retro_shades">Retro Shades</option>
+              </select>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="crSparkles" checked /> Sparkle Celebration FX</label>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head">
+            <h3 class="sec-title">Motion DNA Uniqueness Dials</h3>
+            <span class="sec-hint">Every brand moves differently</span>
+          </div>
+          <div class="dna-slider-row">
+            <span>Weight</span>
+            <input type="range" id="crWeight" min="0.1" max="1.0" step="0.05" value="0.45" />
+            <span class="val" id="crWeightVal">0.45</span>
+          </div>
+          <div class="dna-slider-row">
+            <span>Elasticity</span>
+            <input type="range" id="crElasticity" min="0.2" max="1.0" step="0.05" value="0.72" />
+            <span class="val" id="crElasticityVal">0.72</span>
+          </div>
+          <div class="dna-slider-row" style="margin-bottom:0;">
+            <span>Tempo</span>
+            <input type="range" id="crTempo" min="0.6" max="1.5" step="0.05" value="1.0" />
+            <span class="val" id="crTempoVal">1.00x</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head"><h3 class="sec-title">Brand Colors &amp; Quick Palettes</h3></div>
+          <div class="filter-row" id="crPalettePresets"></div>
+          <div class="color-grid-5">
+            <div class="field"><label>Primary</label><input type="color" id="crPrimaryHex" value="#35C97B" /></div>
+            <div class="field"><label>Belly</label><input type="color" id="crSecondaryHex" value="#C7F8DA" /></div>
+            <div class="field"><label>Accent</label><input type="color" id="crAccentHex" value="#FF9E2C" /></div>
+            <div class="field"><label>Eye Iris</label><input type="color" id="crIrisHex" value="#2563EB" /></div>
+            <div class="field"><label>Cheeks</label><input type="color" id="crCheekHex" value="#FF8599" /></div>
+          </div>
+        </div>
+      </div>
+
       <!-- TAB 1: HERO SHOWCASE GALLERY (WITH REAL BEFORE -> AFTER REPLICAS!) -->
-      <div id="tabPanel_showcase">
+      <div id="tabPanel_showcase" style="display:none;">
         <!-- MY SAVED SHOWCASES (LOCAL BROWSER STORAGE) -->
         <div class="section" id="myShowcasesSection">
           <div class="sec-head">
@@ -998,7 +1120,8 @@
     const state = {
       mode: 'blob',
       pack: 'core',
-      stageSource: 'fluid_v2',
+      stageSource: 'creature_v3',
+      activeCreatureSpec: null,
       activeV2Id: 'orig_kiko',
       activeV2Acting: 'energetic',
       activeV2Filter: 'all',
@@ -1046,17 +1169,21 @@
     }
     const readFileAsDataUrl = (file) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = rej; r.readAsDataURL(file); });
 
-    /* ── Left 4-Tab Nav ── */
+    /* ── Left 5-Tab Nav ── */
     document.querySelectorAll('.work-tab').forEach((btn) => {
       btn.onclick = () => {
         const target = btn.dataset.tab;
         document.querySelectorAll('.work-tab').forEach((b) => b.classList.toggle('active', b === btn));
-        ['showcase', 'photo', 'customize', 'vault'].forEach((t) => { $('tabPanel_' + t).style.display = t === target ? 'block' : 'none'; });
+        ['creatures', 'showcase', 'photo', 'customize', 'vault'].forEach((t) => { $('tabPanel_' + t).style.display = t === target ? 'block' : 'none'; });
       };
     });
 
     /* ── Stage Playback ── */
     function getActiveStateList() {
+      if (state.stageSource === 'creature_v3') {
+        const op = Math.max(60, Number(state.lottieDoc?.op || 180));
+        return [['Play Full Motion', 0, op]];
+      }
       if (state.stageSource === 'fluid_v2') return PACK_STATES.fluid_v2;
       if (state.stageSource === 'path_b') return PACK_STATES.puppet;
       if (state.stageSource === 'path_c_humanoid') return PACK_STATES.rigged;
@@ -1083,6 +1210,9 @@
     function mountLottie(doc) {
       state.lottieDoc = doc;
       if (state.lottieInst) state.lottieInst.destroy();
+      const isWide = Number(doc.w || 240) > Number(doc.h || 240) * 1.3;
+      $('lottieStage').classList.toggle('wide-stage', isWide);
+      $('stageWrap').classList.toggle('wide-mode', isWide);
       state.lottieInst = lottie.loadAnimation({
         container: $('lottieStage'), renderer: 'svg', loop: true, autoplay: true,
         animationData: JSON.parse(JSON.stringify(doc)),
@@ -1140,16 +1270,35 @@
       const bar = $('localStyleBar');
       const strip = $('localStyleStrip');
       const actingWrap = $('v2ActingBarWrap');
+      const isCreature = state.stageSource === 'creature_v3' && Boolean(state.activeCreatureSpec);
       const isV2 = state.stageSource === 'fluid_v2' && Boolean(state.activeV2Spec);
       const isHumanoid = state.stageSource === 'path_c_humanoid' && Boolean(state.activeHumanoidBlueprint);
       const isBlobBp = state.stageSource === 'path_c' && Boolean(state.activePathCBlueprint);
-      if (!isV2 && !isHumanoid && !isBlobBp) {
+      if (!isCreature && !isV2 && !isHumanoid && !isBlobBp) {
         bar.style.display = 'none';
         return;
       }
       bar.style.display = 'block';
       strip.innerHTML = '';
       actingWrap.style.display = isV2 ? 'block' : 'none';
+
+      if (isCreature) {
+        $('localStyleHeading').textContent = 'Switch Creature Art Universe Live (5 Flagship Styles · $0.00)';
+        const curU = state.activeCreatureSpec.artUniverse || 'vinyl_pop';
+        const activeU = V2_UNIVERSE_PILLS.find((u) => u.id === curU) || V2_UNIVERSE_PILLS[0];
+        $('localStyleTag').textContent = activeU.label;
+        for (const u of V2_UNIVERSE_PILLS) {
+          const b = document.createElement('button');
+          b.className = 'state-chip' + (u.id === curU ? ' active' : '');
+          b.textContent = u.label;
+          b.onclick = () => {
+            state.activeCreatureSpec = { ...state.activeCreatureSpec, artUniverse: u.id };
+            compileCreatureV3Spec(state.activeCreatureSpec);
+          };
+          strip.appendChild(b);
+        }
+        return;
+      }
 
       if (isV2) {
         $('localStyleHeading').textContent = 'Switch Art Universe Live (5 Flagship Styles · $0.00)';
@@ -1874,7 +2023,9 @@
       if (!svg) return null;
       const clone = svg.cloneNode(true);
       clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-      if (!clone.getAttribute('viewBox')) clone.setAttribute('viewBox', '0 0 240 240');
+      const w = Number(state.lottieDoc?.w || 240);
+      const h = Number(state.lottieDoc?.h || 240);
+      if (!clone.getAttribute('viewBox')) clone.setAttribute('viewBox', `0 0 ${w} ${h}`);
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
     }
 
@@ -1917,17 +2068,19 @@
           state.activeHumanoidBlueprint = item.humanoidBlueprint || null;
           state.activePathCBlueprint = item.blueprint || null;
           state.activeV2Spec = item.v2Spec || null;
+          state.activeCreatureSpec = item.creatureSpec || null;
           state.activeLocalStyle = item.stylePreset || 'original';
           state.activeBlobFinish = item.blobFinish || 'storybook_gouache';
           state.lastGeneratedName = item.name;
           state.activeStateIdx = 0;
           if (item.v2Spec) syncFluidV2Inputs();
+          if (item.creatureSpec) syncCreatureV3Inputs();
           const showPacks = state.stageSource === 'path_c' || state.stageSource === 'path_a' || (state.stageSource === 'template' && state.mode === 'blob');
           $('packSwitcher').style.display = showPacks ? 'inline-flex' : 'none';
           renderLocalStyleBar();
           mountLottie(item.lottie);
           $('rigBadge').textContent = `Saved · ${item.kindLabel}`;
-          setStatus(`Loaded "${item.name}" — ${(item.v2Spec || item.humanoidBlueprint || item.blueprint) ? 'switch art styles above for $0!' : 'ready on stage!'}`);
+          setStatus(`Loaded "${item.name}" — ${(item.creatureSpec || item.v2Spec || item.humanoidBlueprint || item.blueprint) ? 'switch art styles above for $0!' : 'ready on stage!'}`);
         };
         card.querySelector('[data-del]').onclick = async (e) => {
           e.stopPropagation();
@@ -1952,6 +2105,7 @@
         : captureStageSvgThumb();
 
       const kindMap = {
+        creature_v3: `Creature v3 · ${state.activeCreatureSpec?.species || 'Mascot'}`,
         fluid_v2: `Fluid v2 · ${state.activeV2Spec?.artUniverse || 'Custom'}`,
         path_c_humanoid: 'Humanoid IK Replica',
         path_c: 'AI Vector Blob (42 States)',
@@ -1970,6 +2124,7 @@
         kindLabel: kindMap[state.stageSource] || 'Saved Mascot',
         sourceThumb,
         resultThumb,
+        creatureSpec: state.stageSource === 'creature_v3' ? state.activeCreatureSpec : null,
         v2Spec: state.stageSource === 'fluid_v2' ? state.activeV2Spec : null,
         blueprint: state.activePathCBlueprint || null,
         humanoidBlueprint: state.activeHumanoidBlueprint || null,
@@ -2304,9 +2459,230 @@
       };
     });
 
+    /* ── Brand Mascots v3.0 (Creature Lab 6-Channel Action Mixer + Wide A->B Stage!) ── */
+    const CR_PALETTE_PRESETS = [
+      { name: 'Duo Emerald', primary: '#35C97B', secondary: '#C7F8DA', accent: '#FF9E2C', iris: '#2563EB', cheek: '#FF8599' },
+      { name: 'Coral Fox', primary: '#EB6D38', secondary: '#FFF3DF', accent: '#3A2322', iris: '#18A878', cheek: '#F27D72' },
+      { name: 'Cloud Indigo', primary: '#7A9EF7', secondary: '#DCE8FF', accent: '#FFB5C5', iris: '#2D3A6E', cheek: '#FF8AA8' },
+      { name: 'Matcha Avo', primary: '#2E7D54', secondary: '#C7EA6B', accent: '#8C5232', iris: '#2E7D54', cheek: '#FF858D' },
+      { name: 'Sunset Pop', primary: '#FF5E7E', secondary: '#FFE4EC', accent: '#FFD147', iris: '#6D28D9', cheek: '#FF9B71' },
+    ];
+
+    let creatureCompileTimer = null;
+    function scheduleCreatureCompile() {
+      clearTimeout(creatureCompileTimer);
+      creatureCompileTimer = setTimeout(() => {
+        if (state.activeCreatureSpec) compileCreatureV3Spec(state.activeCreatureSpec);
+      }, 45);
+    }
+
+    function syncCreatureV3Inputs() {
+      const s = state.activeCreatureSpec;
+      if (!s) return;
+      $('crEyeMood').value = s.eyeMood || 'wide_joy';
+      $('crMouthMood').value = s.mouthMood || 'auto';
+      $('crWingAction').value = s.wingAction || 'wave_hi';
+      $('crBodyPhysics').value = s.bodyPhysics || 'happy_bounce';
+      $('crLocomotion').value = s.locomotion || 'in_place';
+      $('crGlasses').value = s.glasses || 'none';
+      $('crSparkles').checked = s.showSparkles !== false;
+      const dna = s.motionDna || { weight: 0.45, elasticity: 0.72, tempo: 1.0 };
+      $('crWeight').value = String(dna.weight ?? 0.45);
+      $('crWeightVal').textContent = Number(dna.weight ?? 0.45).toFixed(2);
+      $('crElasticity').value = String(dna.elasticity ?? 0.72);
+      $('crElasticityVal').textContent = Number(dna.elasticity ?? 0.72).toFixed(2);
+      $('crTempo').value = String(dna.tempo ?? 1.0);
+      $('crTempoVal').textContent = Number(dna.tempo ?? 1.0).toFixed(2) + 'x';
+      $('crPrimaryHex').value = s.primaryHex || '#35C97B';
+      $('crSecondaryHex').value = s.secondaryHex || '#C7F8DA';
+      $('crAccentHex').value = s.accentHex || '#FF9E2C';
+      $('crIrisHex').value = s.eyeIrisHex || '#2563EB';
+      $('crCheekHex').value = s.cheekHex || '#FF8599';
+      document.querySelectorAll('#v3CreatureGrid .hero-card').forEach((c) => c.classList.toggle('active', c.dataset.crid === s.id));
+    }
+
+    async function compileCreatureV3Spec(spec) {
+      state.stageSource = 'creature_v3';
+      state.activeCreatureSpec = spec;
+      state.lastGeneratedName = spec.name;
+      state.activeStateIdx = 0;
+      $('packSwitcher').style.display = 'none';
+      setStatus(`Compiling ${spec.name} (${spec.locomotion} · ${spec.eyeMood})...`);
+      const res = await fetch('/api/compile-creature-v3', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ spec }),
+      });
+      const data = await res.json();
+      if (!res.ok) { setStatus('Creature compile error: ' + data.error); return; }
+      state.activeCreatureSpec = data.spec;
+      syncCreatureV3Inputs();
+      renderLocalStyleBar();
+      mountLottie(data.lottie);
+      const dims = `${data.stageW || data.lottie.w}×${data.stageH || data.lottie.h}`;
+      $('crStageBadge').textContent = dims;
+      $('rigBadge').textContent = `${UNIVERSE_LABEL_MAP[data.spec.artUniverse] || data.spec.artUniverse} · ${dims} · 60fps`;
+      setStatus(`Live Creature v3: ${data.spec.name} · ${data.spec.locomotion} · ${data.spec.wingAction} · ${data.spec.eyeMood}`);
+      renderCreatureStageQuickPaths();
+    }
+
+    function renderCreatureStageQuickPaths() {
+      if (state.stageSource !== 'creature_v3' || !state.activeCreatureSpec) return;
+      const strip = $('stateStrip');
+      strip.innerHTML = '';
+      const curPath = state.activeCreatureSpec.locomotion || 'in_place';
+      const paths = state.catalog?.v3LocomotionPaths || [];
+      for (const p of paths) {
+        const b = document.createElement('button');
+        b.className = 'state-chip' + (p.id === curPath ? ' active' : '');
+        b.textContent = p.label + (p.stageW > 300 ? ' (Wide)' : '');
+        b.onclick = () => {
+          state.activeCreatureSpec = { ...state.activeCreatureSpec, locomotion: p.id };
+          compileCreatureV3Spec(state.activeCreatureSpec);
+        };
+        strip.appendChild(b);
+      }
+    }
+
+    function initCreatureLabUI() {
+      const fillSel = (id, list) => {
+        const el = $(id);
+        el.innerHTML = '';
+        for (const item of list || []) {
+          const opt = document.createElement('option');
+          opt.value = item.id;
+          opt.textContent = item.label;
+          el.appendChild(opt);
+        }
+      };
+      fillSel('crEyeMood', state.catalog.v3EyeMoods);
+      fillSel('crWingAction', state.catalog.v3WingActions);
+      fillSel('crBodyPhysics', state.catalog.v3BodyPhysics);
+      fillSel('crLocomotion', state.catalog.v3LocomotionPaths);
+
+      // 4 Flagship Species Hero Cards
+      const grid = $('v3CreatureGrid');
+      grid.innerHTML = '';
+      for (const item of state.catalog.v3Creatures || []) {
+        const card = document.createElement('button');
+        card.className = 'hero-card';
+        card.dataset.crid = item.id;
+        card.innerHTML = `
+          <img class="hero-thumb" src="${item.thumbUrl}" alt="${item.name}" />
+          <div class="hero-meta">
+            <strong>${item.name}</strong>
+            <span>${item.role}</span>
+          </div>`;
+        card.onclick = () => {
+          state.activeCreatureSpec = JSON.parse(JSON.stringify(item.spec));
+          compileCreatureV3Spec(state.activeCreatureSpec);
+        };
+        grid.appendChild(card);
+      }
+
+      // Brand Palette Chips
+      const palRow = $('crPalettePresets');
+      palRow.innerHTML = '';
+      for (const pal of CR_PALETTE_PRESETS) {
+        const b = document.createElement('button');
+        b.className = 'palette-chip';
+        b.innerHTML = `<span class="palette-dots"><i style="background:${pal.primary}"></i><i style="background:${pal.secondary}"></i><i style="background:${pal.accent}"></i></span>${pal.name}`;
+        b.onclick = () => {
+          if (!state.activeCreatureSpec) return;
+          state.activeCreatureSpec = {
+            ...state.activeCreatureSpec,
+            primaryHex: pal.primary,
+            secondaryHex: pal.secondary,
+            accentHex: pal.accent,
+            eyeIrisHex: pal.iris,
+            cheekHex: pal.cheek,
+          };
+          compileCreatureV3Spec(state.activeCreatureSpec);
+        };
+        palRow.appendChild(b);
+      }
+
+      // One-Click Viral Expression Stickers + Walk A->B Scenes
+      document.querySelectorAll('#crViralActs .state-chip, #crQuickScenes .state-chip').forEach((btn) => {
+        btn.onclick = () => {
+          if (!state.activeCreatureSpec) return;
+          const sc = btn.dataset.crscene;
+          const next = { ...state.activeCreatureSpec, mouthMood: 'auto' };
+          if (sc === 'uwu_squish') { next.locomotion = 'in_place'; next.eyeMood = 'puppy_plead'; next.wingAction = 'cheek_squish'; next.bodyPhysics = 'squash_breathe'; }
+          else if (sc === 'jaw_drop') { next.locomotion = 'in_place'; next.eyeMood = 'jaw_drop_shock'; next.wingAction = 'swoop_brake'; next.bodyPhysics = 'excited_vibrate'; }
+          else if (sc === 'laser_hype') { next.locomotion = 'in_place'; next.eyeMood = 'laser_hype'; next.wingAction = 'double_flap_cheer'; next.bodyPhysics = 'happy_bounce'; }
+          else if (sc === 'starry_cheer') { next.locomotion = 'in_place'; next.eyeMood = 'starry_awe'; next.wingAction = 'idle_breathe'; next.bodyPhysics = 'happy_bounce'; }
+          else if (sc === 'heart_pupils') { next.locomotion = 'in_place'; next.eyeMood = 'heart_eyes'; next.wingAction = 'cheek_squish'; next.bodyPhysics = 'squash_breathe'; }
+          else if (sc === 'waterfall_cry') { next.locomotion = 'in_place'; next.eyeMood = 'teary_cry'; next.wingAction = 'cry_wipe'; next.bodyPhysics = 'shy_shrink'; }
+          else if (sc === 'chef_kiss') { next.locomotion = 'in_place'; next.eyeMood = 'smug_half_lid'; next.wingAction = 'chef_kiss'; next.bodyPhysics = 'proud_puff'; }
+          else if (sc === 'shy_tuck') { next.locomotion = 'in_place'; next.eyeMood = 'shy_tiny'; next.wingAction = 'shy_tuck'; next.bodyPhysics = 'shy_shrink'; }
+          else if (sc === 'diva_swoon') { next.locomotion = 'in_place'; next.eyeMood = 'diva_swoon'; next.wingAction = 'hug_open'; next.bodyPhysics = 'proud_puff'; }
+          else if (sc === 'walk_stop_wave') { next.locomotion = 'walk_stop_wave'; next.wingAction = 'wave_hi'; next.eyeMood = 'wide_joy'; }
+          else if (sc === 'fly_swoop_land') { next.locomotion = 'fly_swoop_land'; next.wingAction = 'figure8_fly'; next.eyeMood = 'wide_joy'; }
+          else if (sc === 'walk_a_to_b') { next.locomotion = 'walk_a_to_b'; next.wingAction = 'idle_breathe'; next.eyeMood = 'blink_warm'; }
+          else if (sc === 'hop_a_to_b') { next.locomotion = 'hop_a_to_b'; next.wingAction = 'double_flap_cheer'; next.eyeMood = 'happy_crescents'; }
+          else if (sc === 'edge_peek') { next.locomotion = 'edge_peek'; next.wingAction = 'wave_hi'; next.eyeMood = 'wide_joy'; }
+          else if (sc === 'look_up_fly') { next.locomotion = 'in_place'; next.wingAction = 'figure8_fly'; next.eyeMood = 'look_up'; next.bodyPhysics = 'happy_bounce'; }
+          compileCreatureV3Spec(next);
+        };
+      });
+
+      // 6-Channel Selectors
+      const bindField = (id, key) => {
+        $(id).onchange = () => {
+          if (!state.activeCreatureSpec) return;
+          state.activeCreatureSpec = { ...state.activeCreatureSpec, [key]: $(id).value };
+          compileCreatureV3Spec(state.activeCreatureSpec);
+        };
+      };
+      bindField('crEyeMood', 'eyeMood');
+      bindField('crMouthMood', 'mouthMood');
+      bindField('crWingAction', 'wingAction');
+      bindField('crBodyPhysics', 'bodyPhysics');
+      bindField('crLocomotion', 'locomotion');
+      bindField('crGlasses', 'glasses');
+      $('crSparkles').onchange = () => {
+        if (!state.activeCreatureSpec) return;
+        state.activeCreatureSpec = { ...state.activeCreatureSpec, showSparkles: $('crSparkles').checked };
+        compileCreatureV3Spec(state.activeCreatureSpec);
+      };
+
+      // Motion DNA Sliders
+      const bindDna = (id, valId, key, suffix = '') => {
+        $(id).oninput = () => {
+          if (!state.activeCreatureSpec) return;
+          const v = Number($(id).value);
+          $(valId).textContent = v.toFixed(2) + suffix;
+          state.activeCreatureSpec = {
+            ...state.activeCreatureSpec,
+            motionDna: { ...(state.activeCreatureSpec.motionDna || {}), [key]: v },
+          };
+          scheduleCreatureCompile();
+        };
+      };
+      bindDna('crWeight', 'crWeightVal', 'weight');
+      bindDna('crElasticity', 'crElasticityVal', 'elasticity');
+      bindDna('crTempo', 'crTempoVal', 'tempo', 'x');
+
+      // 5 Brand Colors
+      const bindColor = (id, key) => {
+        $(id).oninput = () => {
+          if (!state.activeCreatureSpec) return;
+          state.activeCreatureSpec = { ...state.activeCreatureSpec, [key]: $(id).value };
+          scheduleCreatureCompile();
+        };
+      };
+      bindColor('crPrimaryHex', 'primaryHex');
+      bindColor('crSecondaryHex', 'secondaryHex');
+      bindColor('crAccentHex', 'accentHex');
+      bindColor('crIrisHex', 'eyeIrisHex');
+      bindColor('crCheekHex', 'cheekHex');
+    }
+
     (async () => {
       const res = await fetch('/api/catalog');
       state.catalog = await res.json();
+      initCreatureLabUI();
       renderV2CastGrid(state.catalog.v2Cast);
       renderV2PalettePresets();
       bindFluidV2Controls();
@@ -2315,8 +2691,13 @@
       syncInputsFromDna();
       syncPhotoLabVisibility();
       updatePromptPreview();
-      // Start on our brand-new Flagship Original Bento Barista (Kiko)!
-      await loadFluidV2Char('orig_kiko');
+      // Boot directly onto Flagship Ollie the Plump Owl in wide Walk A->B & Wave!
+      const ollie = (state.catalog.v3Creatures || [])[0];
+      if (ollie) {
+        await compileCreatureV3Spec({ ...ollie.spec, locomotion: 'walk_stop_wave' });
+      } else {
+        await loadFluidV2Char('orig_kiko');
+      }
     })();
   </script>
 </body>
